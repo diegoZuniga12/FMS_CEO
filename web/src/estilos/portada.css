@@ -1,0 +1,49 @@
+/* =====================================================================
+   Portada: un muro de carteles con la gente de la escena y el menú encima.
+   ===================================================================== */
+body:has(.portada) .topbar{display:none;}
+#app.view-enter:has(.portada){animation:none;}
+.portada{position:fixed; inset:0; z-index:5; overflow:hidden auto; display:flex; background:var(--bg-hondo);}
+
+.muro-marco{position:absolute; inset:0; overflow:hidden; pointer-events:none;}
+.muro{position:absolute; top:-30%; right:-7%; height:160%; width:74%; display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:10px; transform:rotate(7deg);}
+.muro-col{display:flex; flex-direction:column; gap:10px; height:max-content; animation:muro-sube 150s linear infinite;}
+.muro-col:nth-child(even){animation-direction:reverse; animation-duration:190s;}
+@keyframes muro-sube{to{transform:translateY(calc(-50% - 5px));}}
+.muro figure{position:relative; aspect-ratio:4 / 5; margin:0; overflow:hidden; border-radius:3px; background:var(--card);}
+.muro img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:grayscale(1) contrast(1.1) brightness(.5);}
+.muro .muro-color{filter:none; opacity:0; animation:muro-enciende var(--ciclo) linear infinite; animation-delay:calc(var(--turno) * -1);}
+.muro figcaption{position:absolute; inset:auto 0 0; padding:26px 9px 5px; background:linear-gradient(transparent, rgba(8,9,11,.9)); font-family:var(--font-display); font-size:clamp(17px,1.65vw,28px); line-height:1; letter-spacing:.015em; color:var(--white); white-space:nowrap; overflow:hidden;}
+/* cada cara está encendida un momento y deja paso a la siguiente */
+@keyframes muro-enciende{0%{opacity:0;} .7%{opacity:1;} 14%{opacity:1;} 16%{opacity:0;} 100%{opacity:0;}}
+.muro-marco::after{content:''; position:absolute; inset:0; pointer-events:none; background:linear-gradient(90deg, var(--bg-hondo) 43%, rgba(8,9,11,.78) 51%, rgba(8,9,11,.08) 68%, transparent);}
+
+.portada-lado{position:relative; width:min(560px, 100% - 48px); margin:auto 0; padding:24px 0; margin-left:clamp(24px,4.6vw,96px);}
+.portada-marca{display:flex; align-items:center; gap:14px; font-family:var(--font-display); font-weight:400; font-size:clamp(84px, min(11.5vw, 25vh), 190px); line-height:.82; letter-spacing:.005em; white-space:nowrap;}
+.portada-marca span{padding-top:.06em;} .portada-marca em{font-style:normal; color:var(--red-bright);}
+.portada-marca img{width:.82em; height:.82em; object-fit:contain; mix-blend-mode:screen;}
+.portada-lema{margin:clamp(6px,1.6vh,16px) 0 clamp(12px,3vh,30px); font-size:17px; color:var(--texto-2);}
+
+.portada-jugar{display:flex; align-items:center; gap:22px; width:100%; min-height:clamp(70px,13vh,104px); padding:10px 22px; background:var(--red); border-radius:var(--radio-s); color:#fff; text-align:left; transition:background-color var(--rapido), transform var(--normal) var(--curva);}
+.portada-jugar strong{font-family:var(--font-display); font-weight:400; font-size:clamp(40px,7.4vh,58px); line-height:.9; letter-spacing:.01em; margin-right:auto;}
+.portada-jugar:hover{background:var(--red-bright); transform:translateX(8px);}
+.portada-partida{display:grid; gap:2px; min-width:0; line-height:1.25;} .portada-partida b{font-size:16px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;} .portada-partida small{font-size:13.5px; white-space:nowrap; font-variant-numeric:tabular-nums;} .portada-partida.der{justify-items:end;}
+.portada-jugar .stars, .portada-jugar .stars *{color:#fff !important;}
+
+.portada-menu{display:grid; margin-top:clamp(6px,1.4vh,14px);}
+.portada-menu button{position:relative; display:flex; align-items:center; gap:14px; padding:clamp(5px,1.05vh,11px) 4px clamp(4px,.9vh,9px); background:none; border-bottom:1px solid var(--line); color:var(--white); font-family:var(--font-display); font-weight:400; font-size:clamp(25px,4.5vh,36px); line-height:1.08; letter-spacing:.015em; text-align:left; transition:padding-left var(--normal) var(--curva), color var(--rapido);}
+.portada-menu button:last-child{border-bottom:0;}
+.portada-menu button::before{content:''; position:absolute; left:0; top:22%; bottom:22%; width:5px; background:var(--red); transform:scaleY(0); transition:transform var(--normal) var(--curva);}
+.portada-menu button:hover, .portada-menu button:focus-visible{padding-left:20px;} .portada-menu button:hover::before, .portada-menu button:focus-visible::before{transform:none;}
+.portada-menu small{display:inline-flex; align-items:center; gap:9px; margin-left:auto; font-family:var(--font-body); font-size:13.5px; letter-spacing:0; color:var(--gray); font-variant-numeric:tabular-nums;} .portada-menu button:hover small{color:var(--white);}
+.portada-menu .casillas i{width:9px; height:9px;}
+/* elegir slot y modo: el mismo muro, detrás y apagado */
+.portada.tenue > .main-menu, .portada.tenue > .welcome{position:relative; width:min(1120px, 100% - 48px); max-width:none; margin:auto;} .portada.tenue > .welcome{padding:18px 0;}
+.portada.tenue .muro-marco::after{background:rgba(8,9,11,.8);} .portada.tenue .muro figcaption{display:none;}
+.portada.tenue .slot-card{background:var(--bg-alt); border-radius:var(--radio); min-height:230px; padding:16px;} .portada.tenue .slot-card:not(.empty){border-top:4px solid var(--red);} .portada.tenue .slot-card.empty{border:2px dashed var(--line-fuerte); background:rgba(12,14,16,.86);}
+.portada.tenue .mm-head h1{font-size:46px;} .portada.tenue .sl-name{font-size:34px;} .portada.tenue .sl-n{color:var(--gray); letter-spacing:0; text-transform:none; font-size:13.5px;}
+.portada.tenue .welcome .hero, .portada.tenue .welcome .step{background:var(--bg-alt); border-radius:var(--radio);} .portada.tenue .welcome .field-label{color:var(--texto-2);}
+.firma-fan{font-size:13.5px; line-height:1.4; color:var(--gray);} .firma-fan a{color:var(--white); font-weight:700; text-decoration:underline; text-underline-offset:3px;} .firma-fan a:hover{color:var(--red-bright);}
+.portada-lado .firma-fan{margin-top:clamp(8px,2vh,22px);} .modal .firma-fan{margin-top:12px;}
+@media (max-width:760px){ .muro{width:150%; right:-40%; opacity:.5;} .muro-marco::after{background:linear-gradient(rgba(8,9,11,.35), rgba(8,9,11,.92) 55%);} .portada-marca{font-size:min(22vw,110px);} .portada-jugar{gap:12px; padding:10px 14px;} .portada-jugar strong{font-size:34px;} }
+@media (prefers-reduced-motion:reduce){ .muro-col, .muro .muro-color{animation:none;} .muro-col:nth-child(3n) figure:nth-child(3n) .muro-color{opacity:1;} .portada-jugar:hover{transform:none;} .portada-menu button, .portada-jugar{transition:none;} }

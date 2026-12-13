@@ -1,0 +1,98 @@
+/* =================== MÓVIL (siempre en horizontal) =================== */
+#rotateMsg{display:none;}
+@media (orientation:portrait) and (max-width:760px){
+  #rotateMsg{display:flex; position:fixed; inset:0; z-index:9999; background:#07070c; color:#fff; flex-direction:column; align-items:center; justify-content:center; gap:14px; text-align:center; padding:30px; font-family:var(--font-cond);}
+  #rotateMsg .rm-ic{font-size:64px; animation:rmRot 1.8s ease-in-out infinite;} #rotateMsg b{font-family:var(--font-display); font-size:28px; letter-spacing:.04em;} #rotateMsg span{color:var(--gray); font-size:15px;}
+}
+@keyframes rmRot{0%,20%{transform:rotate(0)} 50%,70%{transform:rotate(-90deg)} 100%{transform:rotate(0)}}
+/* barra superior en una sola fila; las pestañas se deslizan si no caben */
+@media (max-width:1150px){
+  .topbar{flex-wrap:nowrap; gap:10px; padding:8px 14px;}
+  .topbar .navtabs{flex:1 1 auto; min-width:0; flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch;}
+  .topbar .navtabs::-webkit-scrollbar{display:none;}
+  .topbar .navtab{flex:0 0 auto; white-space:nowrap;}
+  .topbar .top-spacer{display:none;}
+  .topbar .date-pill, .topbar .time-controls, .topbar .gear-btn{flex:0 0 auto; white-space:nowrap;}
+}
+@media (max-width:1000px){ .topbar .brand .name{display:none;} }
+/* pantallas bajas: móvil en horizontal */
+@media (max-height:600px){
+  .topbar{padding:5px 12px; gap:8px;}
+  .topbar .brand .mark{width:30px; height:30px;}
+  .topbar .navtab{font-size:12.5px; padding:6px 9px;}
+  .topbar .date-pill{font-size:12px; padding:5px 10px;}
+  .topbar .time-controls .btn{padding:6px 10px; font-size:11.5px;}
+  .gear-btn{width:32px; height:30px;}
+  .wrap{padding:12px 16px 40px;}
+  .hero{padding:14px 18px;} .hero h1{font-size:26px;}
+  .detail-head{margin-bottom:10px;} .detail-head h1{font-size:24px;} .logo-slot{width:44px; height:44px;}
+  .section-title h2{font-size:20px;}
+  .kpis{grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin:10px 0 2px;} .kpi{padding:8px 10px;} .kpi .k-v{font-size:19px;}
+  /* modales: caben en la pantalla y hacen scroll por dentro */
+  .modal-bg{padding:8px; align-items:flex-start; overflow-y:auto;}
+  .modal{padding:14px 16px; max-height:calc(100vh - 16px); max-height:calc(100dvh - 16px); overflow-y:auto; overflow-x:hidden; margin:auto;}
+  .modal h3{font-size:19px; margin-bottom:8px;}
+  .modal-actions{margin-top:10px; position:sticky; bottom:-14px; background:var(--bg-alt); padding:8px 0 2px; z-index:2;}
+  .tut-icon{font-size:34px;}
+  /* X dentro del juego */
+  .modal.lineup .lu-wrap{gap:10px;} .lu-x{max-height:none;} .lu-feed{max-height:calc(100dvh - 150px);}
+  .lu-grid{gap:5px;} .lu-card{padding:5px 4px 6px;} .lu-ph{aspect-ratio:1.2;} .lu-nm{font-size:11px; margin-top:3px;} .lu-mt{display:none;}
+  .pv-list{max-height:calc(100dvh - 150px);} .pv-card{padding:6px 10px;} .pv-side .fm-face{width:30px; height:30px; flex-basis:30px;}
+  .ch-ph{width:120px; height:120px;} .ch-name{font-size:24px;} .ch-card{padding:12px;}
+  .lu-res{margin-top:6px; font-size:13px;}
+  /* espectáculos (jornadas, Red Bull, Under) */
+  #rbShow .rbs{padding:6px 12px 8px;}
+  .rbs-top{gap:8px;} .rbs-title{font-size:18px;} .rbs-sub{font-size:11px;} .rb-mark.sm{width:30px; height:30px;}
+  .rbs-wrap{margin-top:4px;} .rbs-status{font-size:13px; margin-top:2px;}
+  .rbs-bottom{position:sticky; bottom:0; padding-top:6px; background:linear-gradient(transparent, #07070c 40%);}
+  .fm-stage{padding:6px 0 4px;}
+  /* calendario */
+  .cal-cell{min-height:58px;} .cal-na{font-size:8.5px;}
+  .uq-split .uq-grid{max-height:calc(100dvh - 210px);}
+}
+@media (max-height:600px){
+  /* batalla de jornada: luchadores a la izquierda, tabla de jueces a la derecha */
+  .fm-stage:has(.fm-battle){display:grid; grid-template-columns:minmax(0,0.95fr) minmax(0,1.05fr); grid-template-areas:"rail rail" "battle table" "verdict verdict"; align-items:start; gap:6px 14px; padding:2px 0 0;}
+  .fm-stage:has(.fm-battle) .fm-rail{grid-area:rail; justify-self:center; margin:0;}
+  .fm-stage .fm-battle{grid-area:battle; gap:4px; align-self:center;}
+  .fm-stage .fm-table-wrap{grid-area:table; margin-top:0;}
+  .fm-stage .fm-verdict{grid-area:verdict; margin-top:2px; min-height:0;}
+  .fm-face.lg{width:56px; height:56px; font-size:24px; border-radius:12px;}
+  .fm-side{padding:6px 4px; gap:3px;} .fm-name{font-size:14px;} .fm-ptb{font-size:34px;} .fm-ptbl{font-size:10px;} .fm-plus{font-size:15px;}
+  .fm-mid{min-width:72px;} .fm-bn{font-size:10px;} .fm-round{font-size:14px;} .fm-vs{font-size:22px;}
+  .fm-judges th{font-size:10.5px; padding:2px;} .fm-judges td{height:21px; padding:2px; font-size:12.5px;} .fm-judges .fm-rn{font-size:11px;}
+  .fm-rail .fm-pip{transform:scale(.85);}
+  .fm-lineup-t{font-size:20px;} .fm-card{padding:6px 10px;}
+}
+
+/* === App: sin selección de texto, sin menú de pulsación larga, sin zoom === */
+html,body{-webkit-user-select:none; user-select:none; -webkit-touch-callout:none; -webkit-tap-highlight-color:transparent; touch-action:manipulation; -webkit-text-size-adjust:100%; text-size-adjust:100%;}
+img{-webkit-user-drag:none; -webkit-touch-callout:none;}
+input,textarea,select,[contenteditable="true"]{-webkit-user-select:text; user-select:text; -webkit-touch-callout:default;}
+
+/* === Pantallas bajas (móvil en horizontal): celebración de campeón y bajas/sustituciones === */
+#celeb .cel{overflow:hidden; overflow:clip; overscroll-behavior:none; touch-action:none;}
+#celeb .cel-body{max-height:100%; overflow-y:auto; overflow-x:hidden; overscroll-behavior:contain; scrollbar-width:none; touch-action:pan-y;}
+#celeb .cel-body::-webkit-scrollbar{display:none;}
+#celeb .cel-rays, #celeb .cel-confetti{pointer-events:none;}
+@media (max-height:600px){
+  #celeb .cel{align-items:safe center; padding:10px 16px;}
+  .cel-body{display:grid; grid-template-columns:auto minmax(0,1fr); grid-template-areas:"face logo" "face kicker" "face name" "face title" "face sub" "face btn"; column-gap:28px; align-items:center; text-align:left; padding:8px 12px; max-width:min(900px,96vw);}
+  .cel-face{grid-area:face; width:min(150px,36vh); height:min(150px,36vh); font-size:60px; position:relative;}
+  .cel-icon{position:absolute; grid-area:face; align-self:end; justify-self:center; margin:0; font-size:34px; transform:translateY(40%);}
+  .cel-logo{grid-area:logo; width:min(52px,13vh); height:min(52px,13vh); border-radius:12px;}
+  .cel-kicker{grid-area:kicker; margin:4px 0 2px; font-size:13px;}
+  .cel-name{grid-area:name; font-size:min(11vw,17vh,84px);}
+  .cel-title{grid-area:title; margin-top:4px;}
+  .cel-sub{grid-area:sub; margin-top:2px;}
+  .cel-btn{grid-area:btn; justify-self:start; margin-top:10px !important;}
+  /* bajas: texto + buscador + calendario sin pasarse de alto */
+  .uq-face{display:none;}
+  .uq h3{font-size:18px;}
+  .uq p{margin:4px 0; font-size:13.5px;}
+  .uq-split{gap:12px;}
+  .uq-split .uq-grid{max-height:calc(100vh - 250px); max-height:calc(100dvh - 250px); min-height:90px;}
+  .uq-split .mcal .mc{min-height:0;}
+  .uq-grid, .rep-grid{max-height:calc(100vh - 190px); max-height:calc(100dvh - 190px);}
+  .modal.uqwide{width:98vw;}
+}

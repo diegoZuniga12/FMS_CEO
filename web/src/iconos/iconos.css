@@ -1,0 +1,17 @@
+.ico { display: inline-block; width: 1.25em; height: 1em; vertical-align: -.125em; fill: currentColor; overflow: visible; flex: none; }
+.ico-fuego { color: #ff8a3d; }
+.ico-oro { color: var(--gold); }
+.ico-rojo { color: #ff6b6b; }
+.ico-ambar { color: #e0b23c; }
+.ico-verde { color: #4bd18f; }
+/* sobre botones de color, el icono va del color del texto */
+.btn.primary .ico, .btn.danger .ico, .seg.on .ico { color: inherit; }
+.ch-trophy .ico { font-size: 44px; margin-top: -30px; }
+
+/* el día de buena taquilla se marcaba con un emoji desde el CSS */
+.con-iconos .cal-cell.prime .cal-dnum::after {
+  content: ''; display: inline-block; width: 12px; height: 10px; margin-left: 4px; vertical-align: -1px; background: currentColor;
+  mask: url('./ticket.svg') center / contain no-repeat;
+}
+
+.ach-ico { line-height: 1; }

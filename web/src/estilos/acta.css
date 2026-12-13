@@ -1,0 +1,40 @@
+/* =====================================================================
+   El acta: todo lo que se gestiona. Filas finas, cifras alineadas y casillas del jurado.
+   ===================================================================== */
+.casillas{display:inline-flex; gap:3px; vertical-align:middle;}
+.casillas i{width:11px; height:11px; border-radius:2px; background:var(--line);}
+.casillas i.si{background:var(--white);}
+.casillas i.toca{background:none; box-shadow:inset 0 0 0 2px var(--liga-claro, var(--red-bright));}
+
+.enlace{background:none; padding:2px 0; color:var(--gray); font-size:13px; font-weight:600; text-decoration:underline; text-decoration-color:var(--line-fuerte); text-underline-offset:3px;}
+.enlace:hover{color:var(--white); text-decoration-color:currentColor;}
+
+.acta{width:100%; border-collapse:collapse; font-size:14px;}
+.acta th{padding:2px 8px 4px; text-align:left; font-size:12.5px; font-weight:500; color:var(--gray); white-space:nowrap;}
+.acta td{height:clamp(30px,5vh,38px); padding:0 8px; border-top:1px solid var(--line); white-space:nowrap; font-variant-numeric:tabular-nums;}
+.acta th:first-child, .acta td:first-child{padding-left:4px;} .acta th:last-child, .acta td:last-child{padding-right:4px;}
+.acta .der{text-align:right;}
+.acta tbody tr{cursor:pointer; transition:background-color var(--rapido);} .acta tbody tr:hover{background:var(--bg-alt);} .acta tbody tr:focus-visible{outline:2px solid var(--red-bright); outline-offset:-2px;}
+.acta-liga, .acta-lider{display:inline-flex; align-items:center; gap:9px;} .acta-lider small{font-size:12.5px; color:var(--gray);} .acta-nada{color:var(--gray-dim);}
+
+/* cabecera de la empresa */
+.cab-fms{display:flex; align-items:center; flex-wrap:wrap; gap:6px clamp(16px,2vw,36px); padding:8px 16px; margin-bottom:12px; background:var(--card); border:1px solid var(--line); border-radius:var(--radio);}
+.cab-fms h1{font-size:clamp(30px,3vw,42px); line-height:.95;}
+.cab-fms p{font-size:13px; line-height:1.35; color:var(--gray);}
+.cab-nivel .stars{font-size:17px; line-height:1.2;}
+.cab-nivel{padding-left:clamp(14px,1.6vw,28px); border-left:1px solid var(--line-fuerte);}
+.cab-cifras{display:flex; flex-wrap:wrap; gap:6px 0; margin-left:auto;}
+.cab-cifras > div{padding:0 clamp(10px,1.1vw,20px); border-left:1px solid var(--line-fuerte);} .cab-cifras > div:last-child{padding-right:0;} .cab-cifras dt{font-size:12.5px; color:var(--gray);} .cab-cifras dd{font-size:clamp(17px,1.5vw,21px); font-weight:700; line-height:1.2; font-variant-numeric:tabular-nums; white-space:nowrap;}
+
+/* inicio */
+.inicio{display:grid; grid-template-columns:minmax(0,1.55fr) minmax(0,1fr); gap:12px; align-items:start;}
+.inicio-juego, .inicio-pasa{display:grid; gap:12px; min-width:0;}
+.agenda, .sucesos{list-style:none;}
+.agenda li:first-child, .sucesos li:first-child{border-top:0;}
+.agenda li{display:flex; align-items:center; gap:9px; height:30px; border-top:1px solid var(--line); font-size:14px; white-space:nowrap;}
+.agenda time{flex:0 0 46px; color:var(--gray); font-variant-numeric:tabular-nums; font-size:13px;} .agenda b{font-weight:600;} .agenda small{margin-left:auto; font-size:13px; color:var(--gray); overflow:hidden; text-overflow:ellipsis;}
+.sucesos li{position:relative; display:flex; gap:9px; padding:6px 0 6px 12px; border-top:1px solid var(--line); font-size:13.5px; line-height:1.36; color:var(--texto-2);}
+.sucesos li::before{content:''; position:absolute; left:0; top:11px; width:6px; height:6px; border-radius:1px; background:var(--line-fuerte);}
+.sucesos li.good::before{background:var(--bien);} .sucesos li.bad::before{background:var(--mal);} .sucesos li.gold::before{background:var(--gold);} .sucesos li.rb::before{background:var(--info);}
+.sucesos time{flex:0 0 46px; color:var(--gray); font-size:13px; font-variant-numeric:tabular-nums;} .sucesos b{color:var(--white);}
+@media (max-width:1020px){ .inicio{grid-template-columns:1fr;} }

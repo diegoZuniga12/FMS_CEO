@@ -1,0 +1,1262 @@
+{
+ "empresario desde cero, 3 temporadas": {
+  "temporadas": [
+   {
+    "temporada": 2027,
+    "fase": "done",
+    "dia": 365,
+    "dinero": 202990,
+    "estrellas": 1,
+    "reputacion": 4,
+    "internacional": null,
+    "redBull": "Chuty",
+    "ligas": {
+     "fms_espana": [
+      "Owen",
+      "Zyko GDH",
+      "NachoLCM",
+      "Perry",
+      "Conde",
+      "ATR",
+      "Godlemon",
+      "Ortiz",
+      "Azeta",
+      "Laíño"
+     ]
+    },
+    "consultas": "eab5fba979c8"
+   },
+   {
+    "temporada": 2028,
+    "fase": "done",
+    "dia": 366,
+    "dinero": 143347,
+    "estrellas": 2,
+    "reputacion": 7,
+    "internacional": null,
+    "redBull": "G Sony",
+    "ligas": {
+     "fms_espana": [
+      "Owen",
+      "Zyko GDH",
+      "Argente",
+      "NachoLCM",
+      "Perry",
+      "ATR",
+      "Ortiz",
+      "Adriana",
+      "Godlemon",
+      "Conde"
+     ]
+    },
+    "consultas": "38b094f2fd35"
+   },
+   {
+    "temporada": 2029,
+    "fase": "done",
+    "dia": 365,
+    "dinero": 15321,
+    "estrellas": 3,
+    "reputacion": 4,
+    "internacional": null,
+    "redBull": "Jaze",
+    "ligas": {
+     "fms_espana": [
+      "Chuty",
+      "NachoLCM",
+      "Owen",
+      "Argente",
+      "Zyko GDH",
+      "Perry",
+      "ATR",
+      "Azeta",
+      "Adriana",
+      "Laíño"
+     ]
+    },
+    "consultas": "735b0cca2f65"
+   }
+  ],
+  "huellas": [
+   "2ccb77013e62",
+   "ea69c197d2a0",
+   "a4e7b91202c0",
+   "446e394df492",
+   "45a254f6c0be",
+   "439c4a764a6f",
+   "6e4faf73ca1e",
+   "c1d6043df9b9",
+   "43fdaa657ae6",
+   "0a4e65c155e6",
+   "91a0ac80c522",
+   "69293b9cd0ee",
+   "82a599e60bb0",
+   "f9da4c2c2ed0",
+   "214a70bfc186",
+   "59e278b8310d",
+   "a7940f59af2c",
+   "fc5a55a1784c",
+   "19aa0a09ac83",
+   "0b2fb8f28b8f",
+   "e54a4187fe47",
+   "5a6209298be2",
+   "43c04a38a8d7",
+   "c772f788f47e",
+   "df769ec9b272",
+   "e67a6c6c04ba",
+   "5ea5b37accf7"
+  ]
+ },
+ "empresario con 4 ligas y ranking de ascenso": {
+  "temporadas": [
+   {
+    "temporada": 2027,
+    "fase": "done",
+    "dia": 365,
+    "dinero": 20929846,
+    "estrellas": 5,
+    "reputacion": 501,
+    "internacional": "Chuty",
+    "redBull": "Aczino",
+    "ligas": {
+     "fms_espana": [
+      "Chuty",
+      "Jaloner",
+      "Arkano",
+      "Zasko",
+      "Gazir",
+      "Walls",
+      "Blon",
+      "Sara Socas",
+      "Force",
+      "Davisito"
+     ],
+     "fms_argentina": [
+      "Wos",
+      "Papo",
+      "Stuart",
+      "Replik",
+      "Kodigo",
+      "Lit Killah",
+      "Dtoke",
+      "Cacha",
+      "La Joaqui",
+      "Giro"
+     ],
+     "fms_mexico": [
+      "Jony Beltrán",
+      "Aczino",
+      "Rapder",
+      "Lobo Estepario",
+      "Azuky",
+      "RC",
+      "Dani Flow",
+      "Hadrian",
+      "Jack Andrenalina",
+      "Lobo López"
+     ],
+     "fms_chile": [
+      "El Menor",
+      "Teorema",
+      "Ricto",
+      "Nitro",
+      "Kaiser",
+      "Metalingüística",
+      "Drose",
+      "ChysteMC",
+      "Stigma",
+      "Drefquila"
+     ]
+    },
+    "consultas": "e7a66adc32d3"
+   },
+   {
+    "temporada": 2028,
+    "fase": "done",
+    "dia": 366,
+    "dinero": 22304824,
+    "estrellas": 5,
+    "reputacion": 1043,
+    "internacional": "Gazir",
+    "redBull": "Kaiser",
+    "ligas": {
+     "fms_espana": [
+      "Zasko",
+      "Chuty",
+      "Gazir",
+      "Bnet",
+      "Tirpa",
+      "El Jincho",
+      "Arkano",
+      "Sara Socas",
+      "Blon",
+      "Guanyar"
+     ],
+     "fms_argentina": [
+      "Larrix",
+      "Kodigo",
+      "Replik",
+      "Stuart",
+      "Papo",
+      "TiagoPZK",
+      "Cacha",
+      "Duki",
+      "Dtoke",
+      "Paulo Londra"
+     ],
+     "fms_mexico": [
+      "Lobo Estepario",
+      "Soni Montiel",
+      "Aczino",
+      "Jony Beltrán",
+      "Azuky",
+      "RC",
+      "Rapder",
+      "Hadrian",
+      "Dani Flow",
+      "Tess La"
+     ],
+     "fms_chile": [
+      "El Menor",
+      "Metalingüística",
+      "Teorema",
+      "Ricto",
+      "Acertijo",
+      "Drose",
+      "Kaiser",
+      "Nitro",
+      "ChysteMC",
+      "Rodamiento"
+     ]
+    },
+    "consultas": "73388fc13a1d"
+   }
+  ],
+  "huellas": [
+   "c89e93bd8b4e",
+   "7d1e699ad04e",
+   "9502e52c2dcd",
+   "a7a1fd272c97",
+   "f4f7190085ea",
+   "2e27747b0b7e",
+   "f12274b8440b",
+   "59cd4549ad35",
+   "f672fcb0f255",
+   "ef173566475c",
+   "51a3cbc84741",
+   "b95f892ff52b",
+   "0d62965e0c08",
+   "ba5f7128bec8",
+   "26b32bd62df5",
+   "91c0108b86fc",
+   "a67097debeea",
+   "cd058c75fdc4"
+  ]
+ },
+ "empresario con FMS Under y Vida o muerte": {
+  "temporadas": [
+   {
+    "temporada": 2027,
+    "fase": "done",
+    "dia": 365,
+    "dinero": 20406173,
+    "estrellas": 4,
+    "reputacion": 254,
+    "internacional": null,
+    "redBull": "Kaiser",
+    "ligas": {
+     "fms_espana": [
+      "Skone",
+      "Chuty",
+      "Jaloner",
+      "Walls",
+      "Gazir",
+      "Arkano",
+      "Sara Socas",
+      "Blon",
+      "Force",
+      "Davisito"
+     ],
+     "fms_colombia": [
+      "Carpediem",
+      "Valles-T",
+      "Fat N",
+      "Lokillo",
+      "Marithea",
+      "Filósofo",
+      "Airon",
+      "Urko",
+      "Visionario",
+      "JM Serna"
+     ]
+    },
+    "consultas": "3dd9b9ff7d42"
+   },
+   {
+    "temporada": 2028,
+    "fase": "done",
+    "dia": 366,
+    "dinero": 20988488,
+    "estrellas": 5,
+    "reputacion": 510,
+    "internacional": null,
+    "redBull": "Skone",
+    "ligas": {
+     "fms_espana": [
+      "Chuty",
+      "Bnet",
+      "Arkano",
+      "Gazir",
+      "Skone",
+      "Rayban",
+      "Blon",
+      "El Jincho",
+      "Sara Socas",
+      "Guanyar"
+     ],
+     "fms_colombia": [
+      "Valles-T",
+      "Marithea",
+      "Carpediem",
+      "Filósofo",
+      "Fat N",
+      "Airon",
+      "Lokillo",
+      "Puppy",
+      "Urko",
+      "Pandora"
+     ]
+    },
+    "consultas": "1c7eaab2f3b3"
+   }
+  ],
+  "huellas": [
+   "809b0ac7693d",
+   "962bd7d0bb87",
+   "d16a2927e2ac",
+   "789ab9f662cf",
+   "655d63083455",
+   "6960fb12b1f9",
+   "44cb5dcb3f2f",
+   "11b327750186",
+   "ea5aabc965e0",
+   "b59ae42a9ad9",
+   "7431c90bc883",
+   "945d719e0bbc",
+   "c90e64ff9801",
+   "939c70ba9790",
+   "1bf0f6654447",
+   "2600568dd45f",
+   "a5718c320d53",
+   "2352dfa62e83"
+  ]
+ },
+ "sandbox con todas las ligas": {
+  "temporadas": [
+   {
+    "temporada": 2027,
+    "fase": "done",
+    "dia": 365,
+    "dinero": 1000002436651,
+    "estrellas": 5,
+    "reputacion": 2040,
+    "internacional": "Marithea",
+    "redBull": "Aczino",
+    "ligas": {
+     "fms_espana": [
+      "Chuty",
+      "Bnet",
+      "Gazir",
+      "Arkano",
+      "El Jincho",
+      "Force",
+      "Blon",
+      "Davisito",
+      "Guanyar",
+      "Ibai"
+     ],
+     "fms_argentina": [
+      "Trueno",
+      "Acru",
+      "Ysy A",
+      "Wos",
+      "Duki",
+      "Papo",
+      "TiagoPZK",
+      "Dtoke",
+      "Paulo Londra",
+      "Lit Killah"
+     ],
+     "fms_mexico": [
+      "Aczino",
+      "Jony Beltrán",
+      "Azuky",
+      "Rapder",
+      "RC",
+      "Lobo Estepario",
+      "Dani Flow",
+      "Jack Andrenalina",
+      "Hadrian",
+      "Lobo López"
+     ],
+     "fms_chile": [
+      "Nitro",
+      "El Menor",
+      "Ricto",
+      "Teorema",
+      "Kaiser",
+      "Metalingüística",
+      "Stigma",
+      "Drose",
+      "ChysteMC",
+      "Drefquila"
+     ],
+     "fms_peru": [
+      "Jaze",
+      "Nekroos",
+      "KG",
+      "Skill",
+      "Kian",
+      "Vijay Kesh",
+      "Choque",
+      "Almendrades",
+      "Jota",
+      "Sumeria"
+     ],
+     "fms_colombia": [
+      "Marithea",
+      "Valles-T",
+      "Lokillo",
+      "Filósofo",
+      "Carpediem",
+      "Fat N",
+      "Visionario",
+      "Urko",
+      "Airon",
+      "JM Serna"
+     ],
+     "fms_ws": [
+      "Jaze",
+      "Aczino",
+      "Trueno",
+      "Papo",
+      "Chuty",
+      "Wos",
+      "Azuky",
+      "Duki",
+      "Lit Killah",
+      "Ibai"
+     ]
+    },
+    "consultas": "167d248e3a3f"
+   },
+   {
+    "temporada": 2028,
+    "fase": "done",
+    "dia": 366,
+    "dinero": 1000005400467,
+    "estrellas": 5,
+    "reputacion": 2880,
+    "internacional": "El Menor",
+    "redBull": "Lokillo",
+    "ligas": {
+     "fms_espana": [
+      "Bnet",
+      "Gazir",
+      "Skone",
+      "Chuty",
+      "Arkano",
+      "El Jincho",
+      "Force",
+      "Walls",
+      "Blon",
+      "Davisito"
+     ],
+     "fms_argentina": [
+      "Ysy A",
+      "Trueno",
+      "Papo",
+      "Acru",
+      "Wos",
+      "TiagoPZK",
+      "Dtoke",
+      "Duki",
+      "Mecha",
+      "Cacha"
+     ],
+     "fms_mexico": [
+      "Azuky",
+      "Aczino",
+      "Rapder",
+      "Lobo Estepario",
+      "Jony Beltrán",
+      "RC",
+      "Dani Flow",
+      "Skiper",
+      "Jack Andrenalina",
+      "Tess La"
+     ],
+     "fms_chile": [
+      "El Menor",
+      "Ricto",
+      "Kaiser",
+      "Nitro",
+      "Metalingüística",
+      "Teorema",
+      "Drose",
+      "Mcmadetuhermana",
+      "Stigma",
+      "Acertijo"
+     ],
+     "fms_peru": [
+      "KG",
+      "Jaze",
+      "Nekroos",
+      "Skill",
+      "Vijay Kesh",
+      "Kian",
+      "Mordekai",
+      "Almendrades",
+      "Dexuz",
+      "Choque"
+     ],
+     "fms_colombia": [
+      "Marithea",
+      "Valles-T",
+      "Lokillo",
+      "Carpediem",
+      "Fat N",
+      "Urko",
+      "Visionario",
+      "Filósofo",
+      "Puppy",
+      "Pandora"
+     ],
+     "fms_ws": [
+      "Jaze",
+      "Chuty",
+      "Wos",
+      "Lit Killah",
+      "Azuky",
+      "Aczino",
+      "Papo",
+      "Trueno",
+      "Duki",
+      "Ibai"
+     ]
+    },
+    "consultas": "29c2a75ec46c"
+   }
+  ],
+  "huellas": [
+   "a333c85c7d3b",
+   "3459b83dcb90",
+   "1b1d4acdb3ba",
+   "8ce01f17d739",
+   "614825ce9d3c",
+   "a3680432e769",
+   "2a77a2778de8",
+   "a7eb9097d604",
+   "a8401157ddb7",
+   "7324b943e50d",
+   "0b4e04154bb5",
+   "6a7bd193683e",
+   "20674383da92",
+   "721533185077",
+   "c85fd432e9e1",
+   "d37efcd7add3",
+   "8bb738b10eda",
+   "9a7aadfa6a63"
+  ]
+ },
+ "pandemia": {
+  "temporadas": [
+   {
+    "temporada": 2027,
+    "fase": "done",
+    "dia": 365,
+    "dinero": 19548969,
+    "estrellas": 2,
+    "reputacion": 344,
+    "internacional": null,
+    "redBull": "Marithea",
+    "ligas": {
+     "fms_espana": [
+      "Jaloner",
+      "Chuty",
+      "Gazir",
+      "Arkano",
+      "Walls",
+      "Blon",
+      "Sara Socas",
+      "Force",
+      "El Jincho",
+      "Davisito"
+     ],
+     "fms_mexico": [
+      "Aczino",
+      "Lobo Estepario",
+      "Rapder",
+      "Azuky",
+      "Jony Beltrán",
+      "RC",
+      "Jack Andrenalina",
+      "Hadrian",
+      "Dani Flow",
+      "Lobo López"
+     ],
+     "fms_peru": [
+      "Jota",
+      "Nekroos",
+      "Skill",
+      "Vijay Kesh",
+      "KG",
+      "Choque",
+      "Xplain",
+      "Sumeria",
+      "Almendrades",
+      "Kian"
+     ]
+    },
+    "consultas": "f7df18e85f3b"
+   },
+   {
+    "temporada": 2028,
+    "fase": "done",
+    "dia": 366,
+    "dinero": 19024907,
+    "estrellas": 2,
+    "reputacion": 717,
+    "internacional": null,
+    "redBull": "Wos",
+    "ligas": {
+     "fms_espana": [
+      "Gazir",
+      "Zasko",
+      "Chuty",
+      "Sara Socas",
+      "Arkano",
+      "Mr. Ego",
+      "Force",
+      "Tirpa",
+      "Blon",
+      "Guanyar"
+     ],
+     "fms_mexico": [
+      "Aczino",
+      "Skiper",
+      "RC",
+      "Azuky",
+      "Rapder",
+      "Jony Beltrán",
+      "Lobo Estepario",
+      "Jack Andrenalina",
+      "Hadrian",
+      "Tess La"
+     ],
+     "fms_peru": [
+      "Skill",
+      "Jaze",
+      "Nekroos",
+      "KG",
+      "Vijay Kesh",
+      "Jota",
+      "Xplain",
+      "Choque",
+      "Sumeria",
+      "Dexuz"
+     ]
+    },
+    "consultas": "ca90ffca373c"
+   }
+  ],
+  "huellas": [
+   "bf1b71d021c6",
+   "0ddafcc1f27a",
+   "05a37bdb9855",
+   "79e8f0605f0b",
+   "6f8604d137f4",
+   "951a89b792a0",
+   "3dea188b86c7",
+   "6681e4ed6464",
+   "d085dd9f7872",
+   "98f3f0bc25b1",
+   "0b584f908c20",
+   "5e93a833f934",
+   "5dd46a103610",
+   "1953d7b1ddf7",
+   "e3926c767177",
+   "f4a4bda7ac4c",
+   "4dacb586be66",
+   "cdd3e35bd0f0"
+  ]
+ },
+ "a mano: 9 jornadas, Internacional y Under": {
+  "temporadas": [
+   {
+    "temporada": 2027,
+    "fase": "done",
+    "dia": 365,
+    "dinero": 21175348,
+    "estrellas": 5,
+    "reputacion": 522,
+    "internacional": "Gazir",
+    "redBull": "Aczino",
+    "ligas": {
+     "fms_espana": [
+      "Jaloner",
+      "Chuty",
+      "Gazir",
+      "Arkano",
+      "Zasko",
+      "Blon",
+      "Walls",
+      "Force",
+      "Sara Socas",
+      "Davisito"
+     ],
+     "fms_argentina": [
+      "Papo",
+      "Trueno",
+      "Stuart",
+      "Dtoke",
+      "TiagoPZK",
+      "Kodigo",
+      "Replik",
+      "Cacha",
+      "La Joaqui",
+      "Giro"
+     ],
+     "fms_mexico": [
+      "Aczino",
+      "Jony Beltrán",
+      "RC",
+      "Rapder",
+      "Azuky",
+      "Lobo Estepario",
+      "Hadrian",
+      "Jack Andrenalina",
+      "Lobo López",
+      "Dani Flow"
+     ],
+     "fms_chile": [
+      "El Menor",
+      "Kaiser",
+      "Teorema",
+      "Ricto",
+      "Drose",
+      "Nitro",
+      "Metalingüística",
+      "Stigma",
+      "ChysteMC",
+      "Drefquila"
+     ]
+    },
+    "pausas": {
+     "uq": 50,
+     "replace": 2,
+     "lineup": 5,
+     "true": 36,
+     "pairs": 36,
+     "fms": 36,
+     "stream": 36,
+     "rb": 12,
+     "exhib": 2,
+     "fu": 4,
+     "ijud": 1,
+     "ispk": 1,
+     "vote": 1
+    },
+    "consultas": "1e5f46d680e9"
+   },
+   {
+    "temporada": 2028,
+    "fase": "done",
+    "dia": 366,
+    "dinero": 22786753,
+    "estrellas": 5,
+    "reputacion": 1061,
+    "internacional": "El Menor",
+    "redBull": "Chuty",
+    "ligas": {
+     "fms_espana": [
+      "Arkano",
+      "Chuty",
+      "Bnet",
+      "Zasko",
+      "Gazir",
+      "El Jincho",
+      "Blon",
+      "Force",
+      "Bélico",
+      "Guanyar"
+     ],
+     "fms_argentina": [
+      "Stuart",
+      "Wos",
+      "TiagoPZK",
+      "Trueno",
+      "Papo",
+      "Replik",
+      "Kodigo",
+      "Dtoke",
+      "Cacha",
+      "MP"
+     ],
+     "fms_mexico": [
+      "Aczino",
+      "Azuky",
+      "Jony Beltrán",
+      "Rapder",
+      "Lobo Estepario",
+      "RC",
+      "Skiper",
+      "Maquiavélico",
+      "B One",
+      "Hadrian"
+     ],
+     "fms_chile": [
+      "Ricto",
+      "Teorema",
+      "El Menor",
+      "Nitro",
+      "Kaiser",
+      "Acertijo",
+      "Drose",
+      "Metalingüística",
+      "Stigma",
+      "Plets"
+     ]
+    },
+    "pausas": {
+     "uq": 43,
+     "replace": 2,
+     "lineup": 5,
+     "true": 36,
+     "pairs": 36,
+     "fms": 36,
+     "stream": 36,
+     "rb": 12,
+     "exhib": 2,
+     "fu": 4,
+     "ijud": 1,
+     "ispk": 1,
+     "vote": 1
+    },
+    "consultas": "c1dcb3df10db"
+   }
+  ],
+  "huellas": [
+   "9ba9295041ed",
+   "83fa020b0be7",
+   "9e7c40542d50",
+   "a087d799632a",
+   "e0665be95e9d",
+   "c0548e38e5b7",
+   "80e6a13c6f06",
+   "92296a6579bb",
+   "12aef991cc30",
+   "a389fc3fb68e",
+   "ae5b56b957ef",
+   "df67d6535404",
+   "cff3e4edcdfa",
+   "169e06c9992c",
+   "bed540c16ff4",
+   "6a1495d4e39e",
+   "00041bb155a8",
+   "c0f6db633fb4",
+   "318bc9ba2823",
+   "cc0a6e20ac92",
+   "bb29e9a23a9d",
+   "5b2a84b67391",
+   "d8c2a423f01d",
+   "11350b8f8008"
+  ]
+ },
+ "a mano: formato de 5 jornadas con World Series": {
+  "temporadas": [
+   {
+    "temporada": 2027,
+    "fase": "done",
+    "dia": 365,
+    "dinero": 1000003162860,
+    "estrellas": 5,
+    "reputacion": 2097,
+    "internacional": "Chuty",
+    "redBull": "El Menor",
+    "ligas": {
+     "fms_espana": [
+      "Gazir",
+      "Chuty",
+      "Arkano",
+      "Bnet",
+      "El Jincho",
+      "Blon",
+      "Davisito",
+      "Force",
+      "Ibai",
+      "Guanyar"
+     ],
+     "fms_argentina": [
+      "Acru",
+      "Papo",
+      "Trueno",
+      "Ysy A",
+      "Wos",
+      "TiagoPZK",
+      "Lit Killah",
+      "Dtoke",
+      "Duki",
+      "Paulo Londra"
+     ],
+     "fms_mexico": [
+      "Aczino",
+      "Jony Beltrán",
+      "Azuky",
+      "RC",
+      "Lobo Estepario",
+      "Rapder",
+      "Hadrian",
+      "Dani Flow",
+      "Jack Andrenalina",
+      "Lobo López"
+     ],
+     "fms_chile": [
+      "El Menor",
+      "Ricto",
+      "Teorema",
+      "Nitro",
+      "Metalingüística",
+      "Drose",
+      "Kaiser",
+      "ChysteMC",
+      "Stigma",
+      "Drefquila"
+     ],
+     "fms_peru": [
+      "Skill",
+      "Jaze",
+      "Nekroos",
+      "Vijay Kesh",
+      "KG",
+      "Jota",
+      "Almendrades",
+      "Kian",
+      "Sumeria",
+      "Choque"
+     ],
+     "fms_colombia": [
+      "Valles-T",
+      "Carpediem",
+      "Marithea",
+      "Lokillo",
+      "Visionario",
+      "Filósofo",
+      "Fat N",
+      "Urko",
+      "Airon",
+      "JM Serna"
+     ],
+     "fms_ws": [
+      "Chuty",
+      "Papo",
+      "Jaze",
+      "Aczino",
+      "Wos",
+      "Azuky",
+      "Lit Killah",
+      "Trueno",
+      "Duki",
+      "Ibai"
+     ]
+    },
+    "pausas": {
+     "uq": 45,
+     "lineup": 8,
+     "true": 35,
+     "pairs": 35,
+     "fms": 35,
+     "stream": 35,
+     "rb": 12,
+     "exhib": 62,
+     "ijud": 1,
+     "ispk": 1,
+     "vote": 1
+    },
+    "consultas": "0a7f61606383"
+   },
+   {
+    "temporada": 2028,
+    "fase": "done",
+    "dia": 366,
+    "dinero": 1000007027394,
+    "estrellas": 5,
+    "reputacion": 3009,
+    "internacional": "Nekroos",
+    "redBull": "Nekroos",
+    "ligas": {
+     "fms_espana": [
+      "Jaloner",
+      "Chuty",
+      "Gazir",
+      "Skone",
+      "Bnet",
+      "Walls",
+      "Arkano",
+      "Blon",
+      "Davisito",
+      "Force"
+     ],
+     "fms_argentina": [
+      "Mecha",
+      "Acru",
+      "Trueno",
+      "Ysy A",
+      "Lit Killah",
+      "Papo",
+      "Wos",
+      "Dtoke",
+      "Replik",
+      "TiagoPZK"
+     ],
+     "fms_mexico": [
+      "Jony Beltrán",
+      "Aczino",
+      "Azuky",
+      "Rapder",
+      "Lobo Estepario",
+      "Skiper",
+      "Hadrian",
+      "RC",
+      "Dani Flow",
+      "Tess La"
+     ],
+     "fms_chile": [
+      "El Menor",
+      "Teorema",
+      "Acertijo",
+      "Nitro",
+      "Metalingüística",
+      "Ricto",
+      "Kaiser",
+      "Drose",
+      "ChysteMC",
+      "Mcmadetuhermana"
+     ],
+     "fms_peru": [
+      "KG",
+      "Jaze",
+      "Nekroos",
+      "Skill",
+      "Vijay Kesh",
+      "Almendrades",
+      "Kian",
+      "Jota",
+      "Mordekai",
+      "Dexuz"
+     ],
+     "fms_colombia": [
+      "Urko",
+      "Carpediem",
+      "Marithea",
+      "Lokillo",
+      "Valles-T",
+      "Visionario",
+      "Filósofo",
+      "Fat N",
+      "Ñko",
+      "Pandora"
+     ],
+     "fms_ws": [
+      "Papo",
+      "Aczino",
+      "Wos",
+      "Jaze",
+      "Chuty",
+      "Azuky",
+      "Lit Killah",
+      "Duki",
+      "Trueno",
+      "Ibai"
+     ]
+    },
+    "pausas": {
+     "uq": 42,
+     "replace": 1,
+     "lineup": 8,
+     "true": 35,
+     "pairs": 35,
+     "rb": 12,
+     "fms": 35,
+     "stream": 35,
+     "exhib": 60,
+     "ijud": 1,
+     "ispk": 1,
+     "vote": 1
+    },
+    "consultas": "0bf9b4c952e4"
+   }
+  ],
+  "huellas": [
+   "e9a72c7f895c",
+   "7ed29f3f698c",
+   "51aa9d686d76",
+   "88018ac9908d",
+   "bb4736a91d53",
+   "d865fad5eb02",
+   "af3bacff22ba",
+   "57481cfb7f3e",
+   "f167041c0df0",
+   "9b8600ac6f93",
+   "3d621bfad2c0",
+   "5481cfde12ea",
+   "f18ad758a1cd",
+   "93fcef673b5e",
+   "212f75d8bb81",
+   "599c2e7248f6",
+   "b43bea12abe7",
+   "97b07ffcbb69",
+   "3306d415baa6",
+   "e86e38843208",
+   "007b0f6150ed",
+   "331fa01f9780",
+   "6951a9ca0611",
+   "80929d434ac3",
+   "e4de024863de",
+   "b1a9ecf90804"
+  ]
+ },
+ "a mano: formato de 11 jornadas": {
+  "temporadas": [
+   {
+    "temporada": 2027,
+    "fase": "done",
+    "dia": 365,
+    "dinero": 20457553,
+    "estrellas": 4,
+    "reputacion": 298,
+    "internacional": null,
+    "redBull": "Chuty",
+    "ligas": {
+     "fms_espana": [
+      "Jaloner",
+      "Gazir",
+      "Bnet",
+      "Chuty",
+      "Arkano",
+      "Skone",
+      "Sara Socas",
+      "Blon",
+      "Zasko",
+      "Force",
+      "Davisito",
+      "Guanyar"
+     ],
+     "fms_peru": [
+      "Jaze",
+      "Skill",
+      "Nekroos",
+      "Vijay Kesh",
+      "KG",
+      "Jota",
+      "Choque",
+      "Kian",
+      "Mordekai",
+      "Almendrades",
+      "Sumeria",
+      "Dexuz"
+     ]
+    },
+    "pausas": {
+     "uq": 33,
+     "replace": 1,
+     "lineup": 2,
+     "true": 22,
+     "pairs": 22,
+     "rb": 11,
+     "fms": 22,
+     "stream": 22,
+     "exhib": 1,
+     "vote": 1
+    },
+    "consultas": "6fd005548a2b"
+   },
+   {
+    "temporada": 2028,
+    "fase": "done",
+    "dia": 366,
+    "dinero": 21192056,
+    "estrellas": 5,
+    "reputacion": 627,
+    "internacional": null,
+    "redBull": "Gazir",
+    "ligas": {
+     "fms_espana": [
+      "Chuty",
+      "Skone",
+      "Gazir",
+      "Bnet",
+      "Zasko",
+      "Sweet Pain",
+      "Walls",
+      "Arkano",
+      "El Jincho",
+      "Sara Socas",
+      "Force",
+      "Blon"
+     ],
+     "fms_peru": [
+      "Jaze",
+      "Skill",
+      "KG",
+      "Jota",
+      "Nekroos",
+      "Vijay Kesh",
+      "Choque",
+      "Kian",
+      "Diego MC",
+      "Xplain",
+      "Mordekai",
+      "Almendrades"
+     ]
+    },
+    "pausas": {
+     "uq": 29,
+     "replace": 1,
+     "lineup": 2,
+     "true": 22,
+     "pairs": 22,
+     "rb": 11,
+     "fms": 22,
+     "stream": 22,
+     "vote": 1
+    },
+    "consultas": "d06340b042da"
+   }
+  ],
+  "huellas": [
+   "7ca9603dba97",
+   "5c0ec3b0cfcd",
+   "a19c7f29c694",
+   "564529c66d67",
+   "655d47ccbb18",
+   "5541282ca6df",
+   "dbfb315dac2b",
+   "153dec7d4648",
+   "0126f2d2e114",
+   "c58c4e16b9b7",
+   "0552fca41a96",
+   "e05298e46d26",
+   "cda47eb63ddd",
+   "edc2b39d4047",
+   "9e164286c385",
+   "3a73ba504290",
+   "d49e88669a68",
+   "502feff4632d",
+   "a712696f2b25",
+   "687852b6a788",
+   "09ced2269c24",
+   "a3ded94f302d"
+  ]
+ }
+}

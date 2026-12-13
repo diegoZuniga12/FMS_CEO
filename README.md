@@ -8,6 +8,19 @@ Juego de fans · gratuito · sin ánimo de lucro · funciona sin internet</p>
 
 ---
 
+## 🖤 Esta versión
+Soy fan del juego y lo modifiqué por gusto: lo pasé a Vue, rediseñé las pantallas de PC y le añadí un mundo que sigue vivo alrededor de tu empresa.
+
+- **Jugar en el navegador (PC):** https://diegozuniga12.github.io/FMS_CEO/
+- **Mi Instagram:** [@diego_villawolf](https://www.instagram.com/diego_villawolf/)
+- **Juego original:** de Medster (@MedsterRM), en [jasalvadormoreno/FMS_CEO](https://github.com/jasalvadormoreno/FMS_CEO). Todo el mérito de la idea y del juego es suyo.
+
+Está pensada para PC. Los sorteos, las batallas en directo, las ceremonias y Red Bull aún no tienen el diseño nuevo.
+
+Lo de abajo es el README del juego original, con las instrucciones de compilación puestas al día.
+
+---
+
 ## 🎮 Descargar y jugar
 
 ### Windows
@@ -63,16 +76,18 @@ El proyecto está en la carpeta **`android/`**. Es una app que abre el juego a p
 Necesitas [Node.js](https://nodejs.org/) instalado.
 
 ```bash
-npm install
-npm start           # abre el juego en una ventana
-npm run build:win   # genera dist/FMS_CEO.exe
+npm install                # herramientas de la app de escritorio
+npm install --prefix web   # herramientas del juego
+npm start                  # compila el juego y lo abre en una ventana
+npm run build:win          # compila el juego y genera dist/FMS_CEO.exe
 ```
 > Compílalo desde Windows. En Linux/Mac, `electron-builder` necesita Wine para poner el icono al ejecutable.
 
 ## 📁 Archivos
 | Archivo | Qué es |
 |---|---|
-| `index.html` | El juego completo (todo incluido en un solo archivo) |
+| `web/` | El juego en Vue 3. Es lo que lleva la app de escritorio ([cómo está organizado](web/README.md)) |
+| `index.html` | La versión anterior, completa en un solo archivo. La usan la web para móvil y la app de Android |
 | `main.js` | Ventana de escritorio (Electron) |
 | `package.json` | Configuración para compilar el `.exe` |
 | `manifest.webmanifest` | Configuración de la app para móvil (pantalla completa, horizontal, icono) |

@@ -1,0 +1,55 @@
+/* =====================================================================
+   Sistema de diseño de FMS CEO: «el acta y el cartel».
+   Gestionar se lee como el acta del jurado: filas finas, cifras alineadas, letra normal.
+   Competir se ve como un cartel: fotos grandes y letra de póster. Se explica en docs/REDISENO.md.
+   ===================================================================== */
+:root{
+  /* superficies: asfalto, de más hondo a más cercano */
+  --bg-hondo:#08090b;
+  --bg:#0c0e10;          /* el fondo que separa unos bloques de otros */
+  --bg-alt:#16191d;      /* cuerpo de un bloque */
+  --card:#1f2429;        /* franja de título y piezas dentro de un bloque */
+  --card-hover:#292f36;
+  --line:#2c3238;
+  --line-fuerte:#424952;
+
+  /* texto: hueso */
+  --white:#f1eee7;
+  --texto-2:#ccd0d3;
+  --gray:#9da3aa;
+  --gray-dim:#6f767e;
+
+  /* marca y acción; dentro de una liga toma su color (themeEl, en interfaz.js) */
+  --red:#e2101f;
+  --red-bright:#ff3344;
+  --red-dark:#7a0a13;
+
+  /* títulos y máxima categoría: solo eso es dorado */
+  --gold:#d9b24a;
+  --gold-claro:#f0d68a;
+  --gold-borde:#5f4e1d;
+  --gold-fondo:#221d10;
+  --silver:#b7b9bd;
+  --bronze:#b0692f;
+
+  /* estados. Perder no es rojo: el rojo es la marca */
+  --bien:#52c98e;   --bien-borde:#23513c;  --bien-fondo:#14261e;
+  --mal:#ff8465;    --mal-borde:#5d3024;   --mal-fondo:#2a1813;
+  --aviso:#e8b755;  --aviso-borde:#5a4720; --aviso-fondo:#272012;
+  --info:#7fb4e3;   --info-borde:#2c4459;  --info-fondo:#14202b;
+  --dato:#c9cdd0;   /* relleno de una barra que solo informa */
+
+  /* letra: cartel solo para competir, texto para gestionar, estrecha para columnas apretadas */
+  --font-display:'Bebas Neue', 'Impact', 'Arial Narrow', sans-serif;
+  --font-body:'Barlow', 'Helvetica Neue', Arial, sans-serif;
+  --font-cond:'Barlow Condensed', 'Arial Narrow', sans-serif;
+
+  --radio:7px;
+  --radio-s:4px;
+  --sombra:0 18px 50px rgba(0,0,0,.55);
+  --rapido:140ms;
+  --normal:260ms;
+  --curva:cubic-bezier(.16,1,.3,1);
+
+  --carril:0px;   /* ancho de la navegación lateral; lo pone carril.css */
+}

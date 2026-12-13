@@ -6,19 +6,38 @@
   "author": "Medster (@MedsterRM)",
   "main": "main.js",
   "scripts": {
-    "start": "electron .",
-    "build:win": "electron-builder --win portable --x64"
+    "web": "npm --prefix web run build",
+    "start": "npm run web && electron .",
+    "build:win": "npm run web && electron-builder --win portable --x64"
   },
   "devDependencies": {
     "electron": "31.7.7",
-    "electron-builder": "24.13.3"
+    "electron-builder": "^26.18.0"
   },
   "build": {
     "appId": "com.medster.fmsceo",
     "productName": "FMS CEO",
-    "files": ["main.js", "index.html", "build/icon.png"],
-    "win": { "target": [{ "target": "portable", "arch": ["x64"] }], "icon": "build/icon.ico" },
-    "portable": { "artifactName": "FMS_CEO.exe" },
-    "directories": { "output": "dist" }
+    "files": [
+      "main.js",
+      "web/dist/**",
+      "build/icon.png"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico"
+    },
+    "portable": {
+      "artifactName": "FMS_CEO.exe"
+    },
+    "directories": {
+      "output": "dist"
+    }
   }
 }

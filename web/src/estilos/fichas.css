@@ -1,0 +1,35 @@
+/* ---------- detail views ---------- */
+.detail-head{display:flex; align-items:center; gap:16px; margin-bottom:22px; flex-wrap:wrap;}
+.detail-head .thumb-lg{width:64px;height:64px;border-radius:12px; background:var(--card); border:1px solid var(--line); display:flex; align-items:center;justify-content:center; overflow:hidden;}
+.detail-head .thumb-lg img{width:100%;height:100%;object-fit:cover;}
+.detail-head h1{font-size:36px;}
+.back-link{font-family:var(--font-cond); font-size:14px; color:var(--gray); text-transform:uppercase; letter-spacing:0.05em; display:inline-flex; align-items:center; gap:6px; margin-bottom:14px; cursor:pointer; font-weight:600;}
+.back-link:hover{color:var(--white);}
+
+
+
+.counter{font-family:var(--font-cond); font-size:15px; font-weight:700;}
+.counter .n{color:var(--red-bright);}
+.searchbox{width:220px;}
+.pick-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:8px; max-height:420px; overflow-y:auto; padding-right:4px;}
+
+
+
+
+
+
+
+.pick-h2h-count{flex-shrink:0; font-family:var(--font-cond); font-size:11px; font-weight:700; color:var(--gray); white-space:nowrap; margin-left:6px;}
+.pick-item{
+  display:flex; align-items:center; gap:9px; background:var(--card); border:1px solid var(--line); border-radius:8px;
+  padding:9px 11px; cursor:pointer; transition:all .12s;
+}
+.pick-item:hover{border-color:var(--line-fuerte);}
+.pick-item.checked{border-color:var(--red); background:color-mix(in srgb, var(--red) 10%, transparent);}
+.pick-item.disabled{opacity:0.35; cursor:not-allowed;}
+.pick-item.relegated{filter:grayscale(1); opacity:0.65; cursor:not-allowed; border-color:var(--red-dark);}
+.pick-item input{accent-color:var(--red);}
+.pick-item .pname{font-weight:600; font-size:14.5px;}
+.pick-item .pcountry{font-family:var(--font-cond); font-size:12px; color:var(--gray);}
+.relegated-tag{font-family:var(--font-cond); font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--red-bright); margin-top:1px;}
+.league-badge-tag{display:inline-block; font-family:var(--font-cond); font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; padding:2px 7px; border-radius:5px; margin-top:3px;}

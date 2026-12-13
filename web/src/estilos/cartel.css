@@ -1,0 +1,45 @@
+/* =====================================================================
+   El cartel: todo lo que se compite. Fotos grandes, letra de póster y el color de cada liga.
+   ===================================================================== */
+.cara{position:absolute; inset:0; display:flex; justify-content:space-between;}
+.cara-lado{position:relative; display:flex; align-items:flex-end; width:50%; height:100%; padding:0; background:none; color:var(--white); text-align:left; overflow:hidden;}
+.cara-lado.der{flex-direction:row-reverse; text-align:right;}
+.cara-foto{position:absolute; top:0; bottom:0; left:0; aspect-ratio:1; display:flex; align-items:center; justify-content:center; font-family:var(--font-display); font-size:80px; overflow:hidden; mask-image:linear-gradient(90deg,#000 52%,transparent 98%);}
+.cara-lado.der .cara-foto{left:auto; right:0; mask-image:linear-gradient(270deg,#000 52%,transparent 98%);}
+.cara-foto img{width:100%; height:100%; object-fit:cover; transition:transform var(--normal) var(--curva);}
+.cara-lado:hover .cara-foto img{transform:scale(1.04);} .cara-lado:focus-visible{outline-offset:-3px;}
+.cara-lado::after{content:''; position:absolute; inset:45% 0 0; background:linear-gradient(transparent, rgba(11,13,15,.92));}
+.cara-txt{position:relative; z-index:1; display:grid; padding:0 14px 10px; min-width:0;}
+.cara-txt strong{font-family:var(--font-display); font-weight:400; font-size:clamp(24px,2.5vw,38px); line-height:.95; letter-spacing:.015em; white-space:nowrap; text-shadow:0 1px 10px rgba(11,13,15,.8);}
+.cara-txt small{font-size:13px; color:var(--texto-2); font-variant-numeric:tabular-nums;}
+.cara-medio{display:none;}
+
+.cartel{position:relative; height:clamp(156px,27vh,250px); overflow:hidden; border-radius:var(--radio); background:linear-gradient(90deg, var(--bg-hondo) 12%, color-mix(in srgb, var(--liga, var(--red)) 38%, var(--bg-hondo)) 50%, var(--bg-hondo) 88%);}
+.cartel-txt{position:absolute; inset:0 24%; z-index:2; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:clamp(3px,.8vh,8px); text-align:center; pointer-events:none;}
+.cartel-cuando{font-size:13.5px; color:var(--texto-2);} .cartel-cuando b{color:var(--white);}
+.cartel-titulo{display:flex; align-items:center; justify-content:center; gap:10px; padding:0; background:none; color:var(--white); pointer-events:auto;}
+.cartel-titulo img{border-radius:var(--radio-s); flex:none;}
+.cartel-titulo h2{font-family:var(--font-display); font-weight:400; font-size:clamp(28px,3vw,46px); line-height:.95; letter-spacing:.015em; text-align:left;}
+button.cartel-titulo:hover h2{text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:5px;}
+.cartel-detalle{font-size:14.5px; font-weight:600;}
+.cartel-asunto{margin-top:2px; font-size:13px; color:var(--texto-2);}
+.cartel .casillas i{background:rgba(241,238,231,.2);} .cartel .casillas i.si{background:var(--white);} .cartel .casillas i.toca{background:none; box-shadow:inset 0 0 0 2px var(--white);}
+/* un solo protagonista: foto a un lado y el texto ocupa el resto */
+.cartel.de-1{background:linear-gradient(90deg, var(--bg-hondo) 20%, color-mix(in srgb, var(--liga, var(--red)) 38%, var(--bg-hondo)) 78%);}
+.cartel.de-1 .cartel-txt{inset:0 4% 0 46%;} .cartel.de-1 .cara-lado{width:46%;} .cartel.de-1 .cara-lado::after{mask-image:linear-gradient(90deg,#000 45%,transparent 95%);}
+.cartel.de-0 .cartel-txt{inset:0 4%;} .cartel.de-0{background:linear-gradient(90deg, var(--bg-hondo), color-mix(in srgb, var(--liga, var(--red)) 38%, var(--bg-hondo)));}
+.cartel-botones{display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:4px; pointer-events:auto;}
+
+.cartel-grande{font-family:var(--font-display); font-weight:400; font-size:clamp(38px,4.4vw,66px); line-height:.92; letter-spacing:.015em;}
+.cartel.de-oro h2{color:var(--gold-claro);}
+/* los dieciséis del Internacional */
+.line-up{display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); gap:8px;}
+.line-up-uno{position:relative; display:flex; flex-direction:column; justify-content:flex-end; aspect-ratio:1; max-height:calc((100dvh - 330px) / 2); width:100%; overflow:hidden; padding:0 8px 6px; border-radius:var(--radio-s); background:var(--card); border-bottom:3px solid var(--liga, var(--gold)); color:var(--white); text-align:left;}
+.line-up-foto{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-family:var(--font-display); font-size:48px;} .line-up-foto img{width:100%; height:100%; object-fit:cover; object-position:50% 20%; transition:transform var(--normal) var(--curva);}
+.line-up-uno:hover .line-up-foto img{transform:scale(1.05);}
+.line-up-uno::after{content:''; position:absolute; inset:35% 0 0; background:linear-gradient(transparent, rgba(11,13,15,.94) 82%);}
+.line-up-uno strong, .line-up-uno small{position:relative; z-index:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;} .line-up-uno strong{font-family:var(--font-display); font-weight:400; font-size:20px; line-height:1; letter-spacing:.015em;} .line-up-uno small{font-size:12px; color:var(--texto-2);}
+@media (max-width:899px){ .line-up{grid-template-columns:repeat(4,minmax(0,1fr));} .line-up-uno{max-height:none;} }
+@media (max-width:640px){ .cartel-txt{inset:0 22%;} .cara-txt strong{font-size:19px;} .cartel-titulo h2{font-size:23px;} }
+@media (prefers-reduced-motion:reduce){ .cara-foto img{transition:none;} .cara-lado:hover .cara-foto img{transform:none;} }
+.cartel + .mu-panel{margin-top:12px;} .inicio .cartel + .mu-panel{margin-top:0;}

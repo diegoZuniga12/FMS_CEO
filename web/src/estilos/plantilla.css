@@ -1,0 +1,64 @@
+/* =====================================================================
+   Elegir a quienes participan: freestylers, host, DJ y jurado.
+   ===================================================================== */
+.pl-cuentas{display:inline-flex; gap:16px; margin-right:8px; font-size:13px; color:var(--gray); font-variant-numeric:tabular-nums; white-space:nowrap;} .pl-cuentas b{color:var(--white);}
+.pl-cartel{display:grid; grid-template-columns:repeat(var(--plazas),minmax(0,1fr)); gap:6px; padding-top:3px;}
+.pl-plaza{position:relative; display:flex; align-items:flex-end; height:clamp(74px,14vh,112px); overflow:hidden; padding:0 6px 5px; border-radius:var(--radio-s); background:var(--card); color:var(--white); text-align:left;}
+.pl-foto{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-family:var(--font-display); font-size:36px;} .pl-foto img{width:100%; height:100%; object-fit:cover; object-position:50% 20%;}
+.pl-plaza:not(.libre)::after{content:''; position:absolute; inset:45% 0 0; background:linear-gradient(transparent, rgba(8,9,11,.94));}
+.pl-quien{position:relative; z-index:1; min-width:0; display:grid;} .pl-quien small{font-size:11.5px; line-height:1.2; color:var(--texto-2);}
+.pl-plaza strong{font-family:var(--font-display); font-weight:400; font-size:17px; line-height:1; letter-spacing:.015em; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.pl-plaza.libre{align-items:center; justify-content:center; padding:0; background:none; border:2px dashed var(--line); font-family:var(--font-display); font-size:26px; color:var(--line-fuerte);}
+.pl-x{position:absolute; z-index:2; top:4px; right:4px; width:20px; height:20px; border-radius:var(--radio-s); background:rgba(8,9,11,.78); font-size:17px; line-height:19px; text-align:center; opacity:0; transition:opacity var(--rapido);}
+.pl-plaza:hover .pl-x, .pl-plaza:focus-visible .pl-x{opacity:1;} .pl-plaza:hover .pl-foto{filter:brightness(.7);}
+.pl-estilos{display:flex; flex-wrap:wrap; align-items:center; gap:4px 12px; margin-top:8px; font-size:13px; color:var(--texto-2);} .pl-estilos .good{color:var(--bien);} .pl-estilos .bad{color:var(--mal);} .pl-estilos > p:last-child{margin-left:auto;}
+.pl-estilo{display:inline-flex; align-items:center; gap:5px;} .pl-estilo .style-tag{margin:0;}
+
+.pl-filtros{display:flex; flex-wrap:wrap; align-items:center; gap:8px 18px; font-size:13px; color:var(--texto-2);} .pl-filtros .searchbox{width:170px; padding:4px 10px; font-size:13px;} .pl-filtros label{display:inline-flex; align-items:center; gap:7px; cursor:pointer;}
+.pl-filtros .allc-off{color:var(--gray);}
+.pl-orden{display:flex; align-items:center; gap:5px;} .pl-orden span{margin-right:4px; color:var(--gray);} .pl-orden .seg{padding:4px 10px; text-transform:capitalize;}
+
+.pl-candidatos{display:grid; grid-template-columns:repeat(auto-fill,minmax(138px,1fr)); gap:8px;}
+.cand{position:relative; display:flex; flex-direction:column; height:148px; overflow:hidden; padding:0; background:var(--card); border:1px solid var(--line); border-radius:var(--radio); color:var(--white); text-align:left; transition:border-color var(--rapido), transform var(--rapido) var(--curva);}
+.cand:hover{border-color:var(--gray); transform:translateY(-2px);}
+.cand-arriba{position:relative; flex:1; min-height:0; overflow:hidden; display:flex; align-items:flex-end;}
+.cand-foto{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-family:var(--font-display); font-size:44px;} .cand-foto img{width:100%; height:100%; object-fit:cover; object-position:50% 22%;}
+.cand-arriba::after{content:''; position:absolute; inset:30% 0 0; background:linear-gradient(transparent, rgba(8,9,11,.93) 88%);}
+.cand-nombre{position:relative; z-index:1; width:100%; display:grid; gap:2px; padding:0 8px 5px;} .cand-nombre strong{font-family:var(--font-display); font-weight:400; font-size:20px; line-height:.95; letter-spacing:.015em; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;} .cand-nombre > span{display:flex; align-items:center; gap:6px; font-size:12px;} .cand .style-tag{margin:0; font-size:10.5px; padding:0 6px;}
+.cand-cifras{display:grid; grid-template-columns:repeat(3,1fr); padding:3px 0 1px;} .cand-cifras > span{display:grid; text-align:center; line-height:1.12;} .cand-cifras > span + span{border-left:1px solid var(--line);} .cand-cifras small{font-size:11px; color:var(--gray);} .cand-cifras b{font-size:15px; font-variant-numeric:tabular-nums;}
+.cand-precio{padding:2px 0 3px; background:rgba(8,9,11,.35); font-size:12.5px; font-weight:600; text-align:center; color:var(--gold-claro); font-variant-numeric:tabular-nums;}
+.cand-avisos{position:absolute; z-index:1; top:5px; left:5px; display:flex; flex-wrap:wrap; gap:3px;} .cand-avisos > span{padding:1px 5px; border-radius:3px; background:rgba(8,9,11,.82); font-size:11px; font-weight:600; line-height:1.4;} .cand-avisos .bien{color:var(--bien);} .cand-avisos .mal{color:var(--mal);} .cand-avisos .oro{color:var(--gold-claro);}
+.cand.fichado{border-color:var(--white); box-shadow:0 0 0 1px var(--white);} .cand-ok{position:absolute; z-index:1; top:5px; right:5px; padding:1px 6px; border-radius:3px; background:var(--white); color:var(--bg); font-size:11.5px; font-weight:700; line-height:1.4;}
+.cand.no{cursor:not-allowed;} .cand.no:hover{transform:none; border-color:var(--line);} .cand.no .cand-foto{filter:grayscale(1) brightness(.5);} .cand.no .cand-cifras, .cand.no .cand-precio, .cand.no .cand-nombre, .cand.no .cand-avisos{opacity:.5;}
+.cand-impide{position:absolute; z-index:2; inset:8px 8px auto; text-align:center; font-size:12px; font-weight:600; line-height:1.25; color:var(--aviso);} .cand.no .cand-avisos{display:none;}
+
+/* host, DJ y jurado */
+.spk-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:8px; margin-top:4px;} .spk-grid.sel{grid-template-columns:repeat(auto-fill,minmax(340px,1fr));}
+.spk-card{position:relative; display:flex; min-height:96px; overflow:hidden; padding:0; background:var(--card); border:1px solid var(--line); border-radius:var(--radio); color:var(--white); text-align:left; align-items:stretch;}
+.spk-card:hover{border-color:var(--gray);} .spk-card.on{border-color:var(--white); box-shadow:0 0 0 1px var(--white);} .spk-card.busy{cursor:not-allowed;} .spk-card.busy .spk-ph{filter:grayscale(1) brightness(.5);} .spk-card.busy .spk-body > :not(.spk-busy){opacity:.5;}
+.spk-ph{flex:0 0 84px; display:flex; align-items:center; justify-content:center; overflow:hidden; background:var(--line); font-family:var(--font-display); font-size:34px;} .spk-ph img{width:100%; height:100%; object-fit:cover; object-position:50% 20%;}
+.spk-body{display:flex; flex-direction:column; gap:2px; min-width:0; padding:8px 11px;}
+.spk-nm{font-family:var(--font-display); font-size:20px; line-height:1; letter-spacing:.015em;} .spk-nm .tag-mini{font-family:var(--font-body);}
+.spk-meta{font-size:12.5px; color:var(--gray);} .spk-meta b{color:var(--gold-claro);} .spk-loc{font-weight:600;} .spk-loc.l{color:var(--bien);} .spk-loc.f{color:var(--aviso);}
+.spk-fx{font-size:12.5px; line-height:1.35; color:var(--texto-2);} .spk-busy{font-size:12px; font-weight:600; color:var(--aviso);}
+.spk-hueco{display:flex; align-items:center; justify-content:center; min-height:96px; border:2px dashed var(--line); border-radius:var(--radio); color:var(--gray-dim); font-size:13.5px;}
+.jd-box .spk-grid.sel{grid-template-columns:repeat(auto-fit,minmax(170px,1fr));} .jd-box .sel .spk-ph{flex-basis:60px;} .jd-box .sel .spk-nm{font-size:17px;} .jd-box .sel .spk-fx{display:none;}
+@media (max-height:699px) and (min-width:900px){
+  .pl-plaza{height:70px;} .pl-estilos{margin-top:6px;}
+  .pl-candidatos, .fl-grid{grid-template-columns:repeat(auto-fill,minmax(196px,1fr));}
+  .cand{display:grid; grid-template:auto 1fr auto / 88px minmax(0,1fr); height:122px;} .cand-arriba{display:contents;} .cand-arriba::after{content:none;}
+  .cand-foto{position:static; grid-area:1 / 1 / 4 / 2; min-height:0; overflow:hidden;} .cand-foto img{object-position:50% 50%;}
+  .cand-nombre{padding:9px 9px 0; align-content:start;} .cand-cifras{align-content:center; padding:0;} .cand-ok{right:auto; left:5px;}
+  .cand-impide{inset:8px auto auto 4px; width:80px;} .cand-avisos{max-width:80px;}
+  .spk-card{min-height:88px;} .spk-ph{flex-basis:72px;} .spk-body{padding:6px 9px;} .spk-fx{line-height:1.25;}
+}
+@media (max-width:899px){ .pl-cartel{grid-template-columns:repeat(5,minmax(0,1fr));} .pl-cuentas{display:none;} }
+@media (prefers-reduced-motion:reduce){ .cand:hover{transform:none;} }
+/* sedes y ascenso: mismo bloque, con su franja de título */
+.spk-box{margin-bottom:12px; padding:0 12px 10px; overflow:hidden; background:var(--bg-alt); border:1px solid var(--line); border-radius:var(--radio);}
+.spk-box > .spk-head{margin:0 -12px 9px; padding:4px 12px; min-height:34px; background:var(--card); border-bottom:1px solid var(--line);} .spk-box > .spk-head h3{font-size:15.5px;}
+.cand .tag-mini{margin:0;} .fl-card .cand-nombre > span{flex-wrap:wrap; color:var(--texto-2);}
+.sp-box + .staff-vivo{margin-top:12px;} .staff-foto{width:46px; height:46px; flex:none; border-radius:var(--radio-s); object-fit:cover; object-position:50% 20%;}
+.staff-vivo .mu-t{flex:0 0 170px;} .staff-vivo p{flex:1; font-size:13.5px; color:var(--texto-2);}
+.staff-jurado{display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:8px; padding-top:10px;} .staff-jurado > div{display:flex; align-items:center; gap:10px;} .staff-jurado span{display:grid; line-height:1.25;} .staff-jurado small{font-size:12.5px; color:var(--gray);}
+.hist-partida{margin-top:12px;} .hist-partida .mu-cuerpo{padding-top:11px;} .fs-pal-n{font-size:13px; color:var(--gold-claro);} .pc-riesgo{display:flex; padding-top:3px;}

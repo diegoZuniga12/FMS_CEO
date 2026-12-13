@@ -1,0 +1,33 @@
+/* Navegación lateral de PC. Siempre lleva el color de la marca, aunque la pantalla se tiña con el de una liga. */
+.carril{--red:#e2101f; --red-bright:#ff3344; position:fixed; inset:0 auto 0 0; z-index:50; width:var(--carril); display:flex; flex-direction:column; background:var(--bg-hondo); border-right:1px solid var(--line); overflow:hidden auto; scrollbar-width:none;}
+body:has(.carril){--carril:200px; padding-left:var(--carril);}
+body:has(.carril) #verTag{display:none;}   /* la versión también está en Ajustes */
+.carril button{font-family:var(--font-body); color:inherit; text-align:left;}
+.carril button:focus-visible{outline-offset:-2px;}
+.carril-marca{display:flex; align-items:center; gap:10px; flex:none; padding:clamp(8px,2vh,16px) 16px clamp(6px,1.4vh,12px); background:none;}
+.carril-marca img{width:34px; height:34px; border-radius:var(--radio-s);}
+.carril-marca span{font-family:var(--font-display); font-size:25px; line-height:1; letter-spacing:.03em; padding-top:2px;} .carril-marca b{font-weight:400; color:#ff3344;}
+.carril nav{flex:1 0 auto; display:grid; align-content:start; gap:clamp(4px,1.3vh,14px); padding:2px 8px 6px;}
+.carril-grupo p{font-size:12px; line-height:1.3; color:var(--gray-dim); padding:0 8px 2px;}
+.carril-ir{display:flex; align-items:center; gap:11px; width:100%; height:clamp(25px,4.5vh,35px); padding:0 8px; background:none; border-radius:var(--radio-s); font-size:14.5px; font-weight:600; color:var(--gray); transition:background-color var(--rapido), color var(--rapido);}
+.carril .carril-ir{color:var(--gray);}
+.carril-ir svg{width:16px; height:15px; flex:none; fill:currentColor; opacity:.75;}
+.carril .carril-ir:hover{color:var(--white); background:var(--bg-alt);}
+.carril .carril-ir.on{color:var(--white); background:var(--card-hover);} .carril-ir.on svg{opacity:1; fill:var(--red-bright);}
+.carril-pie{flex:none; display:grid; gap:7px; padding:9px 12px 8px; border-top:1px solid var(--line);}
+.carril-hoy{display:flex; justify-content:space-between; align-items:baseline; gap:8px; font-size:13px; color:var(--texto-2); font-variant-numeric:tabular-nums; white-space:nowrap;}
+.carril-hoy b{font-size:14px; color:var(--bien);} .carril-hoy b.neg{color:var(--mal);}
+.carril .carril-seguir{display:grid; gap:1px; width:100%; padding:8px 12px 9px; color:#fff; white-space:normal;}
+.carril-seguir b{font-size:15px; line-height:1.2;} .carril-seguir small{font-size:12px; font-weight:500; line-height:1.25; opacity:.92;}
+.carril .carril-ajustes{display:flex; align-items:center; gap:9px; padding:3px 4px; background:none; color:var(--gray); font-size:13px; font-weight:600; border-radius:var(--radio-s);} .carril .carril-ajustes:hover{color:var(--white);}
+.carril-ajustes svg{width:16px; height:16px; fill:currentColor;}
+
+/* ventanas estrechas: solo iconos, con el nombre al pasar el ratón */
+@media (max-width:1180px){
+  body:has(.carril){--carril:64px;}
+  .carril-marca{padding-left:15px;} .carril-marca span, .carril-grupo p, .carril-ir span, .carril-seguir small, .carril-ajustes span{display:none;}
+  .carril-grupo + .carril-grupo{border-top:1px solid var(--line); padding-top:clamp(4px,1.3vh,14px);}
+  .carril-ir{justify-content:center;} .carril-ir svg{width:19px; height:18px;}
+  .carril-pie{padding:8px 5px; justify-items:center; text-align:center;} .carril-hoy{display:grid; justify-items:center; gap:1px; font-size:11px; white-space:normal; text-align:center;} .carril-hoy b{font-size:11.5px;}
+  .carril .carril-seguir{padding:7px 3px; text-align:center;} .carril-seguir b{font-size:11.5px;}
+}

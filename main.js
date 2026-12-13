@@ -14,7 +14,8 @@ function create(){
   // los enlaces externos (perfil de X) se abren en el navegador normal
   win.webContents.setWindowOpenHandler(({ url }) => { if (/^https?:/.test(url)) shell.openExternal(url); return { action: 'deny' }; });
   win.webContents.on('will-navigate', (e, url) => { if (/^https?:/.test(url)) { e.preventDefault(); shell.openExternal(url); } });
-  win.loadFile(path.join(__dirname, 'index.html'));
+  // las partidas van ligadas a file://, así que las de la app anterior siguen apareciendo
+  win.loadFile(path.join(__dirname, 'web', 'dist', 'index.html'));
 }
 
 app.whenReady().then(create);

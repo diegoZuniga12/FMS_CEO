@@ -1,0 +1,18 @@
+*{box-sizing:border-box; margin:0; padding:0;}
+html,body{
+  background:var(--bg);
+  color:var(--white);
+  font-family:var(--font-body);
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--red); color:#fff;}
+a{color:inherit;}
+button{font-family:var(--font-body); cursor:pointer; border:none; outline:none; touch-action:manipulation;}
+button:focus-visible, [tabindex]:focus-visible, input:focus-visible, select:focus-visible{outline:2px solid var(--red-bright); outline-offset:2px;}
+input,select{font-family:var(--font-body); background:var(--bg-alt); border:1px solid var(--line); color:var(--white); border-radius:var(--radio-s); padding:8px 10px;}
+input::placeholder{color:var(--gray); opacity:1;}
+input:hover, select:hover{border-color:var(--line-fuerte);}
+/* el nombre de la pantalla o de la competición va en letra de cartel; los apartados, en letra de texto */
+h1{font-family:var(--font-display); letter-spacing:.02em; font-weight:400;}
+h2,h3,h4{font-family:var(--font-body); letter-spacing:-.005em; font-weight:700;}

@@ -1,0 +1,22 @@
+/* ---------- patrocinadores ---------- */
+.sp-box{background:var(--bg-alt); border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin-bottom:14px;}
+.sp-head{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:8px;}
+.sp-pool{font-family:var(--font-cond); font-size:12px; font-weight:700; color:#1a1a1a; background:var(--gold); border-radius:999px; padding:2px 9px;}
+.sp-slots{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px;}
+.sp-slot{display:flex; align-items:center; gap:10px; background:var(--card); border:1px dashed var(--line-fuerte); border-radius:10px; padding:9px 10px; color:var(--white); text-align:left; text-transform:none; letter-spacing:0; font-family:var(--font-body); min-width:0;}
+.sp-slot.locked{opacity:.45; border-style:dashed; cursor:not-allowed;}
+.sp-slot.on{border-style:solid; border-color:var(--line-fuerte);}
+.sp-slot b{display:block; font-size:13.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.sp-slot small, .sp-row small{display:block; font-family:var(--font-cond); font-size:12px; color:var(--gray);}
+.sp-slot > span:last-child{min-width:0;}
+.sp-plus{width:32px; height:32px; border-radius:8px; border:1px dashed #555; display:flex; align-items:center; justify-content:center; font-size:20px; color:var(--gray); flex-shrink:0;}
+.sp-badge{width:32px; height:32px; border-radius:8px; display:inline-flex; align-items:center; justify-content:center; font-family:var(--font-display); font-size:14px; letter-spacing:0.02em; flex-shrink:0;}
+.sp-badge.big{width:42px; height:42px; font-size:18px;}
+.sp-list{display:flex; flex-direction:column; gap:6px; max-height:52vh; overflow:auto;}
+.sp-row{display:flex; align-items:center; gap:12px; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:9px 12px; color:var(--white); text-align:left; text-transform:none; letter-spacing:0; font-family:var(--font-body); width:100%;}
+.sp-row > div{flex:1; min-width:0;}
+.sp-row:hover{border-color:var(--gold);}
+.sp-row.cur{border-color:var(--gold);}
+.sp-amt{font-family:var(--font-display); font-size:20px; color:var(--bien); text-align:right;}
+.sp-banner{border-left-color:var(--gold);}
+@media(max-width:640px){ .sp-slots{grid-template-columns:1fr;} }

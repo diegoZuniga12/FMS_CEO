@@ -1,0 +1,37 @@
+/* Pretemporada: a la izquierda lo que organizas, a la derecha cómo se juega y cuándo. */
+.pre{display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:12px; align-items:start;}
+.pre-aviso{padding:10px 2px;}
+.pre-liga{display:flex; align-items:center; gap:12px; min-height:clamp(40px,7.2vh,54px); margin:5px 0; padding:4px 8px 4px 12px; background:linear-gradient(90deg, color-mix(in srgb, var(--liga, var(--red)) 26%, var(--card)), var(--card) 46%); border-left:4px solid var(--liga, var(--red)); border-radius:var(--radio-s);}
+.pre-nombre{flex:1; min-width:0; display:grid; gap:1px;} .pre-nombre strong{font-family:var(--font-display); font-weight:400; font-size:21px; line-height:1; letter-spacing:.015em; white-space:nowrap;} .pre-nombre small, .pre-plazas small{font-size:12.5px; line-height:1.25; color:var(--texto-2); font-variant-numeric:tabular-nums;}
+.pre-plazas{display:grid; justify-items:end; gap:2px;} .pre-liga .casillas i, .pre-elite .casillas i{background:rgba(241,238,231,.16);} .pre-liga .casillas i.si, .pre-elite .casillas i.si{background:var(--white);} .pre-liga .casillas i.toca, .pre-elite .casillas i.toca{background:none; box-shadow:inset 0 0 0 2px var(--white);}
+.pre-liga > .btn{min-width:104px;}
+.pre-quitar{width:26px; height:26px; flex:none; padding:0; background:none; border-radius:var(--radio-s); color:var(--gray); font-size:20px; line-height:1;} .pre-quitar:hover{background:var(--mal-fondo); color:var(--mal);}
+.pre-sub{margin:11px 0 5px; font-size:13.5px; font-weight:600;} .pre-sub small{margin-left:6px; font-size:12.5px; font-weight:400; color:var(--gray);}
+.pre-libres{display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:9px 0;} .pre-libres .pre-sub{margin:0 5px 0 0;} .pre-libres > small{margin-left:auto; font-size:12.5px; color:var(--gray);}
+.pre-ofertas{color:var(--gold-claro);}
+.pre-libres button{display:inline-flex; align-items:center; gap:8px; padding:5px 11px 5px 6px; background:var(--card); border:1px solid var(--line); border-radius:var(--radio-s); color:var(--white); font-size:13.5px; font-weight:600; transition:border-color var(--rapido), background-color var(--rapido);}
+.pre-libres button:hover{background:var(--card-hover); border-color:var(--line-fuerte);} .pre-libres button span{color:var(--bien); font-size:17px; line-height:1;}
+.pre-libres .cerrada{color:var(--gray); background:none; cursor:not-allowed;} .pre-libres .cerrada .lg-logo{filter:grayscale(1); opacity:.5;}
+.pre-cima{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px;}
+.pre-elite{display:flex; align-items:center; gap:10px; min-height:58px; padding:7px 8px 7px 10px; background:var(--card); border:1px solid var(--line); border-radius:var(--radio-s);}
+.pre-elite .casillas{gap:2px;} .pre-elite .casillas i{width:9px; height:9px;}
+.pre-elite.activa{background:linear-gradient(90deg, color-mix(in srgb, var(--liga) 48%, var(--bg-hondo)), var(--card)); border-color:var(--liga);}
+.pre-elite:not(.activa) .lg-logo{filter:grayscale(1); opacity:.6;} .pre-elite .pre-nombre{display:flex; flex-wrap:wrap; align-items:center; gap:3px 8px;} .pre-elite .pre-nombre strong{flex:1 0 100%; font-size:20px;} .pre-elite select{padding:2px 6px; font-size:13px;} .pre-elite label{display:inline-flex; align-items:center; gap:6px; font-size:12.5px; color:var(--texto-2);}
+
+.regla{padding:8px 0 10px; border-top:1px solid var(--line);} .regla:first-child{border-top:0; padding-top:4px;} .regla:last-child{padding-bottom:2px;}
+.regla h3{display:flex; align-items:center; gap:7px; margin-bottom:6px; font-size:14px;}
+.regla .step-note{margin-top:6px; font-size:12.5px; line-height:1.38;}
+.regla .mode-toggle{display:flex; flex-wrap:wrap; gap:0; width:fit-content; max-width:100%; overflow:hidden; border:1px solid var(--line-fuerte); border-radius:var(--radio-s);}
+.regla .mode-toggle .seg{border:0; border-radius:0; padding:6px 12px;} .regla .mode-toggle .seg + .seg{border-left:1px solid var(--line-fuerte);} .regla .mode-toggle .seg.locked{opacity:1; color:var(--gray-dim);}
+.regla .asc-vom{margin-top:7px; padding:0; border:0; background:none; font-size:13.5px;}
+.pre .progress{margin:5px 0 6px;} .pre .progress + .step-note{font-size:12.5px; line-height:1.35;}
+.pre .progress i{display:block; height:100%; background:var(--white);}
+
+.pre-barra{display:flex; align-items:center; flex-wrap:wrap; gap:8px 14px; margin-top:16px;} .pre-barra p{margin-right:auto; font-size:14.5px;} .pre-barra p b{margin-right:8px; color:var(--aviso);}
+@media (max-height:699px) and (min-width:900px){
+  .pre-liga{min-height:36px; margin:3px 0; padding-top:1px; padding-bottom:1px;} .pre-liga .btn{padding-top:4px; padding-bottom:4px;} .pre-liga .pre-nombre{display:flex; align-items:baseline; gap:10px;} .pre-liga .lg-logo{width:26px !important; height:26px !important;}
+  .pre-libres{margin:5px 0;} .pre-libres button{padding-top:3px; padding-bottom:3px;} .pre-elite{min-height:46px; padding-top:4px; padding-bottom:4px;}
+  .regla{padding:5px 0 6px;} .regla h3{margin-bottom:4px;} .regla .step-note{margin-top:4px; line-height:1.3;} .regla .mode-toggle .seg{padding:4px 11px;}
+}
+@media (max-width:1020px){ .pre{grid-template-columns:1fr;} }
+@media (max-width:560px){ .pre-cima{grid-template-columns:1fr;} .pre-liga{flex-wrap:wrap;} }

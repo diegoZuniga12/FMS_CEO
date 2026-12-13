@@ -1,0 +1,15 @@
+/* === Ventanas que nunca se salen de la pantalla (cualquier tamaño) === */
+.modal-bg{overflow-y:auto;}
+.modal{max-height:calc(100vh - 32px); max-height:calc(100dvh - 32px); overflow-y:auto; overflow-x:hidden; margin:auto;}
+.modal > .modal-actions{position:sticky; bottom:-24px; background:var(--bg-alt); padding:10px 0 4px; margin-bottom:-4px; z-index:3;}
+/* calendario de la recuperativa: si hay muchas semanas, hace scroll por dentro */
+.mcal-g{max-height:min(340px, calc(100vh - 330px)); max-height:min(340px, calc(100dvh - 330px)); overflow-y:auto; overscroll-behavior:contain; padding-right:2px;}
+.uq-split .mc{min-height:36px;}
+.uq-split .uq-grid{max-height:min(380px, calc(100vh - 300px)); max-height:min(380px, calc(100dvh - 300px));}
+@media (max-height:600px){ .mcal-g{max-height:calc(100dvh - 210px); min-height:110px;} .modal > .modal-actions{bottom:-14px;} }
+/* falta algo: al pulsarlo se explica qué */
+.btn.primary.is-disabled{background:var(--card); border-color:var(--line-fuerte); color:var(--gray);}
+.btn.primary.is-disabled:hover{box-shadow:none; background:var(--card-hover); color:var(--white);}
+.iss-list{margin:0; padding-left:18px; display:flex; flex-direction:column; gap:6px;}
+.iss-list li{line-height:1.4;}
+.jd-box .spk-head{gap:8px;}

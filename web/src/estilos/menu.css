@@ -1,0 +1,42 @@
+/* === Menú de inicio y slots === */
+.main-menu{max-width:980px; margin:24px auto; padding:0 4px;}
+.mm-head{display:flex; align-items:center; gap:14px; margin-bottom:6px;} .mm-head h1{margin:0; font-size:32px;}
+.slot-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-top:12px;}
+.slot-card{background:var(--bg-alt); border:1px solid var(--line); border-radius:14px; padding:14px; display:flex; flex-direction:column; gap:4px; min-height:190px;}
+.slot-card.empty{border-style:dashed; background:transparent;}
+.sl-n{font-family:var(--font-cond); font-weight:700; font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:var(--red-bright,var(--red-bright));}
+.sl-name{font-family:var(--font-display); font-size:26px; line-height:1.05; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.sl-line{font-size:13.5px; color:rgba(255,255,255,0.8);} .sl-date{font-size:11.5px; color:var(--muted,var(--gray)); margin-top:2px;}
+.sl-empty{flex:1; display:flex; align-items:center; justify-content:center; color:var(--muted,var(--gray)); font-family:var(--font-display); font-size:24px; letter-spacing:0.06em; opacity:0.6;}
+.sl-acts{margin-top:auto; padding-top:10px; display:flex; gap:6px; flex-wrap:wrap;} .sl-acts .btn{flex:1; min-width:0; padding-left:8px; padding-right:8px;} .sl-acts .btn.icon{flex:0 0 auto;}
+.modal .slot-grid{margin-top:4px;} .modal .slot-card{min-height:150px;}
+/* editor */
+.ed-grid{grid-template-columns:repeat(3,minmax(0,1fr));}
+.ed-sls{display:flex; flex-direction:column; gap:6px; margin:2px 0;}
+.ed-sl{display:grid; grid-template-columns:52px 1fr 34px; align-items:center; gap:10px; font-family:var(--font-cond); font-weight:700; font-size:13px; text-transform:uppercase; letter-spacing:0.06em; color:rgba(255,255,255,0.8);}
+.ed-sl input{width:100%; padding:0; height:22px; background:none; border:none;} .ed-sl b{font-family:var(--font-display); font-size:20px; text-align:right; color:#fff;}
+.ed-lock{font-size:16px; color:#fff; text-transform:none; letter-spacing:0; font-family:var(--font-body,inherit); margin-top:4px;} .ed-lock small{color:var(--muted,var(--gray)); font-size:11px; margin-left:6px;}
+.nf-photo.locked{border:none; overflow:hidden;}
+@media (max-width:760px){ .ed-grid{grid-template-columns:repeat(2,minmax(0,1fr));} }
+@media (max-height:600px){
+  .main-menu{margin:10px auto;}
+  .mm-head h1{font-size:24px;} .slot-card{min-height:150px; padding:10px 12px;} .sl-name{font-size:21px;}
+  .ed-grid{max-height:calc(100vh - 220px); max-height:calc(100dvh - 220px);}
+}
+.nf-fields label.ed-sl{display:grid; grid-template-columns:52px 1fr 34px; flex-direction:unset; gap:10px; margin:0;}
+.nf-fields label.ed-sl input{width:100%; padding:0; border:none; background:none;}
+@media (max-height:600px){ .ed-sls{gap:2px;} .nf-fields{gap:5px;} .main-menu .step-note{margin:2px 0;} }
+
+/* X2 en Red Bull / Plazas / Internacional */
+.x2-btn{min-width:46px; font-family:var(--font-display); font-size:15px; letter-spacing:0.06em; transition:box-shadow .25s, background .25s, color .25s, border-color .25s;}
+.x2-btn.on{background:#F5C400; color:#111; border-color:#FFE066; box-shadow:0 0 0 2px rgba(245,196,0,0.35), 0 0 18px 4px rgba(245,196,0,0.55); animation:x2Glow 1.4s ease-in-out infinite;}
+@keyframes x2Glow{0%,100%{box-shadow:0 0 0 2px rgba(245,196,0,0.35), 0 0 14px 3px rgba(245,196,0,0.45);} 50%{box-shadow:0 0 0 3px rgba(245,196,0,0.55), 0 0 26px 8px rgba(245,196,0,0.75);}}
+.rbs-top .btn + .btn{margin-left:6px;}
+/* DJs */
+.dj-box{margin-top:12px;}
+.relegated-tag.verse{background:rgba(160,90,255,0.18); color:#d6b8ff;}
+.tut-list{text-align:left; margin:10px 0 4px; padding-left:0; list-style:none; display:flex; flex-direction:column; gap:8px;}
+.tut-list li{color:var(--gray-light,var(--texto-2)); line-height:1.45; font-size:14px; background:rgba(255,255,255,0.03); border:1px solid var(--line); border-radius:10px; padding:8px 10px;}
+.tut-list li b{color:#fff;}
+@media (max-height:600px){ .tut-list{gap:5px;} .tut-list li{font-size:13px; padding:6px 9px;} }
+.modal.tutwide{max-width:620px;}
