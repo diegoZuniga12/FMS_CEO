@@ -14,13 +14,14 @@
 .ijd-slot.full:hover{transform:translateY(-2px);}
 .ijd-ph{width:62%; aspect-ratio:1; border-radius:50%; overflow:hidden; display:flex; align-items:center; justify-content:center; background:#222; font-family:var(--font-display); font-size:28px; box-shadow:0 0 0 2px var(--gold);}
 .ijd-ph img{width:100%; height:100%; object-fit:cover;}
-.ijd-n{font-family:var(--font-display); font-size:16px; line-height:1; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.ijd-n{font-family:var(--font-display); font-size:16px; line-height:1; max-width:100%; min-width:0; overflow-x:clip; text-overflow:ellipsis; white-space:nowrap;}
 .ijd-empty{font-family:var(--font-display); font-size:26px; opacity:.35;}
 @keyframes ijdPop{from{transform:scale(.85); opacity:.3;} to{transform:none; opacity:1;}}
 .ijd-countries{display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-bottom:8px; min-height:24px;}
 .ijd-c{font-size:12.5px; background:rgba(255,255,255,0.05); border:1px solid var(--line); border-radius:999px; padding:2px 9px;}
 .ijd-c.bad{border-color:var(--aviso); color:#ffd36b;}
 .ijd-warn{font-size:12.5px; color:#ffd36b;}
+.spk-grid .vote-check{position:absolute; top:6px; right:8px; color:var(--bien); font-weight:800;}
 .ijd-grid .vote-check{font-family:var(--font-display);}
 @media (max-height:600px){ .ijd-slots{gap:6px; margin:6px 0;} .ijd-slot{aspect-ratio:auto; height:74px; flex-direction:row; gap:6px;} .ijd-ph{width:40px; flex:0 0 40px;} .ijd-n{font-size:13px;} }
 .pick-item.judge{opacity:1 !important; background:#0d0d11; cursor:not-allowed;}

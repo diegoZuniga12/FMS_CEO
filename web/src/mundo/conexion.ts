@@ -1,4 +1,5 @@
 import { STYLES } from '../juego/datos/estilos.js'
+import { REAL_PRESET } from '../juego/datos/generador-freestylers.js'
 import { INTL, LEAGUES, maxLeagues, WS } from '../juego/datos/constantes.js'
 import { seasonEvents } from '../juego/simulacion/calendario.js'
 import { venueName } from '../juego/simulacion/sedes.js'
@@ -18,19 +19,22 @@ import { contar, deCuadro, type LigaMotor, type Partido, type TemporadaMotor } f
 import { competenciaFms, crearMundo } from './crear'
 import { cambiarAnio, cerrarAnio, pasarDia, prepararAnio } from './motor'
 import { notaEvento } from './cierre'
+import { ponerAlDia } from './progreso'
+import { conPermiso } from './invitaciones'
 import { eco } from './formatos'
 import { cerrarPretemporada, mesConsejo } from './consejo'
 import { cuadrar } from './finanzas'
 import { empujes, type Empujes } from './fms'
 import { apoyo, cuentaDe, trasJornada } from './ligas'
 import { comentarJornada, opinionDe } from './medios'
-import { gastoFichajes, puente } from './puente'
+import { valorarJornada, type Cartel } from './cruces'
+import { gastoFichajes, puente, tablaDe } from './puente'
 import { demanda } from './publico'
 import { registrar } from './registro'
 import { mesDe } from './nucleo'
 import { ciudad, ciudadEn, ciudadesDe } from './datos/ciudades'
 import { P } from './parametros'
-import type { Combate, Competencia, Ctx, Edicion, Mundo, Persona } from './tipos'
+import type { Carrera, Combate, Competencia, Ctx, Edicion, Mundo, Persona } from './tipos'
 
 /**
  * Puente con el motor de siempre. Aquí y en puente.ts (y en ningún otro sitio) el mundo mira el estado del juego:
@@ -85,10 +89,19 @@ export function iniciarMundo(): void {
   prepararAnio(contexto())
   abrirCompania(contexto())
 }
+/** Nivel y fama con los que empezó cada cual: en una partida ya jugada se buscan en la plantilla del juego. */
+const PLANTILLA = new Map((Object.values(REAL_PRESET as unknown as Record<string, [string, number, number][]>)).flat().map(([nombre, nivel, fama]) => [nombre, [nivel, fama] as const]))
+function inicioDe(f: Persona, k: Carrera): readonly [number, number] {
+  const primero = k.anios[0]
+  if (!primero) return [f.nivel, f.fama]
+  return (!f.nuevo && !f.custom && PLANTILLA.get(f.name)) || [primero[1], primero[2]]
+}
 /** Gente que entra por fuera (editor, actualizaciones) también necesita su carrera, y tus FMS su ficha. */
 function asegurar(): void {
   const m = motor.mundo!, s = temporada()
   for (const f of motor.freestylers) m.carreras[f.id] ??= carreraExistente(f, s.year)
+  const nuevos = motor.freestylers.filter((f) => !m.carreras[f.id]!.ref)
+  if (nuevos.length) { const c = contexto(s); for (const f of nuevos) { const k = m.carreras[f.id]!; ponerAlDia(c, f, k, inicioDe(f, k)) } }
   for (const clave of [...s.activeKeys, ...(s.intlEnabled ? [INTL.key as string] : [])]) {
     const d = DEFS_FMS.find((x) => x.key === clave)
     if (d && !m.comps.some((k) => k.enlace === clave)) m.comps.push(competenciaFms(clave, { name: d.name, short: d.short, color: d.badge, country: d.countries?.[0] }, s.year))
@@ -169,8 +182,7 @@ function jornadaFms(c: Ctx, k: Competencia, ed: Edicion, ronda: Partido[], j: nu
   // la ciudad que se eligió para esa jornada; World Series va por países
   const real = venueName(L, j) as string, sede = real ? ciudadEn(real, k.enlace === 'fms_caribe' ? '' : (k.pais ?? '')) : ciudad(sedeDe(k, L.wsSede?.[j]))
   ed.ciudad = sede.nombre
-  const cruces = ronda.map((x): [string, string] => [x.a, x.b])
-  const d = demanda(c, { comp: k, ciudad: ed.ciudad, lugar: sede, mes: mesDe(c.dia), parts: ed.parts, cruces, entrada: P.publico.entrada[k.tier], marketing: MARKETING_FMS + apoyo(c, k), produccion: k.prod }).personas
+  const d = demanda(c, { comp: k, ciudad: ed.ciudad, lugar: sede, mes: mesDe(c.dia), parts: ed.parts, interes: L.interes?.[j], entrada: P.publico.entrada[k.tier], marketing: MARKETING_FMS + apoyo(c, k), produccion: k.prod }).personas
   // el hype de la liga y las marcas que llenan el recinto cuentan igual que en la taquilla
   const van = c.fms.pandemia ? 0 : d * (0.72 + (L.hype ?? 50) / 180) * (1 + (fxVal(L.key, 'ticket') as number) / 2)
   ed.aforo = van ? (sede.sedes.find((x) => x[1] >= van) ?? sede.sedes.at(-1)!)[1] : 0
@@ -210,6 +222,14 @@ function ganasDeHablarBien(quien: string, clave: string): number {
   if (!hayMundo()) return 0
   const c = contexto(), k = enlazada(c.m, clave), x = streamer(c, quien)
   return k ? ((x?.op[k.id] ?? 0) * 0.7 + opinionDe(c, k.id) * 0.3) * PESO_OPINION : 0
+}
+/** Justo antes de jugarse una jornada: cuánto interesan sus cruces. Se apunta en la liga para el público de ese día. */
+function cartelDe(L: LigaMotor, ronda: Partido[]): Cartel {
+  if (!hayMundo()) return { interes: 0, taquilla: 1, visitas: [] }
+  const x = valorarJornada(contexto(), ronda.map((m) => (m.b && !m.postponed ? [m.a, m.b] as const : null)), tablaDe(L))
+  const j = L.played ?? 0
+  L.interes = [...Array.from({ length: j }, (_, i) => L.interes?.[i] ?? 0), x.interes]
+  return x
 }
 function alCobrar(clave: string, x: { taquilla: number; patrocinio: number; produccion: number }): void {
   if (!hayMundo()) return
@@ -271,6 +291,6 @@ export function activarMundo(): void {
     alArrancar: () => { if (hayMundo()) cerrarPretemporada(contexto()) },
     alPasarDia: (s: TemporadaMotor, d: number) => { alPasarDia(s, d); sincronizarNiveles() },
     taquilla: (k: string) => 1 + empuje(k, 'taquilla'), visitas: (k: string) => 1 + empuje(k, 'visitas'), patrocinio: (k: string) => 1 + empuje(k, 'patrocinio'), produccion: (k: string) => 1 + empuje(k, 'produccion'),
-    hypeInicial: (k: string) => empuje(k, 'hype'), streamer: ganasDeHablarBien,
+    cartel: cartelDe, hypeInicial: (k: string) => empuje(k, 'hype'), permiso: () => { if (!hayMundo()) return () => true; const c = contexto(); return (id: string) => conPermiso(c, id) }, streamer: ganasDeHablarBien,
   })
 }

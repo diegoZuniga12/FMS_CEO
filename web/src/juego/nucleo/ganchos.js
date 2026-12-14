@@ -23,6 +23,8 @@ export const mundo = {
   patrocinio(){ return 1 },    // (liga): lo que pagan sus marcas
   produccion(){ return 1 },    // (liga): lo que cuesta cada jornada
   hypeInicial(){ return 0 },   // (liga): puntos de hype con los que arranca
+  cartel(){ return {taquilla:1, visitas:[]} },   // (liga, cruces de la jornada que se va a jugar): cuánto tira cada uno
+  permiso(){ return () => true },   // da una función (freestyler): ¿puede ir a competencias de otros? Tu gente necesita tu permiso
   streamer(){ return 0 },      // (streamer, liga): más o menos ganas de hablar bien
 }
 

@@ -1,34 +1,47 @@
 <script setup lang="ts">
 import type { Eliminatoria } from '../../tipos'
 import { freestyler, useJuego } from '../../vue/juego'
+import Retrato from '../comunes/Retrato.vue'
+import { showFreestyler } from '../freestylers/ficha'
+import ColumnaCuadro from './ColumnaCuadro.vue'
 import DueloCuadro from './DueloCuadro.vue'
+import { repartir } from './reparto'
 
-/** El cuadro de un torneo ya jugado y sus tres primeros. */
+/** El cuadro de un torneo ya jugado, con el campeón en el centro. */
 const props = defineProps<{ de: Eliminatoria }>()
 
-const RONDAS = ['Octavos', 'Cuartos', 'Semifinal', 'Final']
+const RONDAS_CON_OCTAVOS = 4
 const nombre = (id: string | null | undefined): string => (id ? freestyler(id)?.name : undefined) ?? '—'
 
 const v = useJuego(() => {
   const { bracket, champion, runnerUp, third } = props.de
+  const rondas = bracket ? [...bracket.rounds] : []
   return {
-    rondas: bracket ? [...bracket.rounds] : [],
+    ...repartir(rondas),
+    corto: rondas.length < RONDAS_CON_OCTAVOS,
     tercero: bracket?.third,
+    campeon: champion ? freestyler(champion) : undefined,
     podio: [
-      { puesto: '1º', quien: nombre(champion), texto: 'Campeón' },
-      { puesto: '2º', quien: nombre(runnerUp), texto: 'Subcampeón' },
-      { puesto: '3º', quien: nombre(third), texto: 'Tercer puesto' },
+      { quien: nombre(champion), texto: 'Campeón' },
+      { quien: nombre(runnerUp), texto: 'Subcampeón' },
+      { quien: nombre(third), texto: 'Tercer puesto' },
     ],
   }
 })
 </script>
 
 <template>
-  <div class="bracket-scroll"><div class="bracket">
-    <div v-for="(ronda, i) in v.rondas" :key="i" class="round"><div class="rlabel">{{ RONDAS[i] }}</div><DueloCuadro v-for="(m, k) in ronda" :key="k" :de="m" /></div>
-    <div v-if="v.tercero" class="round"><div class="rlabel">3er puesto</div><DueloCuadro :de="v.tercero" /></div>
+  <ol class="ko-podio"><li v-for="p in v.podio" :key="p.texto"><small>{{ p.texto }}</small><b>{{ p.quien }}</b></li></ol>
+  <div class="ko-marco"><div :class="['llave', { corto: v.corto }]">
+    <ColumnaCuadro v-for="c in v.izquierda" :key="c.nombre" :de="c" />
+    <div class="ko-centro">
+      <button v-if="v.campeon" type="button" class="ko-campeon" :title="`Ver la ficha de ${v.campeon.name}`" @click="showFreestyler(v.campeon.id)">
+        <Retrato class="ko-campeon-foto trama" :de="v.campeon" etiqueta="span" /><small>Campeón</small><strong>{{ v.campeon.name }}</strong>
+      </button>
+      <div v-else></div>
+      <div v-if="v.final" class="ko-final"><h3>Final</h3><DueloCuadro :de="v.final" /></div>
+      <div v-if="v.tercero" class="ko-tercero"><h3>Tercer puesto</h3><DueloCuadro :de="v.tercero" /></div>
+    </div>
+    <ColumnaCuadro v-for="c in v.derecha" :key="c.nombre" :de="c" />
   </div></div>
-  <div class="podium3">
-    <div v-for="(p, i) in v.podio" :key="p.puesto" :class="['podium-card', `p${i + 1}`]"><div class="medal">{{ p.puesto }}</div><div class="pname">{{ p.quien }}</div><div class="plabel">{{ p.texto }}</div></div>
-  </div>
 </template>

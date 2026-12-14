@@ -7,9 +7,9 @@ import type { Batalla, Eliminatoria } from '../../../tipos'
  */
 export type Hueco = string
 
-const CAJA = { ancho: 128, alto: 36, separacion: 18 }
+const CAJA = { ancho: 156, alto: 36, separacion: 22 }
 const PASO = CAJA.ancho + CAJA.separacion
-export const ALTO = 470
+export const ALTO = 446
 
 const CENTRO: Record<string, number> = { c: 96, fA: 196, fB: 242, tA: 352, tB: 398 }
 const COLUMNA: Record<string, [L: number, R: number]> = { o: [0, 6], q: [1, 5], s: [2, 4] }

@@ -56,7 +56,7 @@ onMounted(async () => {
   <Escenario>
     <div :class="['fm-mvpwrap', { split: conTabla }]">
       <div class="fm-table-side">
-        <div class="fm-lineup-t" style="font-size:24px;text-align:left">Clasificación · tras la J{{ j + 1 }}</div>
+        <div class="fm-lineup-t">Clasificación · tras la J{{ j + 1 }}</div>
         <table class="standings fm-st">
           <thead><tr><th>#</th><th>Freestyler</th><th class="num">PJ</th><th class="num">PTB</th><th class="num">PTS</th></tr></thead>
           <tbody>
@@ -68,7 +68,7 @@ onMounted(async () => {
           </tbody>
         </table>
       </div>
-      <div class="fm-mvp"><div class="fm-intro-small">MVP de la jornada</div><Retrato etiqueta="span" class="fm-face xl" :de="mejor" /><div class="fm-mvp-name">{{ mejor.name }}</div><div class="fm-mvp-pts"><b><Contador :hasta="mvp.pts" :ms="subida" :formato="deMedioEnMedio" /></b> puntos</div></div>
+      <div class="fm-mvp"><div class="fm-intro-small">MVP de la jornada</div><Retrato etiqueta="span" class="fm-face xl trama" :de="mejor" /><div class="fm-mvp-txt"><div class="fm-mvp-name">{{ mejor.name }}</div><div class="fm-mvp-pts"><b><Contador :hasta="mvp.pts" :ms="subida" :formato="deMedioEnMedio" /></b> puntos</div></div></div>
     </div>
     <template #botones><button v-if="lista" id="fmNext" class="btn primary" @click="$emit('fin')">Continuar ›</button></template>
   </Escenario>

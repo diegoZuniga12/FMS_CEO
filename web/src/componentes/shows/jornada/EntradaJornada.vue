@@ -1,11 +1,16 @@
 <script setup lang="ts">
 import { onMounted } from 'vue'
 import { useEspera } from '../../../vue/espera'
+import Retrato from '../../comunes/Retrato.vue'
 import { ritmo } from '../espectaculo'
+import type { Cartel } from './datos'
 import Escenario from './Escenario.vue'
 
-defineProps<{ logo: string; j: number }>()
+/** Abre la jornada: las caras de todos los que compiten y el número de la jornada encima. */
+const props = defineProps<{ j: number; carteles: Cartel[] }>()
 const emit = defineEmits<{ fin: [] }>()
+
+const caras = props.carteles.flatMap(({ a, b }) => [a, b])
 
 const { esperar } = useEspera()
 
@@ -16,5 +21,12 @@ onMounted(async () => {
 </script>
 
 <template>
-  <Escenario><div class="fm-intro"><img :src="logo" alt=""><div class="fm-intro-small">Empieza la</div><div class="fm-intro-big">Jornada {{ j + 1 }}</div></div></Escenario>
+  <Escenario>
+    <div class="ej">
+      <div class="ej-caras" aria-hidden="true">
+        <div v-for="(quien, i) in caras" :key="i" class="ej-cara" :style="`--i:${i}`"><Retrato v-if="quien" class="trama" :de="quien" /><div v-else class="trama nadie">?</div></div>
+      </div>
+      <div class="ej-txt"><span>Empieza la</span><strong>Jornada {{ j + 1 }}</strong></div>
+    </div>
+  </Escenario>
 </template>

@@ -5,15 +5,18 @@ import { isWS } from '../../juego/datos/constantes.js'
 import { pairNoFit } from '../../juego/simulacion/cruces-a-mano.js'
 import { pairKey } from '../../juego/simulacion/enfrentamientos.js'
 import type { Liga } from '../../tipos'
-import { temporada, useJuego } from '../../vue/juego'
+import { freestyler, temporada } from '../../vue/juego'
+import { useMundo } from '../../vue/mundo'
+import AccionesCruces from './AccionesCruces.vue'
 import CrucesElegidos from './CrucesElegidos.vue'
-import ElegirExtraplayer from './ElegirExtraplayer.vue'
 import FichaCruce from './FichaCruce.vue'
 import HuecoExtraplayer from './HuecoExtraplayer.vue'
+import { interesEn } from './interes'
+import ResumenCartel from './ResumenCartel.vue'
 import type { BorradorWs } from './world-series'
 
 /** Cruces con el formato de las World Series: dos batallas por competidor y dos extraplayers. */
-const props = defineProps<{ clave: string; jornada: number; dia: string }>()
+const props = defineProps<{ clave: string }>()
 
 const BATALLAS = 9
 const conSede = isWS(props.clave)
@@ -38,43 +41,44 @@ function noCuadra(L: Liga, d: BorradorWs, id: string): boolean {
   return pairNoFit(clave, () => !wsFeasible(L, d.pairs, d.eps.map((e, i) => (i === d.slot ? id : e.c)).filter(Boolean)), ['ep', d.slot, id, d.pairs, conExtra])
 }
 
-const v = useJuego(() => {
+function guiaDe(d: BorradorWs, listo: boolean): string {
+  if (listo) return 'Completa.'
+  if (d.slot != null && !d.eps[d.slot]!.c) return `Toca a quien se enfrentará al extraplayer ${d.slot + 1}.`
+  if (d.sel) return `Toca al rival de ${freestyler(d.sel).name}.`
+  if (conSede && !d.sede) return d.pairs.length ? 'Falta el país.' : 'Elige el país y dos batallas para cada uno.'
+  return d.pairs.length === BATALLAS ? 'Faltan los extraplayers.' : 'Dos batallas para cada uno.'
+}
+
+function elegirSede(e: Event): void {
+  wsSede(props.clave, (e.target as HTMLSelectElement).value)
+}
+
+const v = useMundo((c) => {
   const L = temporada().leagues[props.clave]!
   const d = wsDraft(props.clave) as BorradorWs
   const libres = L.competitors.map((id) => ({ id, faltan: wsNeed(L, d, id) as number })).filter((f) => f.faltan > 0).map(({ id, faltan }) => {
     const repetido = estaRepetido(L, d, id)
-    return { id, dato: `${faltan}/2`, elegido: d.sel === id, repetido, noCuadra: !repetido && noCuadra(L, d, id) }
+    const rival = d.slot == null && d.sel && d.sel !== id && !repetido ? d.sel : null
+    return { id, dato: rival ? `Interés ${interesEn(c, props.clave, rival, id).total}` : `Le ${faltan === 1 ? 'falta 1' : 'faltan 2'}`, elegido: d.sel === id, repetido, noCuadra: !repetido && noCuadra(L, d, id) }
   })
   const extrasListos = d.eps.filter((e) => e.c && e.x).length
+  const listo = d.pairs.length === BATALLAS && extrasListos === d.eps.length && (!conSede || !!d.sede)
   return {
-    libres, extrasListos,
+    libres, listo,
+    guia: guiaDe(d, listo),
     parejas: [...d.pairs],
     sede: d.sede ?? null,
     hueco: d.slot,
     extras: d.eps.map((e) => ({ ...e })),
     empezado: d.pairs.length > 0 || d.eps.some((e) => e.c || e.x),
-    listo: d.pairs.length === BATALLAS && extrasListos === d.eps.length && (!conSede || !!d.sede),
   }
 })
 </script>
 
 <template>
-  <div class="pair-editor">
-    <div class="step-head" style="margin-bottom:6px;"><h3>Cruces de la jornada {{ jornada }}</h3><span class="counter"><span class="n">{{ v.parejas.length }}</span>/{{ BATALLAS }} · <span class="n">{{ v.extrasListos }}</span>/2 EP</span></div>
-    <p class="step-note" style="margin-bottom:10px;">{{ dia }}. Cada competidor hace 2 batallas por jornada. Toca dos para enfrentarlos; además hay 2 batallas contra extraplayers.</p>
-    <template v-if="conSede">
-      <div class="field-label" style="margin-top:4px">País de la jornada (los de ese país juegan como locales)</div>
-      <div class="ws-sedes"><button v-for="pais in SEDES" :key="pais" :class="['seg', { on: v.sede === pais }]" @click="wsSede(clave, pais)">{{ pais }}</button></div>
-    </template>
-    <div class="pair-free" style="margin-top:10px">
-      <FichaCruce v-for="f in v.libres" :key="f.id" v-bind="f" @tocar="wsTap(clave, f.id)" />
-      <span v-if="!v.libres.length" class="step-note">Todos tienen sus 2 batallas.</span>
-    </div>
-    <div class="ws-eps"><HuecoExtraplayer v-for="(e, i) in v.extras" :key="i" :clave="clave" :i="i" :competidor="e.c" :extra="e.x" :activo="v.hueco === i" /></div>
-    <ElegirExtraplayer v-if="v.hueco != null" :clave="clave" :n="v.hueco + 1" :elegido="v.extras[v.hueco]?.x ?? null" />
-    <CrucesElegidos
-      :parejas="v.parejas" :empezado="v.empezado" :listo="v.listo"
-      @deshacer="(i) => wsRemovePair(clave, i)" @sortear="wsAuto(clave)" @vaciar="wsClear(clave)" @confirmar="wsConfirm(clave)"
-    />
-  </div>
+  <p class="cruces-guia"><b>{{ v.parejas.length }}/{{ BATALLAS }}</b> {{ v.guia }}<ResumenCartel v-if="v.parejas.length" :clave="clave" :parejas="v.parejas" /><select v-if="conSede" :value="v.sede ?? ''" aria-label="País de la jornada" title="Los de ese país juegan como locales" @change="elegirSede"><option value="" disabled>País sede</option><option v-for="pais in SEDES" :key="pais">{{ pais }}</option></select></p>
+  <div v-if="v.parejas.length" class="matches-grid muchas"><CrucesElegidos corto :clave="clave" :parejas="v.parejas" @deshacer="(i) => wsRemovePair(clave, i)" /></div>
+  <div v-if="v.libres.length" class="cruces-libres muchas"><FichaCruce v-for="f in v.libres" :key="f.id" v-bind="f" @tocar="wsTap(clave, f.id)" /></div>
+  <div class="cruces-extras"><HuecoExtraplayer v-for="(e, i) in v.extras" :key="i" :clave="clave" :i="i" :competidor="e.c" :extra="e.x" :activo="v.hueco === i" :fijo="!!e.po" /></div>
+  <AccionesCruces :empezado="v.empezado" :listo="v.listo" @sortear="wsAuto(clave)" @vaciar="wsClear(clave)" @confirmar="wsConfirm(clave)"><slot></slot></AccionesCruces>
 </template>

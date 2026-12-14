@@ -5,6 +5,7 @@ import { eco, resumenFinal } from './formatos'
 import { reaccionar } from './medios'
 import { coma, dinero, esElite, hito, mesDe, nombreDe, nombreOrg, noticia, org, pesoTier, YO } from './nucleo'
 import { LEGADO_TITULO, P, PUNTOS_TITULO } from './parametros'
+import { crecerPorTitulo } from './progreso'
 import { demanda } from './publico'
 import { moverFama, moverHype, premiar, registrar } from './registro'
 import type { Combate, Competencia, Ctx, Edicion, PlanEdicion, Tier } from './tipos'
@@ -88,7 +89,7 @@ function coronar(c: Ctx, k: Competencia, ed: Edicion): void {
     if (!q || !f) continue
     q.pts += Math.round(puntos)
     q.mot = lim(q.mot + 5); q.conf = lim(q.conf + 6); q.rep = lim(q.rep + pesoTier(k.tier) * 0.9)
-    if (k.formato !== 'cartelera') { q.t.ti++; hito(c, q, 'titulo', ed.equipo ? `Gana ${k.nombre} con ${ed.equipo}` : `Gana ${k.nombre}`, { c: k.id, peso: r1(peso) }) }
+    if (k.formato !== 'cartelera') { q.t.ti++; crecerPorTitulo(c, f, q, k.tier, parte); hito(c, q, 'titulo', ed.equipo ? `Gana ${k.nombre} con ${ed.equipo}` : `Gana ${k.nombre}`, { c: k.id, peso: r1(peso) }) }
     if (!externa || k.enlace === 'fms_ws') { moverFama(c, f, eco(k) * pesoTier(k.tier) * 0.7 * (1 - f.fama / 130)); moverHype(f, eco(k) * 5) }
   }
   const q = ed.sub && !ed.equipo ? c.m.carreras[ed.sub] : undefined

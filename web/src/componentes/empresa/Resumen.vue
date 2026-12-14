@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import { famaCompania, partesPrestigio, responderPropuesta } from '../../mundo/compania'
 import { aceptar, descartar } from '../../mundo/consejo'
-import { dinero, hoy } from '../../mundo/nucleo'
+import { dinero, hoy, nombreDe } from '../../mundo/nucleo'
 import { cambiarObjetivo, premioDe, progreso } from '../../mundo/objetivos'
 import { DEPTOS } from '../../mundo/parametros'
+import { alternarEnPeticion, cesionDe, datosPermiso } from '../../mundo/permisos'
 import { paginar } from '../../pantallas/pc.js'
 import type { Propuesta, Recomendacion } from '../../mundo/tipos'
 import { filas, hacer, useMundo } from '../../vue/mundo'
@@ -11,7 +12,7 @@ import Paginador from '../comunes/Paginador.vue'
 import Medidor from '../mundo/Medidor.vue'
 import Panel from '../mundo/Panel.vue'
 
-const SI: Record<string, string> = { tanteo: 'Vender', invitacion: 'Que vaya', renovacion: 'Renovar', aumento: 'Subirle', alianza: 'Firmar' }
+const SI: Record<string, string> = { permiso: 'Dejar ir', tanteo: 'Vender', invitacion: 'Que vaya', renovacion: 'Renovar', aumento: 'Subirle', alianza: 'Firmar' }
 
 const v = useMundo((c) => {
   const { cia } = c.m
@@ -19,7 +20,7 @@ const v = useMundo((c) => {
   const consejo = paginar('emp_cons', cia.recs, filas(92, 190, 3), String(cia.recs.length))
   return {
     bandeja, consejo,
-    propuestas: (bandeja.items as Propuesta[]).map((p) => ({ ...p, quedan: p.vence - hoy(c), si: SI[p.tipo] ?? 'Aceptar' })),
+    propuestas: (bandeja.items as Propuesta[]).map((p) => ({ ...p, quedan: p.vence - hoy(c), si: SI[p.tipo] ?? 'Aceptar', paga: p.tipo === 'permiso' ? dinero(cesionDe(c, datosPermiso(p))) : '', gente: p.tipo === 'permiso' ? datosPermiso(p).ids.map((id) => ({ id, nombre: nombreDe(c, id), va: !datosPermiso(p).no.includes(id) })) : [] })),
     consejos: (consejo.items as Recomendacion[]).map((r) => ({ ...r, quien: DEPTOS[r.depto].nombre, cuesta: r.costo ? dinero(r.costo) : 'Sin coste' })),
     metas: cia.objetivos.filter((o) => !o.estado).map((o) => { const hay = progreso(c, o), p = premioDe(c, o); return { id: o.id, txt: o.txt, v: Math.max(0, (hay / Math.max(1, o.meta)) * 100), dato: o.meta > 1 ? `${Math.max(0, hay).toLocaleString('es-ES')} de ${o.meta.toLocaleString('es-ES')}` : 'Pendiente', premio: `+${p.puntos} puntos y ${dinero(p.dinero)}` } }),
     fama: famaCompania(c), partes: partesPrestigio(c).filter((p) => p.v), sinEquipo: !cia.personal.length,
@@ -34,7 +35,8 @@ const v = useMundo((c) => {
       <template #lado><Paginador :pag="v.bandeja" /></template>
       <div v-for="p in v.propuestas" :key="p.id" class="mu-fila" style="align-items:flex-start">
         <div class="mu-t"><b>{{ p.titulo }}</b><small>{{ p.txt }}</small>
-          <div class="mu-botones" style="margin-top:6px"><button class="btn small primary" @click="hacer((c) => responderPropuesta(c, p.id, true))">{{ p.si }}</button><button class="btn small" @click="hacer((c) => responderPropuesta(c, p.id, false))">No</button><small style="align-self:center">Quedan {{ p.quedan }} días</small></div>
+          <div v-if="p.gente.length" class="mu-chips permiso"><button v-for="g in p.gente" :key="g.id" type="button" :aria-pressed="g.va" :title="g.va ? 'Va si dices que sí. Pulsa para que se quede.' : 'Se queda. Pulsa para dejarle ir.'" @click="hacer((c) => alternarEnPeticion(c, p.id, g.id))">{{ g.nombre }}</button></div>
+          <div class="mu-botones" style="margin-top:6px"><button class="btn small primary" @click="hacer((c) => responderPropuesta(c, p.id, true))">{{ p.si }}<template v-if="p.paga"> por {{ p.paga }}</template></button><button class="btn small" @click="hacer((c) => responderPropuesta(c, p.id, false))">No</button><small style="align-self:center">Quedan {{ p.quedan }} días</small></div>
         </div>
       </div>
       <p v-if="!v.propuestas.length" class="mu-vacio">Nadie espera respuesta tuya. Las organizaciones y tus representados escriben aquí según avanza la temporada.</p>

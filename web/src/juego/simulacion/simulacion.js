@@ -156,6 +156,7 @@ export function runLeagueJornada(s, L, d){
   if(isWS(L.key) && L.wsSede && L.wsSede[L.played]){ const sd=L.wsSede[L.played]; round.forEach(m=>[m.a,m.b].forEach(id=>{ const f=fby(id); if(f && f.country===sd) UQ_PERF[id]=(UQ_PERF[id]||0)+LOCAL_BONUS; })); }
   const azE = L.azEcat && L.azEcat.j===L.played ? L.azEcat.id : null; if(azE) UQ_PERF[azE]=(UQ_PERF[azE]||0)+10;   // Azuky en Ecatepec
   const cdmx=cdmxRoll(s, L, round);   // Ciudad de México: el público empuja a los mexicanos contra los extranjeros   // Zasko: buen o mal día (se sabe al día siguiente)
+  const cartel=mundo.cartel(L, round);
   ord.forEach(([i])=>{ const m=round[i]; if(m.postponed || !m.b || m.result) return;
     const r=simulateFMSBattle(m, lvFn(L.key, fxVal(L.key,'nivel')+spkLv(L.key), m.ex));
     if(r.tiebreak) replicas++;
@@ -164,12 +165,12 @@ export function runLeagueJornada(s, L, d){
   if(!highlight && replicas) { const m=round.find(x=>x.result && x.result.tiebreak); highlight=`${fname(m.result.winner)} gana a ${fname(m.result.loser)} en réplica`; }
   const prime=isPrimeDay(s.year,d) || leagueHasFx(L.key,'weekday');
   const JF = natWSF(L.key) ? JORNADAS/WS_JORNADAS : 1;
-  const income = isPandemic() ? 0 : Math.round((L.azukyFans?0.85:1) * JF * (isWS(L.key)?2.2:1) * (L.skoneMx?1.1:1) * ((L.key==='fms_chile'||L.key==='fms_mexico')?1.3:1) * (5000 + avgFama(L.competitors)*110) * (0.35 + L.hype/70) * (1+0.06*stars) * (prime?1:WEEKDAY_TICKET) * TICKET_MULT * (1+fxVal(L.key,'ticket')) * mundo.taquilla(L.key));
+  const income = isPandemic() ? 0 : Math.round((L.azukyFans?0.85:1) * JF * (isWS(L.key)?2.2:1) * (L.skoneMx?1.1:1) * ((L.key==='fms_chile'||L.key==='fms_mexico')?1.3:1) * (5000 + avgFama(L.competitors)*110) * (0.35 + L.hype/70) * (1+0.06*stars) * (prime?1:WEEKDAY_TICKET) * TICKET_MULT * (1+fxVal(L.key,'ticket')) * mundo.taquilla(L.key) * cartel.taquilla);
   L.lastTicket=income;
   const vmBase=0.8*(isWS(L.key)?1.6:1)*(1+0.08*stars)*(1+fxVal(L.key,'views'))*(leagueHasFx(L.key,'nivel')?1.03:1)*(leagueHasFx(L.key,'playz')?0.7:1)*(leagueHasFx(L.key,'rq')?(L.key==='fms_mexico'?0.3:0.9):1)*(isPandemic()?1.1:1)*mundo.visitas(L.key);   // en pandemia la gente ve más batallas desde casa
   const vm=vmBase*(isWS(L.key)?0.4:(natWSF(L.key)?0.55:0.7))*((isPandemic() && L.azukyFans)?0.85:1);
   ponerUqPerf({}); ponerTrfPtb({});
-  ponerSpkBh(spkVal(L.key,'bhype')); ponerRivalDefer(true); round.forEach(m=>{ m.views = (m.postponed||!m.b) ? 0 : Math.round(battleViews(m, vm)*uqViewMult(s,L,m,zk)); if(m.tiago && m.result) m.views=Math.max(m.views, tiagoViews()); }); ponerRivalDefer(false);
+  ponerSpkBh(spkVal(L.key,'bhype')); ponerRivalDefer(true); round.forEach((m,i)=>{ m.views = (m.postponed||!m.b) ? 0 : Math.round(battleViews(m, vm)*uqViewMult(s,L,m,zk)*(cartel.visitas[i]??1)); if(m.tiago && m.result) m.views=Math.max(m.views, tiagoViews()); }); ponerRivalDefer(false);
   round.forEach((m,mi)=>{ if(m.views && isRival(m.a,m.b) && Math.random()<0.75) uqPush(s, {day:d+1, type:'rival', key:L.key, j:L.played, mi, a:m.a, b:m.b, w:m.result&&m.result.winner, v:rint(0,13)}); });
   if(azE) UQ_PERF[azE]=10;   // también en su exhibición
   rqExBoost(L);   // patrocinador RQ: los Under (y los RQ) rinden más en las exhibiciones

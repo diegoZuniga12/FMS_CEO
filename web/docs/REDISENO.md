@@ -40,6 +40,18 @@ El encargo: mejorar cómo se vive el juego sin tocar reglas, datos ni guardado.
 
 Con menos de 700 px de alto las tarjetas de persona se tumban (foto al lado). Las medidas están en `medidas.ts` **y** en `plantilla.css`: se cambian juntas.
 
+### El directo
+
+- Estilos en `estilos/espectaculo.css`. El diseño de PC va desde 900×500; por debajo manda lo de celular (`movil.css`, `palmares.css`).
+- Las fotos originales son de 160×160: ampliadas llevan la clase `trama` (puntos de cartel impreso). No ampliar sin ella.
+- La letra sobre el color de una liga es `--sobre-red`, que se calcula en `tintaSobre`: oscura en las ligas claras.
+- Tiempos, saltar, X2 y seguir por donde iba al refrescar son los de antes.
+
+### Torneos
+
+- Estilos en `estilos/torneos.css`. El cuadro (`CuadroConPodio`) ocupa el alto que le dejan: cada pantalla dice cuánto gasta en `--ko-resto`. Las rejillas de dieciséis hacen lo mismo con `--plazas-resto`.
+- Red Bull es azul (`--rb-azul`) con el rojo solo para lo que toca ahora y para actuar.
+
 ## 4. Estado por pantalla
 
 Notas de 1 a 10, puestas por quien lo hizo: sirven para ordenar el trabajo que queda.
@@ -55,23 +67,28 @@ UI · UX · AD (dirección artística) · J (jerarquía) · C (consistencia) · 
 | Fichajes | 9 | 9 | 9 | 9 | 9 | 9 | 9 | Lista de texto | Plantilla que se llena y candidatos con foto | Hecha |
 | Host, DJ, jurado | 8 | 8 | 8 | 8 | 9 | 8 | 9 | Fotos pequeñas, texto apretado | Elegidos arriba, lista con foto | Hecha |
 | Liga en marcha | 9 | 9 | 9 | 8 | 9 | 9 | 9 | Fotos de 22 px | Clasificación y enfrentamientos | Hecha |
+| Elegir cruces | 9 | 9 | 9 | 9 | 9 | 9 | 9 | Un bloque aparte debajo de la tabla | Dentro de Jornadas: se tocan dos caras y se ve el interés de cada cruce; en las World Series, también país y extraplayers | Hecha |
+| Exhibición | 9 | 9 | 9 | 9 | 9 | 9 | 9 | Un bloque más en la página | Un botón que abre su ventana, con buscador y tarjetas con foto | Hecha |
 | Internacional | 9 | 8 | 9 | 9 | 9 | 8 | 9 | Vacía casi todo el año | Cartel y clasificados si acabara hoy | Hecha |
 | Empresa (8 pestañas) | 8 | 8 | 7 | 8 | 9 | 8 | 9 | Mucha información sin divisiones | Un bloque por apartado | Hecha |
 | Mundo (6 pestañas) | 8 | 8 | 7 | 8 | 9 | 8 | 9 | Igual | Igual | Hecha |
 | Freestylers | 8 | 8 | 8 | 7 | 9 | 8 | 9 | Tarjetas con foto mínima | Tarjeta de persona | Hecha |
 | Ficha | 8 | 8 | 7 | 8 | 9 | 8 | 9 | El estilo, encajado entre barras | Cada cosa en su bloque | Mejorable: foto grande |
 | Calendario | 7 | 8 | 6 | 7 | 8 | 8 | 8 | Apartados pegados | Bloques a la derecha | Mejorable |
-| Red Bull | 6 | 7 | 5 | 6 | 7 | 8 | 7 | Cajas iguales | Solo separación | **Pendiente** |
+| Red Bull | 9 | 9 | 9 | 9 | 9 | 9 | 9 | Diez cajas iguales sin caras | Cartel azul del Internacional y un póster por clasificatorio | Hecha |
+| Cuadros de torneo | 9 | 9 | 9 | 8 | 9 | 9 | 9 | Casi tres pantallas de alto | Dos mitades que se juntan en el campeón; también en el Internacional y el Historial | Hecha |
+| Votación de comodines | 9 | 9 | 9 | 9 | 9 | 9 | 9 | Los últimos candidatos quedaban cortados | Fotos grandes y el recuento en la misma rejilla | Hecha |
 | Palmarés | 7 | 8 | 6 | 6 | 8 | 8 | 8 | Scroll largo | Páginas | Mejorable |
 | MVPs | 8 | 8 | 7 | 7 | 9 | 8 | 9 | Scroll largo | Bloque con páginas | Hecha |
 | Historial | 8 | 8 | 7 | 8 | 9 | 9 | 9 | Temporada de casi tres pantallas | Una pestaña por liga | Hecha |
-| Sorteos, batallas y ceremonias | — | — | — | — | — | — | — | — | Solo colores nuevos | **Sin revisar** |
+| Jornada en directo | 9 | 9 | 9 | 9 | 9 | 9 | 9 | A 600 px salía la versión de celular | Caras de todos, un cartel por batalla, foto contra foto con el acta en medio, MVP a toda altura | Hecha |
+| Torneos en directo | 8 | 9 | 8 | 9 | 9 | 9 | 9 | Fotos de 24 px y pantalla vacía | Cuadro más ancho y franja con quién está en juego | Hecha |
+| Campeones | 9 | 9 | 9 | 8 | 9 | 9 | 9 | Foto redonda y rayos genéricos | Media pantalla de foto y nombre gigante | Hecha |
+| Line up, cruces y campeón en redes | 8 | 8 | 8 | 8 | 9 | 8 | 9 | Media ventana vacía | Las fotos llenan su lado | Hecha |
+| Avance del calendario | 8 | 9 | 8 | 8 | 9 | 9 | 9 | Meses sueltos | El año entero, cuatro meses por fila | Hecha |
 | Celular | — | — | — | — | — | — | — | — | — | **Sin revisar** (el usuario juega en PC) |
 
 ## 5. Pendiente, por orden
 
-1. Sorteos, batallas en directo y ceremonias: es donde más debe notarse «el cartel».
-2. Red Bull y su cuadro.
-3. Ficha con foto grande; calendario con más peso para los días con evento.
-4. Contraste del texto blanco sobre botones dorados en pantallas teñidas.
-5. Estilos en línea que quedan y tarjetas antiguas (`.pick-item`) en editor, base de datos, sustitutos y exhibiciones.
+1. Ficha con foto grande; calendario con más peso para los días con evento.
+2. Estilos en línea que quedan y tarjetas antiguas (`.pick-item`) en editor, base de datos, y sustitutos.

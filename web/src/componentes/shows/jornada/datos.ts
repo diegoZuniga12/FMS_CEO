@@ -1,7 +1,8 @@
 import { poList } from '../../../juego/competiciones/ascenso.js'
 import { countedJudges, dScore, jornadaOrder, ROUND_SETS, roundsOf } from '../../../juego/simulacion/batallas-fms.js'
 import { hypeOf } from '../../../juego/simulacion/simulacion.js'
-import type { Batalla, Liga, VidaOMuerte } from '../../../tipos'
+import type { Batalla, Freestyler, Liga, VidaOMuerte } from '../../../tipos'
+import { freestyler } from '../../../vue/juego'
 
 export const JUECES = [0, 1, 2, 3, 4]
 
@@ -21,8 +22,22 @@ export function combatesDe(L: Liga, j: number): Combate[] {
 }
 
 /** Los que han llegado ganando el Vida o muerte: en el cartel no se dice quiénes son, para no estropear la sorpresa. */
-export function sorpresas(L: Liga): Set<string> {
+function sorpresas(L: Liga): Set<string> {
   return new Set((poList(L) as VidaOMuerte[]).flatMap((x) => (x.done && x.winner && x.winner === x.b ? [x.b] : [])))
+}
+
+/** Una batalla tal como sale en el cartel. Sin alguien, todavía no se dice quién es. */
+export interface Cartel { a: Freestyler | null; b: Freestyler | null; aviso: 'Vida o muerte' | 'Exhibición' | null; hype: number }
+
+export function cartelDe(L: Liga, combates: Combate[], conSorpresas: boolean): Cartel[] {
+  const ocultos = conSorpresas ? sorpresas(L) : new Set<string>()
+  const lado = (m: Batalla, id: string): Freestyler | null => (!m.po && ocultos.has(id) ? null : freestyler(id))
+  return combates.map(({ m, hype }) => ({
+    a: lado(m, m.a),
+    b: lado(m, m.b!),
+    aviso: m.po ? 'Vida o muerte' : m.ex ? 'Exhibición' : null,
+    hype: Math.round(hype),
+  }))
 }
 
 type Par = [a: number, b: number]

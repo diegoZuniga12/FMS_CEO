@@ -23,6 +23,7 @@
   --red:#e2101f;
   --red-bright:#ff3344;
   --red-dark:#7a0a13;
+  --sobre-red:#ffffff;   /* letra encima de --red: oscura en las ligas de color claro */
 
   /* títulos y máxima categoría: solo eso es dorado */
   --gold:#d9b24a;

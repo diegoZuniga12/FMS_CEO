@@ -1,0 +1,89 @@
+/* =====================================================================
+   Torneos de eliminatoria: Red Bull, su votación y el cuadro que comparten con el Internacional.
+   ===================================================================== */
+:root{--rb-azul:#1b2a6b; --rb-azul-hondo:#0d1538; --rb-rojo:#db0a40;}
+
+/* ---------- el cuadro: dos mitades que se juntan en el campeón ---------- */
+.ko-marco{overflow-x:auto;}
+.llave{--hueco:18px; --rotulo:24px; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.6fr) repeat(3,minmax(0,1fr)); gap:var(--hueco); min-width:960px; height:clamp(390px, calc(100dvh - var(--ko-resto,200px)), 860px);}
+.llave.corto{grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,1.6fr) repeat(2,minmax(0,1fr)); min-width:700px;}
+.llave h3{flex:none; height:var(--rotulo); font-family:var(--font-body); font-size:13px; font-weight:600; letter-spacing:0; text-transform:none; color:var(--texto-2); text-align:center;}
+.ko-col{display:flex; flex-direction:column; min-width:0;}
+.ko-celda{position:relative; flex:1; display:flex; flex-direction:column; justify-content:center; min-height:0;}
+/* líneas: cada cruce sale hacia el centro y se une con su pareja (el título es el primer hijo, así que el primer cruce es par) */
+.ko-celda::after, .ko-celda::before{content:''; position:absolute; width:calc(var(--hueco) / 2); border:0 solid var(--line-fuerte);}
+.ko-col.izq .ko-celda::after{left:100%; border-right-width:2px;} .ko-col.der .ko-celda::after{right:100%; border-left-width:2px;}
+.ko-celda:nth-child(even)::after{top:50%; bottom:0; border-top-width:2px;} .ko-celda:nth-child(odd)::after{top:0; bottom:50%; border-bottom-width:2px;}
+.ko-col.semis .ko-celda::after{top:50%; bottom:auto; width:var(--hueco); border-width:2px 0 0;}
+.ko-col.izq + .ko-col.izq .ko-celda::before{right:100%; top:50%; border-top-width:2px;} .ko-col.der:has(+ .ko-col.der) .ko-celda::before{left:100%; top:50%; border-top-width:2px;}
+
+.ko-duelo{overflow:hidden; border-radius:var(--radio-s); background:var(--card);}
+.ko-lado{display:flex; align-items:center; gap:8px; width:100%; height:clamp(29px,5dvh,46px); padding:0 6px 0 0; border:0; border-radius:0; background:none; color:var(--texto-2); font-family:var(--font-body); font-size:clamp(13px,.95vw,16px); font-weight:500; letter-spacing:0; text-transform:none; text-align:left;}
+.ko-lado + .ko-lado{border-top:1px solid var(--bg);}
+.ko-lado:hover:not(:disabled){background:var(--line); color:var(--white);}
+.ko-foto{flex:none; display:flex; align-items:center; justify-content:center; height:100%; aspect-ratio:1; overflow:hidden; font-family:var(--font-display); color:var(--white);} .ko-foto img{width:100%; height:100%; object-fit:cover; object-position:50% 20%;}
+.ko-lado.pierde .ko-foto{filter:grayscale(1) brightness(.6);}
+.ko-lado.gana{background:color-mix(in srgb, var(--white) 9%, transparent); color:var(--white); font-weight:700;}
+.ko-nombre{display:grid; min-width:0; line-height:1.1;} .ko-nombre span{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;} .ko-nombre small{font-size:11px; font-weight:500; color:var(--texto-2);}
+
+.ko-centro{display:grid; grid-template-rows:minmax(0,1fr) auto minmax(0,1fr); gap:10px; min-width:0; padding-top:var(--rotulo);}
+.ko-tercero{align-self:end;} .ko-centro h3{height:20px;}
+.ko-final{margin-top:-10px; padding-bottom:10px;} .ko-final .ko-duelo{box-shadow:0 0 0 2px var(--gold);}
+.ko-campeon{position:relative; display:flex; flex-direction:column; justify-content:flex-end; min-height:0; padding:0 14px 10px; overflow:hidden; border:0; border-radius:var(--radio-s); background:var(--card); box-shadow:inset 0 -4px var(--gold); color:var(--white); text-align:left; text-transform:none; letter-spacing:0;}
+.ko-campeon-foto.trama{position:absolute; inset:0 0 4px; display:flex; align-items:center; justify-content:center; font-family:var(--font-display); font-size:80px;} .ko-campeon-foto img{transition:transform var(--normal) var(--curva);} .ko-campeon:hover img{transform:scale(1.04);}
+.ko-campeon::after{content:''; position:absolute; inset:40% 0 4px; background:linear-gradient(transparent, rgba(11,13,15,.92));}
+.ko-campeon small, .ko-campeon strong{position:relative; z-index:1;} .ko-campeon small{margin-bottom:4px; font-family:var(--font-body); font-size:13.5px; font-weight:700; color:var(--gold-claro);} .ko-campeon strong{font-family:var(--font-display); font-weight:400; font-size:clamp(28px,2.7vw,50px); line-height:.95; letter-spacing:.015em;}
+.ko-podio{display:none;}
+
+/* una línea con lo que hay que saber del torneo y, a la derecha, sus botones */
+.ko-datos{display:flex; align-items:center; flex-wrap:wrap; gap:8px; min-height:34px; margin-bottom:8px; font-size:14px; color:var(--texto-2);} .ko-datos > span{flex:1; min-width:200px;}
+
+.batallas-torneo{gap:6px;} .ko-nota{margin-left:auto; font-size:13.5px; color:var(--texto-2);}
+
+/* ---------- quién compite: dieciséis carteles pequeños ---------- */
+.plazas{display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); gap:8px; padding:5px 0 3px;}
+.plaza{display:flex; flex-direction:column; min-width:0; height:clamp(176px, calc((100dvh - var(--plazas-resto,178px)) / 2), 330px); padding:0; overflow:hidden; border:0; border-radius:var(--radio-s); background:var(--card); color:var(--white); font-family:var(--font-body); letter-spacing:0; text-align:left; text-transform:none;}
+.plaza-foto{flex:1; min-height:0; width:100%; display:flex; align-items:center; justify-content:center; overflow:hidden; font-family:var(--font-display); font-size:52px;} .plaza-foto img{width:100%; height:100%; object-fit:cover; object-position:50% 20%; transition:transform var(--normal) var(--curva);} button.plaza:hover .plaza-foto img{transform:scale(1.05);}
+.plaza-txt{display:grid; gap:2px; padding:6px 8px 5px;} .plaza-txt strong, .plaza-txt small, .plaza-motivo{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.plaza-txt strong{font-family:var(--font-display); font-weight:400; font-size:clamp(19px,1.5vw,27px); line-height:1; letter-spacing:.015em;} .plaza-txt small{font-size:12px; line-height:1.25; color:var(--texto-2);}
+.plaza-txt strong.largo{font-size:clamp(16px,1.25vw,23px); line-height:1.18;}
+.plaza-motivo{display:block; padding:2px 8px; background:var(--rb-azul); color:var(--white); font-size:12px; font-weight:600; line-height:1.4;}
+.plaza-cifras{display:grid; grid-template-columns:repeat(3,1fr); border-top:1px solid var(--line);} .plaza-cifras > span{display:grid; justify-items:center; padding:3px 0 4px;} .plaza-cifras > span + span{border-left:1px solid var(--line);}
+.plaza-cifras small{font-size:11px; line-height:1.1; color:var(--texto-2);} .plaza-cifras b{font-size:14px; line-height:1.15; font-variant-numeric:tabular-nums;}
+.plaza.libre{justify-content:flex-end; background:none; box-shadow:inset 0 0 0 1px var(--line-fuerte);} .plaza.libre strong{color:var(--texto-2);}
+
+/* ---------- Red Bull ---------- */
+.rb-pantalla .cartel{background:linear-gradient(90deg, var(--rb-azul-hondo) 8%, var(--rb-azul) 50%, var(--rb-azul-hondo) 92%); border-bottom:4px solid var(--rb-rojo);}
+.rb-pantalla .cartel.de-1{background:linear-gradient(90deg, var(--rb-azul-hondo) 20%, var(--rb-azul) 78%);}
+.con-pestanas{--ko-resto:168px; --plazas-resto:206px;}
+.rb-cabeza{display:flex; align-items:center; gap:14px; margin-bottom:12px;} .rb-cabeza .rb-mark{width:48px; height:48px;} .rb-cabeza h1{font-size:32px; line-height:1;} .rb-cabeza > div{min-width:0;}
+.rb-cabeza p{margin-top:3px; font-size:13.5px; line-height:1.3; color:var(--texto-2);} .rb-cabeza .btn{margin-left:auto; flex:none;}
+.rb-carteles{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; padding:5px 0 3px;}
+.rb-cartel{position:relative; display:flex; flex-direction:column; justify-content:flex-end; height:clamp(106px, calc((100dvh - 212px - clamp(156px,27vh,250px)) / 2), 300px); padding:0 12px 8px; overflow:hidden; border:0; border-radius:var(--radio-s); background:linear-gradient(160deg, var(--rb-azul), var(--rb-azul-hondo)); color:var(--white); font-family:var(--font-body); letter-spacing:0; text-align:left; text-transform:none;}
+.rb-cartel > span, .rb-cartel > strong, .rb-cartel > small{position:relative; z-index:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.rb-cartel > .rb-cartel-fotos{position:absolute; inset:0 0 0 auto; z-index:0; display:flex; gap:2px; aspect-ratio:1; mask-image:linear-gradient(90deg,transparent,#000 42%);} .rb-cartel.falta > .rb-cartel-fotos{aspect-ratio:auto; width:78%;} .rb-cartel-foto{flex:1; min-width:0; display:flex; align-items:center; justify-content:center; font-family:var(--font-display); font-size:44px;} .rb-cartel-foto img{transition:transform var(--normal) var(--curva);} .rb-cartel:hover .rb-cartel-foto img{transform:scale(1.04);}
+.rb-cartel.falta .rb-cartel-foto img{filter:grayscale(1); mix-blend-mode:luminosity; opacity:.62;}
+.rb-cartel::after{content:''; position:absolute; inset:0; background:linear-gradient(transparent 38%, rgba(9,13,34,.9) 88%);}
+.rb-cartel > .rb-cartel-cuando{position:absolute; top:0; left:0; padding:3px 10px; background:var(--rb-azul-hondo); font-size:12.5px; font-weight:600;} .rb-cartel.toca > .rb-cartel-cuando{background:var(--rb-rojo);}
+.rb-cartel-torneo{font-size:13px; font-weight:600; color:var(--texto-2);} .rb-cartel strong{font-family:var(--font-display); font-weight:400; font-size:clamp(25px,2.1vw,40px); line-height:1; letter-spacing:.015em;} .rb-cartel small{font-size:12px; color:var(--texto-2);}
+.rb-pie{margin-top:8px; font-size:13px; line-height:1.35; color:var(--texto-2);}
+
+/* ---------- votación de comodines ---------- */
+.modal.vote{max-width:660px; width:100%;} .vote-nota{margin:-6px 0 10px;}
+.vote-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px;}
+.vote-card{position:relative; display:flex; flex-direction:column; justify-content:flex-end; height:clamp(130px,24dvh,190px); padding:0 10px 8px; overflow:hidden; border:0; border-radius:var(--radio-s); background:var(--card); color:var(--white); font-family:var(--font-body); letter-spacing:0; text-align:left; text-transform:none;}
+.vote-photo.trama{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-family:var(--font-display); font-size:60px;} .vote-photo img{transition:transform var(--normal) var(--curva);} button.vote-card:hover .vote-photo img{transform:scale(1.04);}
+.vote-card::after{content:''; position:absolute; inset:0; background:linear-gradient(transparent 35%, rgba(11,13,15,.94) 88%);}
+.vote-name, .vote-country{position:relative; z-index:1;} .vote-name{font-family:var(--font-display); font-size:clamp(21px,1.9vw,32px); line-height:1; letter-spacing:.015em;} .vote-country{font-size:12.5px; color:var(--texto-2);}
+.vote-card.on{box-shadow:0 0 0 3px var(--rb-rojo);} .vote-card.win{box-shadow:0 0 0 3px var(--bien);} .vote-card.out .vote-photo{filter:grayscale(1) brightness(.55);} .vote-card.out .vote-name{color:var(--texto-2);}
+.vote-card .vote-check{position:absolute; z-index:1; top:0; right:0; display:grid; place-items:center; width:30px; height:30px; background:var(--rb-rojo); color:var(--white); font-weight:800;} .vote-card.win .vote-check{background:var(--bien); color:var(--bg-hondo);}
+.vote-fin{grid-column:auto / -1; display:flex; flex-direction:column; justify-content:center; gap:10px; padding:12px 14px; border-radius:var(--radio-s); background:var(--rb-azul);} .vote-fin p{font-size:14px;} .vote-fin p b{display:block; font-family:var(--font-display); font-weight:400; font-size:38px; line-height:1;} .vote-fin .btn{width:100%;}
+
+@media (min-width:900px){
+  .modal.vote{max-width:1120px;} .vote-grid{grid-template-columns:repeat(5,minmax(0,1fr));} .vote-card, .vote-fin{height:clamp(170px, calc((100dvh - 190px) / 2), 300px);}
+}
+@media (max-width:899px){
+  .plazas{grid-template-columns:repeat(4,minmax(0,1fr));} .plaza{height:190px;} .rb-carteles{grid-template-columns:repeat(2,minmax(0,1fr));} .rb-cartel{height:130px;}
+  .llave{height:440px;} .ko-podio{display:flex; gap:8px; margin:0 0 10px; padding:0; list-style:none;} .ko-podio li{flex:1; padding:8px 10px; border-radius:var(--radio-s); background:var(--card);} .ko-podio small{display:block; font-size:12px; color:var(--texto-2);}
+}
+@media (prefers-reduced-motion:reduce){ .ko-campeon img, .plaza-foto img, .rb-cartel-foto img, .vote-photo img{transition:none;} .ko-campeon:hover img, button.plaza:hover .plaza-foto img, .rb-cartel:hover .rb-cartel-foto img, button.vote-card:hover .vote-photo img{transform:none;} }

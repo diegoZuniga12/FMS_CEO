@@ -24,7 +24,7 @@ describe.each([[16, false], [8, true]] as const)('cuadro de %i', (plazas, ocho) 
     const sitios = ev.order.map((_, i) => posicion(salida(i, ocho), ocho))
     expect(new Set(sitios.map(({ x, y }) => `${x},${y}`)).size).toBe(plazas)
     expect(Math.min(...sitios.map((s) => s.x))).toBe(0)
-    expect(Math.max(...sitios.map((s) => s.x)) + 128).toBe(anchoCuadro(ocho))
+    expect(Math.max(...sitios.map((s) => s.x)) + 156).toBe(anchoCuadro(ocho))
   })
 
   test('los combates van en orden y el tercer puesto es antes que la final', () => {

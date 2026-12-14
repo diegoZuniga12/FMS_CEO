@@ -1,7 +1,7 @@
 /* =================== MÓVIL (siempre en horizontal) =================== */
 #rotateMsg{display:none;}
 @media (orientation:portrait) and (max-width:760px){
-  #rotateMsg{display:flex; position:fixed; inset:0; z-index:9999; background:#07070c; color:#fff; flex-direction:column; align-items:center; justify-content:center; gap:14px; text-align:center; padding:30px; font-family:var(--font-cond);}
+  #rotateMsg{display:flex; position:fixed; inset:0; z-index:9999; background:var(--bg-hondo); color:#fff; flex-direction:column; align-items:center; justify-content:center; gap:14px; text-align:center; padding:30px; font-family:var(--font-cond);}
   #rotateMsg .rm-ic{font-size:64px; animation:rmRot 1.8s ease-in-out infinite;} #rotateMsg b{font-family:var(--font-display); font-size:28px; letter-spacing:.04em;} #rotateMsg span{color:var(--gray); font-size:15px;}
 }
 @keyframes rmRot{0%,20%{transform:rotate(0)} 50%,70%{transform:rotate(-90deg)} 100%{transform:rotate(0)}}
@@ -44,13 +44,12 @@
   #rbShow .rbs{padding:6px 12px 8px;}
   .rbs-top{gap:8px;} .rbs-title{font-size:18px;} .rbs-sub{font-size:11px;} .rb-mark.sm{width:30px; height:30px;}
   .rbs-wrap{margin-top:4px;} .rbs-status{font-size:13px; margin-top:2px;}
-  .rbs-bottom{position:sticky; bottom:0; padding-top:6px; background:linear-gradient(transparent, #07070c 40%);}
+  .rbs-bottom{position:sticky; bottom:0; padding-top:6px; background:linear-gradient(transparent, var(--bg-hondo) 40%);}
   .fm-stage{padding:6px 0 4px;}
   /* calendario */
   .cal-cell{min-height:58px;} .cal-na{font-size:8.5px;}
-  .uq-split .uq-grid{max-height:calc(100dvh - 210px);}
 }
-@media (max-height:600px){
+@media (max-height:600px) and (max-width:899px), (max-height:499px){
   /* batalla de jornada: luchadores a la izquierda, tabla de jueces a la derecha */
   .fm-stage:has(.fm-battle){display:grid; grid-template-columns:minmax(0,0.95fr) minmax(0,1.05fr); grid-template-areas:"rail rail" "battle table" "verdict verdict"; align-items:start; gap:6px 14px; padding:2px 0 0;}
   .fm-stage:has(.fm-battle) .fm-rail{grid-area:rail; justify-self:center; margin:0;}
@@ -62,7 +61,7 @@
   .fm-mid{min-width:72px;} .fm-bn{font-size:10px;} .fm-round{font-size:14px;} .fm-vs{font-size:22px;}
   .fm-judges th{font-size:10.5px; padding:2px;} .fm-judges td{height:21px; padding:2px; font-size:12.5px;} .fm-judges .fm-rn{font-size:11px;}
   .fm-rail .fm-pip{transform:scale(.85);}
-  .fm-lineup-t{font-size:20px;} .fm-card{padding:6px 10px;}
+  .fm-lineup-t{font-size:20px;}
 }
 
 /* === App: sin selección de texto, sin menú de pulsación larga, sin zoom === */
@@ -75,7 +74,7 @@ input,textarea,select,[contenteditable="true"]{-webkit-user-select:text; user-se
 #celeb .cel-body{max-height:100%; overflow-y:auto; overflow-x:hidden; overscroll-behavior:contain; scrollbar-width:none; touch-action:pan-y;}
 #celeb .cel-body::-webkit-scrollbar{display:none;}
 #celeb .cel-rays, #celeb .cel-confetti{pointer-events:none;}
-@media (max-height:600px){
+@media (max-height:600px) and (max-width:899px), (max-height:499px){
   #celeb .cel{align-items:safe center; padding:10px 16px;}
   .cel-body{display:grid; grid-template-columns:auto minmax(0,1fr); grid-template-areas:"face logo" "face kicker" "face name" "face title" "face sub" "face btn"; column-gap:28px; align-items:center; text-align:left; padding:8px 12px; max-width:min(900px,96vw);}
   .cel-face{grid-area:face; width:min(150px,36vh); height:min(150px,36vh); font-size:60px; position:relative;}
@@ -86,13 +85,14 @@ input,textarea,select,[contenteditable="true"]{-webkit-user-select:text; user-se
   .cel-title{grid-area:title; margin-top:4px;}
   .cel-sub{grid-area:sub; margin-top:2px;}
   .cel-btn{grid-area:btn; justify-self:start; margin-top:10px !important;}
+}
+@media (max-height:600px){
   /* bajas: texto + buscador + calendario sin pasarse de alto */
   .uq-face{display:none;}
   .uq h3{font-size:18px;}
   .uq p{margin:4px 0; font-size:13.5px;}
   .uq-split{gap:12px;}
-  .uq-split .uq-grid{max-height:calc(100vh - 250px); max-height:calc(100dvh - 250px); min-height:90px;}
   .uq-split .mcal .mc{min-height:0;}
-  .uq-grid, .rep-grid{max-height:calc(100vh - 190px); max-height:calc(100dvh - 190px);}
+  .rep-grid{max-height:calc(100vh - 190px); max-height:calc(100dvh - 190px);}
   .modal.uqwide{width:98vw;}
 }

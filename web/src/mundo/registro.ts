@@ -2,6 +2,7 @@ import { azar, lim } from './azar'
 import { cobrar } from './finanzas'
 import { dueloSeguro, hoy, pesoTier } from './nucleo'
 import { P } from './parametros'
+import { aprender } from './progreso'
 import type { Combate, Ctx, Duelo, Persona, Tier } from './tipos'
 
 /** Sube o baja la fama de uno en uno: los decimales se convierten en probabilidad. */
@@ -47,6 +48,7 @@ export function registrar(c: Ctx, x: Combate, p: Peso): void {
     moverFama(c, fw, p.eco * (0.35 + (1 - esperado) * 0.9) * (1 - fw.fama / 125)); moverFama(c, fl, -p.eco * 0.12)
     moverHype(fw, p.eco * 3 + (x.sorpresa ? 2.5 : 0)); moverHype(fl, x.polemica ? 0.5 : -p.eco)
   }
+  aprender(c, fw, fl, p.tier, 1 - esperado)
   moverRivalidad(c, x, p)
 }
 

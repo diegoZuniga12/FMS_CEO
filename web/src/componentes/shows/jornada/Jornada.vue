@@ -5,7 +5,7 @@ import BotonX2 from '../BotonX2.vue'
 import { anotar } from '../espectaculo'
 import BatallaEnVivo from './BatallaEnVivo.vue'
 import CartelJornada from './CartelJornada.vue'
-import { combatesDe } from './datos'
+import { cartelDe, combatesDe } from './datos'
 import EntradaJornada from './EntradaJornada.vue'
 import type { DatosJornada } from './jornada'
 import MvpYTabla from './MvpYTabla.vue'
@@ -19,6 +19,7 @@ type Acto = 'entrada' | 'cartel' | 'batallas' | 'resultados' | 'mvp'
 const { clave, j, sesion } = props.datos
 const L = temporada().leagues[clave]!
 const combates = combatesDe(L, j)
+const carteles = cartelDe(L, combates, !props.datos.repetida && j === 0)
 const mvp = L.mvps?.[j]
 
 function dondeIba(): Acto {
@@ -62,13 +63,13 @@ anotar({ phase: sesion?.phase ?? 'intro', bn: sesion?.bn })
   <div class="rbs rbs-enter fms" role="dialog" :aria-label="datos.titulo">
     <div class="rbs-top">
       <img class="rb-mark sm fm-logo" :src="datos.logo" alt="">
-      <div style="min-width:0"><div class="rbs-title">{{ datos.titulo }}</div><div class="rbs-sub">{{ datos.fecha }}</div></div>
+      <div class="rbs-que"><div class="rbs-title">{{ datos.titulo }}</div><div class="rbs-sub">{{ datos.fecha }}</div></div>
       <span class="top-spacer"></span><BotonX2 />
       <button v-show="saltable" class="btn small ghost" @click="batalla?.saltar()">Saltar batalla</button>
       <button v-show="acto !== 'resultados' && acto !== 'mvp'" class="btn small ghost" @click="verResultados">Saltar jornada</button>
     </div>
-    <EntradaJornada v-if="acto === 'entrada'" :logo="datos.logo" :j="j" @fin="acto = 'cartel'" />
-    <CartelJornada v-else-if="acto === 'cartel'" :clave="clave" :j="j" :combates="combates" :sorpresas="!datos.repetida" @fin="verBatalla(0)" />
+    <EntradaJornada v-if="acto === 'entrada'" :j="j" :carteles="carteles" @fin="acto = 'cartel'" />
+    <CartelJornada v-else-if="acto === 'cartel'" :carteles="carteles" @fin="verBatalla(0)" />
     <BatallaEnVivo v-else-if="acto === 'batallas'" :key="n" ref="batalla" v-model:saltable="saltable" :clave="clave" :n="n" :combates="combates" @sigue="seguir" />
     <ResultadosJornada v-else-if="acto === 'resultados'" :clave="clave" :j="j" :combates="combates" :mvp="mvp" @sigue="verMvp" />
     <MvpYTabla v-else-if="mvp" :clave="clave" :j="j" :mvp="mvp" @fin="alAcabar" />

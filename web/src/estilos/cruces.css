@@ -1,0 +1,55 @@
+/* Elegir los cruces dentro de la jornada: los puestos son batallas; debajo, quien sigue sin rival, con la misma altura */
+.jornada-falta{margin-left:auto; padding:1px 9px; border-radius:var(--radio-s); background:var(--red); color:#fff; font-size:12.5px; font-weight:600; line-height:1.5;} .jornada-falta:hover{background:var(--red-bright);}
+.cruces-guia{display:flex; align-items:center; gap:8px; margin-bottom:8px; font-size:13.5px; color:var(--gray);} .cruces-guia b{font-variant-numeric:tabular-nums; color:var(--white);} .cruces-guia select{margin-left:auto; padding:3px 8px; font-size:13px;}
+.cruces-cartel{margin-left:auto; white-space:nowrap;} .cruces-cartel + select{margin-left:8px;} .cruce-ficha.mejor small{color:var(--gold-claro);}
+/* de dónde sale el interés de un cruce */
+.modal.mu.interes{max-width:620px; padding:16px 18px;} .interes-total{display:flex; align-items:baseline; gap:8px; margin:10px 0 6px; font-size:17px;} .interes-total b{font-family:var(--font-display); font-weight:400; font-size:40px; line-height:1; color:var(--gold-claro);}
+.interes-partes{display:grid; margin:0; padding:0; list-style:none;} .interes-partes li{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:center; gap:14px; padding:5px 0; border-top:1px solid var(--line);} .interes-partes small{font-size:13px; color:var(--texto-2);} .interes-partes .mu-med > em{min-width:56px;}
+.matches-grid + .cruces-libres{margin-top:7px;}
+.cruces-libres{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px;}
+.cruce-ficha{--foto:64px; display:flex; align-items:center; gap:11px; height:var(--foto); overflow:hidden; padding:0 11px 0 0; background:var(--card); border-radius:var(--radio); box-shadow:inset 0 0 0 1px var(--line); color:var(--white); text-align:left; transition:background-color var(--rapido), box-shadow var(--rapido);}
+.cruces-libres:not(.muchas) > .cruce-ficha:nth-child(even){flex-direction:row-reverse; padding:0 0 0 11px; text-align:right;}
+.cruce-ficha:hover{background:var(--card-hover); box-shadow:inset 0 0 0 1px var(--gray);}
+.cruce-ficha.elegido{background:color-mix(in srgb, var(--red) 24%, var(--card)); box-shadow:inset 0 0 0 2px var(--red-bright);} .cruce-ficha.elegido small{color:var(--white);}
+.cruce-ficha.repetido, .cruce-ficha.no-cuadra{box-shadow:inset 0 0 0 1px var(--line); color:var(--gray-dim);} .cruce-ficha.repetido .match-foto, .cruce-ficha.no-cuadra .match-foto{filter:grayscale(1) brightness(.55);} .cruce-ficha.no-cuadra small{color:var(--aviso);}
+.match-pie:has(.cruce-quitar){flex-direction:column;} .cruce-interes{padding:0; background:none; color:var(--texto-2); font-size:12.5px; white-space:nowrap;} .cruce-interes b{margin-right:4px; font-family:var(--font-cond); font-size:17px; line-height:1; color:var(--white); font-variant-numeric:tabular-nums;} .cruce-interes.alto b{color:var(--gold-claro);} .cruce-interes:hover{color:var(--white);} .cruce-interes:hover b{text-decoration:underline; text-underline-offset:2px;} .cruce-quitar{padding:0; background:none; color:var(--texto-2); font-size:12px; text-decoration:underline; text-underline-offset:2px;} .cruce-quitar:hover{color:var(--white);}
+.cruces-pie{display:flex; flex-wrap:wrap; gap:7px; margin-top:9px;} .cruces-pie:empty{display:none;} .cruces-pie .btn.primary{margin-left:auto;}
+.exhib-boton.lista{border-color:var(--gold-borde); color:var(--gold-claro);}
+
+/* formato World Series: nueve batallas y dos extraplayers en el mismo hueco */
+.cruces-libres.muchas{grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px;} .muchas > .cruce-ficha{--foto:36px; gap:7px; padding-right:6px;} .muchas > .cruce-ficha .match-foto{font-size:20px;} .muchas > .cruce-ficha .match-quien{line-height:1;} .muchas > .cruce-ficha .match-quien strong{font-size:16px; white-space:nowrap;} .muchas > .cruce-ficha .match-quien small{display:block; font-size:11px; line-height:1.1;}
+.muchas .match-pie:has(.cruce-quitar){display:flex; flex-direction:row; gap:0; grid-row:1/-1; align-self:center; padding:0;} .muchas .match:has(.cruce-quitar) .match-marcador{display:none;} .muchas .match:has(.cruce-quitar) .match-quien strong{font-size:14px;} .muchas .match:has(.cruce-quitar) .match-side{gap:4px; padding-inline:0;} .muchas .cruce-interes{height:30px;} .muchas .cruce-interes b{margin:0; font-size:15px;} .muchas .cruce-quitar{display:grid; place-items:center; width:17px; height:30px; color:var(--gray); text-decoration:none;}
+.cruces-extras{display:grid; gap:4px; margin-top:7px;}
+.cruce-extra{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto; gap:2px; height:36px; overflow:hidden; border-radius:var(--radio); background:var(--line);} .cruce-extra.activo{box-shadow:0 0 0 2px var(--red-bright);}
+.cruce-extra button{display:flex; align-items:center; gap:8px; min-width:0; height:100%; padding:0 8px 0 0; background:var(--card); color:var(--white); text-align:left;} .cruce-extra button:hover:not(:disabled){background:var(--card-hover);}
+.cruce-extra .match-foto{--foto:36px; font-size:18px;} .cruce-extra strong{display:flex; align-items:baseline; gap:7px; min-width:0; font-family:var(--font-display); font-weight:400; font-size:17px; line-height:1.2; letter-spacing:.015em; white-space:nowrap;} .cruce-extra small{font-family:var(--font-body); font-size:11.5px; letter-spacing:0; color:var(--gray);} .cruce-extra .nadie + strong{color:var(--gray);}
+.cruce-extra .cruce-extra-fuera{justify-content:center; width:32px; padding:0; color:var(--gray);}
+
+/* exhibición ya jugada, en una línea */
+.exhib-linea{display:flex; align-items:baseline; gap:7px; margin-top:8px; padding:4px 10px; border-radius:var(--radio-s); background:var(--card); font-size:13px; color:var(--gray); white-space:nowrap;} .exhib-linea b{color:var(--white);} .exhib-linea small{margin-left:auto; overflow:hidden; text-overflow:ellipsis; font-size:12.5px; color:var(--texto-2);}
+
+/* invitar a alguien: exhibición y extraplayer */
+.modal.mu.invitar{max-width:1080px; padding:14px 18px;} .invitar .mu-cab{margin-bottom:10px;}
+.invitar-buscar{display:flex; align-items:center; gap:10px; margin-bottom:8px;} .invitar-buscar input{flex:1; min-width:0; padding:7px 10px;}
+.invitar-lista{display:grid; grid-template-columns:repeat(var(--cols,4),minmax(0,1fr)); gap:8px;}
+.exhib{display:grid; grid-template-columns:minmax(0,290px) minmax(0,1fr); gap:16px;} .exhib.cerrada{grid-template-columns:1fr; max-width:560px; margin:0 auto;}
+.exhib-duelo{position:relative; display:grid; grid-template-rows:minmax(0,1fr) minmax(0,1fr) auto; gap:4px;} .exhib.cerrada .exhib-duelo{grid-template:min(280px,48vh) auto / 1fr 1fr;} .exhib.cerrada .exhib-coste{grid-column:1/-1;}
+.exhib-lado{position:relative; display:flex; align-items:flex-end; min-height:130px; overflow:hidden; padding:0; border-radius:var(--radio); background:var(--card); color:var(--white); text-align:left;} .exhib-lado:disabled{opacity:1; cursor:default;}
+.exhib-lado.vacio{align-items:center; justify-content:center; border:2px dashed var(--line-fuerte); color:var(--gray); font-size:14px;}
+.exhib-foto{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-family:var(--font-display); font-size:80px;} .exhib-foto img{width:100%; height:100%; object-fit:cover; object-position:50% 22%;}
+.exhib-lado:not(.vacio)::after{content:''; position:absolute; inset:40% 0 0; background:linear-gradient(transparent, rgba(8,9,11,.92));}
+.exhib-quien{position:relative; z-index:1; display:grid; padding:0 12px 9px;} .exhib-quien strong{font-family:var(--font-display); font-weight:400; font-size:34px; line-height:1; letter-spacing:.01em;} .exhib-quien small{font-size:13px; color:var(--texto-2);}
+.exhib-vs{position:absolute; z-index:2; top:calc(50% - 14px); left:50%; translate:-50% -50%; padding:3px 10px 0; border-radius:var(--radio-s); background:var(--red); font-family:var(--font-display); font-size:22px; line-height:1.15;}
+.exhib-coste{padding-top:4px; text-align:center; font-size:14px; color:var(--gray);} .exhib-coste b{color:var(--white); font-size:16px;}
+@media (max-width:899px){ .exhib{grid-template-columns:200px minmax(0,1fr);} .invitar-lista{grid-template-columns:repeat(auto-fill,minmax(112px,1fr));} }
+.modal.mu.invitar:has(.exhib.cerrada){max-width:620px;}
+
+.invitar-lista .cand{display:flex; height:148px;} .invitar-lista .cand-arriba{display:flex;} .invitar-lista .cand-arriba::after{content:'';} .invitar-lista .cand-foto{position:absolute;} .invitar-lista .cand-foto img{object-position:50% 22%;} .invitar-lista .cand-nombre{padding:0 8px 5px;} .invitar-lista .cand-cifras{padding:3px 0 1px;}
+
+/* ventanas bajas: las cinco batallas, la exhibición y los botones sin deslizar */
+@media (min-width:900px) and (max-height:640px){
+  .matches-grid:not(.muchas) > .match, .cruces-libres:not(.muchas) > .cruce-ficha{--foto:59px;} .mu-cuerpo > .matches-grid:not(.muchas), .cruces-libres:not(.muchas){gap:6px;} .matches-grid + .cruces-libres{margin-top:6px;}
+  .cruces-guia, .mu-cuerpo > .jornada-titulo{margin-bottom:6px;} .cruces-pie, .mu-cuerpo > .jornada-foot{margin-top:7px;} .exhib-linea{margin-top:6px;}
+  .st-nota{margin:5px 0 6px; font-size:12px; line-height:1.3;}
+}
+.muchas .match-quien strong:has(.ep){font-size:14px;}

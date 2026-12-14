@@ -6,7 +6,7 @@ import { partida, type Partida } from './apoyo'
 const M = {
   personal: () => import('../../src/mundo/personal'), contratos: () => import('../../src/mundo/contratos'), desarrollo: () => import('../../src/mundo/desarrollo'),
   marketing: () => import('../../src/mundo/marketing'), alianzas: () => import('../../src/mundo/alianzas'),
-  ligas: () => import('../../src/mundo/ligas'), consejo: () => import('../../src/mundo/consejo'), finanzas: () => import('../../src/mundo/finanzas'), cruces: () => import('../../src/mundo/cruces'),
+  ligas: () => import('../../src/mundo/ligas'), consejo: () => import('../../src/mundo/consejo'), finanzas: () => import('../../src/mundo/finanzas'),
 }
 let p: Partida, c: Ctx
 beforeEach(async () => { p = await partida(11, { dinero: 2e6 }); c = p.ctx() })
@@ -143,17 +143,6 @@ describe('consejo, cruces y dinero', () => {
     expect(cambiarModo(c, 'ejecutivo', 'delega').ok).toBe(true)
     for (let i = 0; i < 12; i++) mesConsejo(c)
     expect(c.m.cia.personal.length).toBeGreaterThan(1)
-  })
-  it('un cruce explica por qué interesa, y una rivalidad interesa más que dos desconocidos', async () => {
-    const { valorarCruce } = await M.cruces(), { duelo } = await import('../../src/mundo/nucleo')
-    const [a, b] = [...c.gente].sort((x, y) => y.fama - x.fama).map((f) => f.id) as [string, string]
-    const x = valorarCruce(c, a, b)
-    expect(x.razones.length).toBeGreaterThan(0)
-    const d = duelo(c.m, a, b)
-    if (d) d.riv = 90
-    else Object.assign(c.m.duelos, { [[a, b].sort().join('|')]: { a, b, va: 1, vb: 1, riv: 90, pol: 0, ult: -999 } })
-    expect(valorarCruce(c, a, b).marketing).toBeGreaterThanOrEqual(x.marketing)
-    expect(valorarCruce(c, a, 'nadie').total).toBe(0)
   })
   it('un préstamo entra, se paga en cuotas con intereses y tiene tope', async () => {
     const { pedirPrestamo, adelantarPrestamo } = await M.finanzas(), { credito, deuda } = await M.finanzas()

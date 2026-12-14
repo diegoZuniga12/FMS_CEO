@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { freestyler } from '../../../vue/juego'
-import Avatar from '../../comunes/Avatar.vue'
+import Retrato from '../../comunes/Retrato.vue'
 import { posicion } from './cuadro'
 import type { Ficha } from './fichas'
 
@@ -23,5 +23,5 @@ const estilo = computed(() => {
 </script>
 
 <template>
-  <div :class="['sh-chip', de.clases]" :data-hueco="de.hueco" :style="estilo" @animationend="de.aparece && $emit('asentada')"><Avatar :de="quien" :tam="24" /><span class="sh-name">{{ quien?.name ?? '—' }}</span><span v-if="sede && quien?.country === sede" class="sh-local" title="Local">LOC</span><span v-if="de.replica" class="sh-rep">réplica</span></div>
+  <div :class="['sh-chip', de.clases]" :data-hueco="de.hueco" :style="estilo" @animationend="de.aparece && $emit('asentada')"><Retrato v-if="quien" etiqueta="span" class="sh-foto" :de="quien" /><span class="sh-name">{{ quien?.name ?? '—' }}</span><span v-if="sede && quien?.country === sede" class="sh-local" title="Local">LOC</span><span v-if="de.replica" class="sh-rep">réplica</span></div>
 </template>

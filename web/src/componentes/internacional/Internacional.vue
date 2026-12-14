@@ -42,12 +42,12 @@ const v = useJuego(() => {
 
 <template>
   <CabeceraLiga :clave="INTL.key" :titulo="v.titulo" />
-  <div v-if="v.conCampeon" class="lu-again"><button class="btn small" @click="openChamp(INTL.key)"><Texto t="🏆 Reacciones al campeón en X" /></button></div>
-  <div v-if="v.lineUp" class="lu-again"><button class="btn small" @click="openLineup(INTL.key)"><Texto :t="v.lineUp" /></button></div>
-  <template v-if="v.jugado">
-    <div class="banner"><span><Texto :t="v.sede + v.nota" /></span></div>
-    <CuadroConPodio :de="v.intl" />
-  </template>
+  <div v-if="v.jugado || v.conCampeon || v.lineUp" class="ko-datos">
+    <span><Texto v-if="v.jugado" :t="v.sede + v.nota" /></span>
+    <button v-if="v.conCampeon" class="btn small" @click="openChamp(INTL.key)"><Texto t="🏆 Reacciones al campeón en X" /></button>
+    <button v-if="v.lineUp" class="btn small" @click="openLineup(INTL.key)"><Texto :t="v.lineUp" /></button>
+  </div>
+  <div v-if="v.jugado" style="--ko-resto:158px"><CuadroConPodio :de="v.intl" /></div>
   <div v-else-if="!v.activo" class="empty-state"><span class="big">No activo</span>Necesitas 4 ligas activas para organizarlo.</div>
   <template v-else>
     <SedeInternacional v-if="v.eligeSede" />

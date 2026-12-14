@@ -1,27 +1,20 @@
 <script setup lang="ts">
-import { valorarCruce } from '../../mundo/cruces'
+import { ESTELAR, nombreInteres } from '../../mundo/cruces'
 import { useMundo } from '../../vue/mundo'
+import { Texto } from '../comunes/Texto'
 import Cruce from './Cruce.vue'
+import { explicarInteres, interesEn } from './interes'
 
-/** Los cruces que ya están puestos y los botones para completarlos, vaciarlos o confirmarlos. */
-const props = defineProps<{ parejas: [string, string][]; empezado: boolean; listo: boolean }>()
-defineEmits<{ deshacer: [i: number]; sortear: []; vaciar: []; confirmar: [] }>()
+/** Los cruces que ya están puestos, cada uno con su interés y el botón para deshacerlo. */
+const props = defineProps<{ clave: string; parejas: [string, string][]; corto?: boolean }>()
+defineEmits<{ deshacer: [i: number] }>()
 
-/** Cuánto interesa cada cruce: a más interés, más público en la jornada. */
 const cruces = useMundo((c) => props.parejas.map(([a, b]) => {
-  const x = valorarCruce(c, a, b)
-  return { a, b, interes: x.total, porque: x.razones.slice(0, 4).map((r) => r.txt).join('. ') }
+  const { total } = interesEn(c, props.clave, a, b)
+  return { a, b, total, nombre: nombreInteres(total) }
 }))
 </script>
 
 <template>
-  <div v-if="cruces.length" class="matches-grid" style="margin-top:12px;">
-    <Cruce v-for="(c, i) in cruces" :key="`${c.a}|${c.b}`" :a="c.a" :b="c.b"><span :title="c.porque">Interés {{ c.interes }}</span><button class="btn small ghost" @click="$emit('deshacer', i)">Deshacer</button></Cruce>
-  </div>
-  <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:14px;">
-    <button class="btn small" @click="$emit('sortear')">{{ empezado ? 'Completar el resto al azar' : 'Sortear todos' }}</button>
-    <button v-if="empezado" class="btn small danger" @click="$emit('vaciar')">Vaciar</button>
-    <span class="top-spacer"></span>
-    <button class="btn small primary" :disabled="!listo" @click="$emit('confirmar')">Confirmar cruces</button>
-  </div>
+  <Cruce v-for="(c, i) in cruces" :key="`${c.a}|${c.b}`" :a="c.a" :b="c.b"><button type="button" :class="['cruce-interes', { alto: c.total >= ESTELAR }]" :title="`Interés ${c.total}, ${c.nombre.toLowerCase()}. Ver de dónde sale`" @click="explicarInteres(clave, c.a, c.b)"><b>{{ c.total }}</b><template v-if="!corto"> {{ c.nombre }}</template></button><button type="button" class="cruce-quitar" :aria-label="corto ? 'Deshacer' : undefined" :title="corto ? 'Deshacer' : undefined" @click="$emit('deshacer', i)"><Texto v-if="corto" t="✕" /><template v-else>Deshacer</template></button></Cruce>
 </template>

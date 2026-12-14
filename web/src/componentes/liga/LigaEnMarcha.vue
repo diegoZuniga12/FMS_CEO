@@ -6,8 +6,6 @@ import { temporada, useJuego } from '../../vue/juego'
 import BarraHype from '../comunes/BarraHype.vue'
 import CabeceraLiga from '../comunes/CabeceraLiga.vue'
 import Pestanas, { type Pestana } from '../comunes/Pestanas.vue'
-import ElegirCruces from '../cruces/ElegirCruces.vue'
-import ExhibicionObligada from '../exhibicion/ExhibicionObligada.vue'
 import Patrocinadores from '../patrocinio/Patrocinadores.vue'
 import Sedes from '../sedes/Sedes.vue'
 import { tieneSedes } from '../sedes/sedes'
@@ -35,7 +33,6 @@ const v = useJuego(() => {
     titulo: `${ldef(props.clave)!.name} ${s.year}`,
     volver: volverA(),
     hype: L.hype,
-    eligeCruces: !!L.manual && !L.finished,
     conSedes, pestanas,
   }
 })
@@ -51,10 +48,9 @@ const v = useJuego(() => {
     <Pestanas :id="`lg_${clave}`" :pestanas="v.pestanas">
       <template #extra><EnlacesRedes :clave="clave" /></template>
       <template #resumen>
-        <ElegirCruces v-if="v.eligeCruces" :clave="clave" />
         <div class="pc-two">
           <div><Clasificacion :clave="clave" /></div>
-          <div><Jornada :clave="clave"><ExhibicionObligada :clave="clave" /><MvpJornada :clave="clave" /></Jornada></div>
+          <div><Jornada :clave="clave"><MvpJornada :clave="clave" /></Jornada></div>
         </div>
       </template>
       <template #sedes><Sedes :clave="clave" /></template>
@@ -68,11 +64,8 @@ const v = useJuego(() => {
     <BarraHype :hype="v.hype" />
     <StaffEnMarcha :clave="clave" />
     <EnlacesRedes :clave="clave" />
-    <ElegirCruces v-if="v.eligeCruces" :clave="clave" />
     <Clasificacion :clave="clave" />
-    <Jornada :clave="clave" />
+    <Jornada :clave="clave"><MvpJornada :clave="clave" /></Jornada>
     <Sedes v-if="v.conSedes" :clave="clave" />
-    <ExhibicionObligada :clave="clave" />
-    <MvpJornada :clave="clave" />
   </template>
 </template>

@@ -26,9 +26,9 @@ function enviar(): void {
 
 <template>
   <h3>Votación · {{ RB_INT.name }}</h3>
-  <p class="step-note" style="margin-bottom:12px;">Estos son los subcampeones de cada nacional. Tres irán al Internacional ({{ v.sede }}, {{ v.dia }}). Tus votos cuentan, pero la fama de cada uno pesa más.</p>
+  <p class="step-note vote-nota">Estos son los subcampeones de cada nacional. Tres irán al Internacional ({{ v.sede }}, {{ v.dia }}). Tus votos cuentan, pero la fama de cada uno pesa más.</p>
   <div class="vote-grid">
     <button v-for="(c, i) in v.candidatos" :key="i" :class="['vote-card', { on: c.votado }]" :aria-pressed="c.votado" @click="votarComodin(c.id)"><CandidatoComodin :id="c.id" :detalle="c.detalle" :marcado="c.votado" /></button>
+    <div class="vote-fin"><p><b>{{ v.votos }} de {{ RB_COMODINES }}</b> votos dados</p><button class="btn primary" :disabled="v.votos !== RB_COMODINES" @click="enviar">Enviar votos</button></div>
   </div>
-  <div class="modal-actions"><span class="step-note" style="margin-right:auto">Votos <b>{{ v.votos }}</b>/{{ RB_COMODINES }}</span><button class="btn primary" :disabled="v.votos !== RB_COMODINES" @click="enviar">Enviar votos</button></div>
 </template>

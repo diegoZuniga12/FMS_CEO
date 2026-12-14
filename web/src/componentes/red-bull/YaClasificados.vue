@@ -1,48 +1,31 @@
 <script setup lang="ts">
-import { rbdef, rbFirstPodium, rbNeedsVote, rbOn, rbPrevSeason } from '../../juego/competiciones/red-bull.js'
+import { RB_COMODINES, rbNeedsVote } from '../../juego/competiciones/red-bull.js'
 import { fmtDay } from '../../juego/nucleo/fechas.js'
-import type { Temporada } from '../../tipos'
-import { freestyler, temporada, useJuego } from '../../vue/juego'
-import TarjetaFreestyler from '../freestylers/TarjetaFreestyler.vue'
+import { temporada, useJuego } from '../../vue/juego'
+import Panel from '../mundo/Panel.vue'
+import Participante from './Participante.vue'
+import { plazasDe } from './plazas'
 import { abrirVotacion } from './votacion'
 
-/** Antes de la votación: quién tiene ya plaza en el Internacional. */
-const PLAZAS = 16
-const CAMPEONES = 10
-
-function podioAnterior(s: Temporada): string[] {
-  const antes = rbPrevSeason(s) as unknown as Temporada | null
-  if (!antes || !rbOn(antes) || !antes.rb.inter.played) return rbFirstPodium() as string[]
-  const { champion, runnerUp, third } = antes.rb.inter
-  return [champion, runnerUp, third] as string[]
-}
-
+/** Antes de la votación: las dieciséis plazas del Internacional, las ocupadas y las que faltan. */
 const v = useJuego(() => {
   const s = temporada()
-  const { drawn, interPodium, events, inter } = s.rb
-  const jugados = events.filter((e) => e.played)
-  const clasificados = [
-    ...interPodium.map((id) => ({ id, motivo: 'Podio anterior' })),
-    ...jugados.map((e) => ({ id: e.champion!, motivo: `Campeón ${rbdef(e.key)!.short}` })),
-  ]
+  const { ocupadas, libres, campeonesPorDecidir } = plazasDe(s)
   return {
-    sorteado: !!drawn,
-    clasificados,
-    podio: drawn ? '' : podioAnterior(s).map((id) => freestyler(id)?.name ?? '—').join(', '),
-    faltan: PLAZAS - clasificados.length,
-    porDecidir: Math.max(0, CAMPEONES - jugados.length),
-    diaVotacion: fmtDay(s.year, inter.voteDay),
+    ocupadas,
+    libres,
+    nota: `Faltan ${libres.length} plazas: ${campeonesPorDecidir} campeones por decidir y ${RB_COMODINES} comodines por votación (${fmtDay(s.year, s.rb.inter.voteDay)})`,
     votar: s.phase === 'live' && !!rbNeedsVote(s, s.day),
   }
 })
 </script>
 
 <template>
-  <div class="section-title"><h2>Ya clasificados</h2></div>
-  <div v-if="v.sorteado" class="fl-grid">
-    <TarjetaFreestyler v-for="(c, i) in v.clasificados" :id="c.id" :key="i">{{ ' ' }}<span class="tag-mini rb-seed">{{ c.motivo }}</span></TarjetaFreestyler>
-  </div>
-  <p v-else class="step-note">Podio del último Internacional (clasificado directo): {{ v.podio }}.</p>
-  <p class="step-note" style="margin-top:10px;">Faltan {{ v.faltan }} plazas: {{ v.porDecidir }} campeones por decidir y 3 comodines por votación ({{ v.diaVotacion }}).</p>
-  <button v-if="v.votar" class="btn primary" @click="abrirVotacion()">Votar ahora</button>
+  <Panel titulo="Ya clasificados" :nota="v.nota">
+    <template v-if="v.votar" #lado><button type="button" class="btn small primary" @click="abrirVotacion()">Votar ahora</button></template>
+    <div class="plazas">
+      <Participante v-for="c in v.ocupadas" :id="c.id" :key="c.id" :motivo="c.motivo" />
+      <div v-for="(l, i) in v.libres" :key="i" class="plaza libre"><span class="plaza-txt"><strong>{{ l.cuando || 'Libre' }}</strong><small>{{ l.que }}</small></span></div>
+    </div>
+  </Panel>
 </template>

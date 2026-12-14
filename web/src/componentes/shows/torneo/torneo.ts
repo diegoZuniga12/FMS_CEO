@@ -64,7 +64,7 @@ function describir(clave: string, ev: { day?: number; date?: number; sede?: stri
     logo: logoDe(clave),
     ocho: cuadroDeOcho(clave),
     esFms: clave === INTL.key,
-    fondo: color ? `background:radial-gradient(ellipse at top, color-mix(in srgb, ${color} 55%, #07070c) 0%, #07070c 62%)` : undefined,
+    fondo: color ? `background:linear-gradient(color-mix(in srgb, ${color} 34%, var(--bg-hondo)), var(--bg-hondo) 85%)` : undefined,
     despedida: (campeon) => ['🏆 ', negrita(fname(campeon)), ` gana la ${nombre}${premio(clave)}.`],
   }
 }

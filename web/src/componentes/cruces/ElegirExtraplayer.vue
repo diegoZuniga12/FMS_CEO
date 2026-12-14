@@ -1,38 +1,36 @@
 <script setup lang="ts">
-import { wsEpFee, wsPickX } from '../../juego/competiciones/world-series.js'
-import { fMatch } from '../../juego/datos/constantes.js'
+import { wsDraft, wsEpFee, wsPickX } from '../../juego/competiciones/world-series.js'
 import { isJudgeOf } from '../../juego/eventos/exhibiciones.js'
 import { isSpeakerId } from '../../juego/staff/hosts.js'
-import { render } from '../../pantallas/nucleo/interfaz.js'
+import { closeModal } from '../../pantallas/nucleo/interfaz.js'
 import { estado, temporada, useJuego } from '../../vue/juego'
-import TarjetaInvitado from '../exhibicion/TarjetaInvitado.vue'
+import ElegirInvitado from '../exhibicion/ElegirInvitado.vue'
+import type { BorradorWs } from './world-series'
 
-const props = defineProps<{ clave: string; n: number; elegido: string | null }>()
+/** Ventana para invitar a un extraplayer. Al elegirlo se cierra; si se niega a venir, sigue abierta. */
+const props = defineProps<{ clave: string; i: number }>()
 
-const CUANTOS = 40
+const extra = (): string | null => (wsDraft(props.clave) as BorradorWs).eps[props.i]!.x
 
 const v = useJuego(() => {
   const s = temporada()
   const { competitors } = s.leagues[props.clave]!
-  const texto: string = estado().ui.wsQ ?? ''
   return {
-    texto,
+    elegido: extra(),
     invitados: estado().freestylers
-      .filter((f) => !competitors.includes(f.id) && !isJudgeOf(s, f.id, props.clave) && !isSpeakerId(s, f.id) && fMatch(f, texto))
-      .sort((a, b) => b.fama - a.fama)
-      .slice(0, CUANTOS)
+      .filter((f) => !competitors.includes(f.id) && !isJudgeOf(s, f.id, props.clave) && !isSpeakerId(s, f.id))
       .map((f) => ({ f, cobra: wsEpFee(f, props.clave) as number })),
   }
 })
 
-function buscar(e: Event): void {
-  estado().ui.wsQ = (e.target as HTMLInputElement).value
-  render()
+function elegir(id: string): void {
+  wsPickX(props.clave, id)
+  if (extra() === id) closeModal()
 }
 </script>
 
 <template>
-  <p class="step-note" style="margin:8px 0">Toca arriba al competidor que se enfrentará al extraplayer {{ n }} (cada uno solo una vez en la temporada) y elige aquí al extraplayer. Se puede repetir extraplayer.</p>
-  <input id="wsQ" class="ex-q" placeholder="Buscar extraplayer por nombre o país" :value="v.texto" @input="buscar">
-  <div class="pick-grid ex-grid"><TarjetaInvitado v-for="i in v.invitados" :key="i.f.id" :de="i.f" :cobra="i.cobra" :elegido="elegido === i.f.id" @click="wsPickX(clave, i.f.id)" /></div>
+  <div class="mu-cab"><div><h3>Extraplayer {{ i + 1 }}</h3><p>Viene a una sola batalla de esta jornada. Puedes repetir con alguien que ya haya venido.</p></div></div>
+  <ElegirInvitado id="extraplayer" :invitados="v.invitados" :elegidos="v.elegido ? [v.elegido] : []" :columnas="6" @elegir="elegir" />
+  <div class="modal-actions"><button class="btn" @click="closeModal()">Cerrar</button></div>
 </template>

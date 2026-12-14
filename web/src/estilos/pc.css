@@ -1,21 +1,7 @@
 /* =====================================================================
    PC: ventanas de al menos 761×601, o desde 500 de alto si hay ratón. Nada de esto afecta al móvil.
    ===================================================================== */
-/* --- jornada en directo: cabecera y botones siempre libres; lo de en medio se ajusta al alto que haya --- */
 @media (min-width:761px) and (min-height:601px), (min-width:761px) and (hover:hover) and (pointer:fine) and (min-height:500px){
-  #rbShow .rbs.fms:not(.ko){overflow:hidden;}
-  #rbShow .rbs.ko{padding-bottom:8px;}
-  #rbShow .rbs-top, #rbShow .rbs-bottom{flex:none; position:relative; z-index:6;}
-  #rbShow .rbs.fms:not(.ko) .rbs-bottom{min-height:40px; align-items:center;}
-  #rbShow .rbs.fms:not(.ko) .fm-stage{min-height:0; overflow-x:hidden; overflow-y:auto; scrollbar-width:thin; scrollbar-color:var(--line-fuerte) transparent; padding-top:10px;}
-  #rbShow .fm-mvpwrap .fm-lineup-t{margin-bottom:2px;}
-  #rbShow .fm-st th{padding:4px 10px;}
-  #rbShow .fm-st td{padding:0 10px; height:clamp(26px, calc((100dvh - 215px) / 12), 46px); line-height:1.1;}
-  #rbShow .fm-sum{gap:clamp(4px, 0.9vh, 8px);}
-  #rbShow .fm-srow{padding:clamp(3px, 0.9vh, 9px) 12px;}
-  #rbShow .fm-sum .fm-lineup-t{font-size:clamp(22px, 4vh, 30px); margin-bottom:0;}
-  #rbShow .fm-lineup{gap:clamp(4px, 1vh, 8px);}
-  #rbShow .fm-card{padding:clamp(4px, 1.2vh, 10px) 12px;}
   /* ventanas: un solo scroll, el de la propia ventana */
   .modal-bg{padding:16px; overflow:hidden;}
 }
@@ -83,10 +69,8 @@
   .pc-two .standings th{padding:5px 9px;}
   .pc-two .standings td{padding:0 9px; height:clamp(29px, calc((100dvh - 245px) / 12), 42px);}
   .pc-links{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px;} .pc-links .lu-again{margin:0;}
-  .pair-editor{margin:0 0 var(--pc-gap);}
   .spk-box, .sp-box{margin-bottom:var(--pc-gap);}
   .spk-grid, .pick-grid{max-height:none; overflow:visible; padding-right:0;}
-  .ex-grid{max-height:clamp(150px, calc(100dvh - 425px), 420px); overflow-y:auto; padding-right:4px; scrollbar-width:thin; scrollbar-color:var(--line-fuerte) transparent;}   /* sin páginas: se desliza la lista */
 
 
   .pc-empty{border:1px dashed var(--line); border-radius:10px; padding:16px 14px; text-align:center;}

@@ -11,3 +11,13 @@ export function colorDe(clave: string): Record<string, string> {
   const t = temas[clave] ?? (/^(rb_|vote)/.test(clave) ? temas.redbull : clave.startsWith('fms_') ? DE_LA_MARCA : undefined)
   return t ? { '--liga': t.red, '--liga-claro': t.bright, '--liga-hondo': t.dark } : {}
 }
+
+const TINTA = { clara: '#ffffff', oscura: '#14110a' }
+/** A partir de aquí el blanco ya no se lee bien encima. */
+const DEMASIADO_CLARO = 0.3
+
+/** Color de letra que se lee sobre un fondo «#rrggbb». */
+export function tintaSobre(fondo: string): string {
+  const [r = 0, g = 0, b = 0] = (/^#([\da-f]{2})([\da-f]{2})([\da-f]{2})$/i.exec(fondo)?.slice(1) ?? []).map((canal) => (parseInt(canal, 16) / 255) ** 2.2)
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b > DEMASIADO_CLARO ? TINTA.oscura : TINTA.clara
+}

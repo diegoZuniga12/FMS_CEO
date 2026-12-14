@@ -68,6 +68,7 @@ export function advance(mode){
     if(ev && ev.pause){
       if(played.length) toast(`Se jugaron ${played.length} fecha(s). Ahora toca elegir los enfrentamientos de la J${ev.j} de ${ldef(ev.key).name}.`);
       else toast(`Quedan ${Math.max(0,(ev.day!=null?ev.day:s.day)-s.day)} días para la J${ev.j} de ${ldef(ev.key).name}: elige los enfrentamientos (hay que tenerlos ${PAIR_DEADLINE} días antes).`);
+      delete state.ui['jnav_'+ev.key];   // se abre en la jornada que espera sus cruces
       goto('league',{key:ev.key}); return;
     }
     if(ev) played.push(ev);

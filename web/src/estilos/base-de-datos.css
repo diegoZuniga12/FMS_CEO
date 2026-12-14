@@ -23,7 +23,7 @@
 @media (max-width:640px){ .modal.achm .ach-list{grid-template-columns:1fr;} .db-grid{grid-template-columns:1fr;} }
 .db-seg{display:inline-flex; gap:4px; padding:4px; border-radius:12px; background:var(--card); border:1px solid var(--line); margin:4px 0 8px;}
 .db-segb{border:0; background:transparent; color:inherit; font-family:var(--font-cond); font-weight:700; font-size:14px; padding:7px 14px; border-radius:9px; cursor:pointer;}
-.db-segb.on{background:var(--red); color:#fff;}
+.db-segb.on{background:var(--red); color:var(--sobre-red);}
 .pick-item.ro{cursor:default;} .pick-item.ro:hover{transform:none;}
 .db-jd{margin-top:10px; padding:8px 10px; border-radius:10px; border:1px solid var(--line); background:rgba(255,255,255,0.03); display:flex; flex-direction:column; gap:6px;}
 .db-jd.on{border-color:rgba(239,203,94,0.5);}

@@ -5,6 +5,7 @@ import { FUENTES, OFICIOS, type Fuente } from './datos/textos'
 import { activos, dueloSeguro, edad, hito, noticia } from './nucleo'
 import { anioMusica } from './musica'
 import { P } from './parametros'
+import { apuntarReferencia } from './progreso'
 import type { Carrera, Ctx, Empleado, Persona } from './tipos'
 
 /** El paso del tiempo para las personas: crecen, caen, lo dejan, vuelven y llega gente nueva. */
@@ -13,6 +14,7 @@ export function cerrarCarreras(c: Ctx): CambioAnual[] {
     // el motor de siempre mueve el nivel al azar al acabar la temporada: aquí manda la carrera
     f.nivel = k.sync
     anioMusica(c, f, k)
+    apuntarReferencia(c, k)
     const cambio = evolucionar(c, f, k)
     asentarFama(c, f, k)
     k.anios.push([c.anio, f.nivel, f.fama, k.t.b, k.t.v, k.t.ti, k.elo])

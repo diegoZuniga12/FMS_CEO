@@ -112,13 +112,15 @@ export function evolucionar(c: Ctx, f: Persona, k: Carrera): CambioAnual {
   const crece = Math.max(0, k.pot - nivelDe(k.at)) * D.ritmo * juventud * (0.45 + k.mot / 110) * practica
   const oxido = k.t.b === 0 ? 0.9 : 0
   const baja = (e > P.edad.declive ? (e - P.edad.declive) * D.declive * (1.15 - k.at.mentalidad / 250) : 0) + oxido + (k.musica.foco > 60 ? 1 : 0)
+  // quien ha ganado algo este año no se hunde en invierno por mala suerte
   let suerte = campana(m) * D.azar
+  if (k.t.ti) suerte = Math.abs(suerte) * 0.6
   let por = crece > baja + 0.5 ? (practica > 0.95 ? 'competir mucho' : 'su margen de mejora') : baja > crece + 0.5 ? (k.t.b === 0 ? 'no competir' : 'el paso de los años') : 'un año estable'
   if (e <= 24 && k.pot - antes > 10 && prob(m, 0.07 * (k.mot / 70))) { suerte += entre(m, 4, 8); por = 'un salto de calidad'; hito(c, k, 'irrupcion', 'Da un salto de calidad enorme'); if (f.fama > 45) noticia(c, 'talento', 2, `${f.name} explota: con ${e} años ya es de lo más serio de ${f.country}.`, { f: f.id }) }
   const fuertes = ESTILO_ATRIBUTOS[f.style ?? ''] ?? []
   for (const a of ATRIBUTOS) {
     const cuerpo = a === 'flow' || a === 'improvisacion' || a === 'adaptacion' ? 1.4 : a === 'mentalidad' || a === 'escena' ? 0.35 : 1
-    k.at[a] = lim(k.at[a] + (crece + suerte) * (fuertes.includes(a) ? 1.15 : 0.96) - baja * cuerpo + campana(m) * 0.7, 5, 99.5)
+    k.at[a] = lim(k.at[a] + (crece + suerte) * (fuertes.includes(a) ? 1.15 : 0.96) - baja * cuerpo + campana(m) * D.vaiven, 5, 99.5)
   }
   // cerca de la cima cuesta mucho mantenerse
   const n = nivelDe(k.at)

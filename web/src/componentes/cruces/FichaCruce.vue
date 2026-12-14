@@ -1,14 +1,14 @@
 <script setup lang="ts">
 import { freestyler, useJuego } from '../../vue/juego'
-import Avatar from '../comunes/Avatar.vue'
+import Retrato from '../comunes/Retrato.vue'
 
-/** Freestyler que se toca para enfrentarlo a otro. */
-const props = defineProps<{ id: string; dato: string; elegido: boolean; repetido: boolean; noCuadra: boolean }>()
+/** Freestyler sin rival: se toca a uno y luego a otro para enfrentarlos. */
+const props = defineProps<{ id: string; dato: string; elegido: boolean; repetido: boolean; noCuadra: boolean; mejor?: boolean }>()
 defineEmits<{ tocar: [] }>()
 
 const v = useJuego(() => ({ quien: freestyler(props.id) }))
 </script>
 
 <template>
-  <button :class="['pair-chip', { sel: elegido, blocked: repetido, nofit: noCuadra }]" @click="$emit('tocar')"><Avatar :de="v.quien" :tam="22" /><span>{{ v.quien.name }}</span><small>{{ dato }}</small></button>
+  <button type="button" :class="['cruce-ficha', { elegido, repetido, mejor, 'no-cuadra': noCuadra }]" :aria-pressed="elegido" :aria-disabled="repetido || undefined" @click="$emit('tocar')"><Retrato class="match-foto" :de="v.quien" etiqueta="span" /><span class="match-quien"><strong>{{ v.quien.name }}</strong><small>{{ repetido ? 'Ya se enfrentaron' : noCuadra ? 'No cuadra' : dato }}</small></span></button>
 </template>

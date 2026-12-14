@@ -6,7 +6,21 @@ export const P = {
   /** Cuánta gente compite a la vez. Los debuts de cada año tiran hacia este número. */
   poblacion: { objetivo: 480, debutsMin: 10, debutsMax: 46 },
   edad: { debutMin: 15, debutMax: 22, pico: 26, declive: 32, retiroMin: 27 },
-  desarrollo: { ritmo: 0.16, azar: 1.5, practica: 0.035, declive: 0.28 },
+  /** Interés de un cruce: máximo de cada parte (suman 100), legado que ya es un gran palmarés y cuánto mueve la taquilla y las visitas cada punto por encima de lo normal en su liga. */
+  cruces: { max: { nombres: 27, palmares: 18, igualdad: 17, historia: 14, nivel: 10, enJuego: 9, estilos: 5 }, legado: 45, taquilla: 0.01, visitas: 0.015 },
+  /** Unders a las que van solos tus talentos: días entre una y otra, cansancio que les frena, rivales entre los que se sortea y premio. */
+  salidas: { descanso: 20, cansancio: 60, cercanos: 14, famaMax: 82, premio: 400 },
+  desarrollo: {
+    ritmo: 0.16, azar: 1.9, declive: 0.28,
+    /** Cuánto se separan los atributos entre sí cada año. */
+    vaiven: 1.8,
+    /** Nivel que mueve una batalla si la gana quien nadie esperaba; a quien pierde le baja esta parte. */
+    batalla: 0.9, derrota: 0.85, joven: 24, pesoTier: { GOD: 1.3, S: 1.15, A: 1, B: 0.8, C: 0.5 } as Record<Tier, number>,
+    /** Nivel que deja un título, antes de contar lo arriba que se esté. */
+    titulo: { GOD: 2.6, S: 2.2, A: 1.8, B: 1.1, C: 0.6 } as Record<Tier, number>,
+    /** Lo que suma cada victoria de alguien a quien representas, y cuánto más si llega en racha. */
+    victoria: 0.05, racha: 0.12,
+  },
   batalla: { azar: 7.5, forma: 0.38, confianza: 0.05, fatiga: 0.09, presion: 9, rivalidad: 3, juez: 4.5, replica: 2.2, sorpresa: 9, historica: 9 },
   elo: { k: 22, peso: { GOD: 1.6, S: 1.35, A: 1.15, B: 1, C: 0.8 } as Record<Tier, number> },
   ranking: { caducidad: 0.45, elo: 0.5, puntos: 0.3, forma: 0.1, consistencia: 0.1 },

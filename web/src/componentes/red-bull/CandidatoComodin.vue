@@ -10,7 +10,7 @@ const v = useJuego(() => ({ quien: freestyler(props.id) }))
 </script>
 
 <template>
-  <Retrato class="vote-photo" :de="v.quien" />
+  <Retrato class="vote-photo trama" :de="v.quien" />
   <div class="vote-name">{{ v.quien.name }}</div>
   <div class="vote-country">{{ v.quien.country }}{{ detalle }}</div>
   <span v-if="marcado" class="vote-check"><Texto t="✓" /></span>

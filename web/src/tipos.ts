@@ -188,6 +188,8 @@ export interface Liga {
   finished: boolean
   finalStandings?: string[] | null
   hype: number
+  /** Interés que tenían los cruces de cada jornada ya jugada. */
+  interes?: number[]
   dj: string | null
   venues?: Record<number, string>
   fuDate?: number | null

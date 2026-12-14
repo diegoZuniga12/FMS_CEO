@@ -6,7 +6,7 @@ import type { Combate, Ctx } from './tipos'
 export interface Partido { a: string; b: string; ep?: boolean; postponed?: boolean; result: { winner: string; loser: string } | null }
 export interface Cuadro { rounds: Partido[][]; third?: Partido }
 export interface EventoMotor { key?: string; n?: number; day: number; played?: boolean; champion?: string; runnerUp?: string; bracket?: Cuadro | null; battles?: Partido[]; sede?: string }
-export interface LigaMotor { key: string; competitors: string[]; dates: number[]; rounds: Partido[][]; finished: boolean; finalStandings: string[]; hype?: number; venues?: Record<number, string>; income?: number; played?: number; wsSede?: Record<number, string>; contracts?: Record<string, number>; spkCosts?: Record<string, number>; jdCosts?: Record<string, number>; djCost?: number; epFees?: Record<number, number> }
+export interface LigaMotor { key: string; competitors: string[]; dates: number[]; rounds: Partido[][]; finished: boolean; finalStandings: string[]; hype?: number; interes?: number[]; venues?: Record<number, string>; income?: number; played?: number; wsSede?: Record<number, string>; contracts?: Record<string, number>; spkCosts?: Record<string, number>; jdCosts?: Record<string, number>; djCost?: number; epFees?: Record<number, number> }
 export interface TemporadaMotor {
   year: number
   day: number

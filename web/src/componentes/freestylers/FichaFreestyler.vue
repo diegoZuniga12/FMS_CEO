@@ -7,6 +7,8 @@ import { NOMBRE_ATRIBUTO } from '../../mundo/datos/textos'
 import { closeModal } from '../../pantallas/nucleo/interfaz.js'
 import { estado, freestyler, temporada, useJuego } from '../../vue/juego'
 import { contexto } from '../../mundo/conexion'
+import { cambiarPermiso } from '../../mundo/permisos'
+import { hacer } from '../../vue/mundo'
 import { openEditFS } from '../ajustes/ventanas'
 import EtiquetaEstilo from '../comunes/EtiquetaEstilo.vue'
 import Retrato from '../comunes/Retrato.vue'
@@ -53,6 +55,7 @@ const k = useJuego(() => (estado().mundo ? carreraDe(contexto(), props.id) : nul
     <div class="mu-botones">
       <button v-if="k?.mio" class="btn small primary" @click="verProgramas(id)">Formar</button>
       <button v-else-if="k?.libre" class="btn small primary" @click="negociar(id)">Negociar un contrato</button>
+      <button v-if="k?.tuyo" :class="['btn small', { 'mu-activo': k.sale }]" :title="k.sale ? 'Va solo a unders y cosas pequeñas. Pulsa para que pare.' : 'No va a unders ni a cosas pequeñas. Pulsa para dejarle. Red Bull va aparte.'" @click="hacer((c) => cambiarPermiso(c, id))">{{ k.sale ? 'Compite fuera' : 'Dejar competir fuera' }}</button>
       <button class="btn small" @click="openEditFS(id)"><Texto t="✏️ Editar" /></button>
     </div>
   </div>
@@ -64,7 +67,7 @@ const k = useJuego(() => (estado().mundo ? carreraDe(contexto(), props.id) : nul
     <div class="mu-pila">
       <Panel titulo="Cómo llega">
       <div class="stat-bars">
-        <Medidor v-for="b in v.barras" :key="b.nombre" :nombre="b.nombre" :v="b.ancho" :texto="String(b.valor)" :style="`--med:78px;--barra:${b.color}`" />
+        <Medidor v-for="b in v.barras" :key="b.nombre" :nombre="b.nombre" :v="b.ancho" :texto="String(b.valor)" :cambio="b.nombre === 'Nivel' ? (k?.cambio?.nivel ?? undefined) : k?.cambio ? 0 : undefined" :style="`--med:78px;--barra:${b.color}`" />
       </div>
       <div v-if="k" class="fs-animo"><Medidor v-for="[nombre, n] in k.animo" :key="nombre" :nombre="nombre" :v="n" tono="oro" style="--med:78px" /></div>
       </Panel>
@@ -74,7 +77,7 @@ const k = useJuego(() => (estado().mundo ? carreraDe(contexto(), props.id) : nul
     </div>
     <div v-if="k" class="mu-pila">
       <Panel titulo="Estilo"><template #lado><EtiquetaEstilo :de="v.quien" /></template><p class="fs-estilo">{{ v.estilo }}</p></Panel>
-      <Panel titulo="Atributos"><Medidor v-for="[a, n] in k.atributos" :key="a" :nombre="NOMBRE_ATRIBUTO[a]" :v="n" />
+      <Panel titulo="Atributos" :nota="k.cambio ? `Cambio desde ${k.cambio.desde}` : ''"><Medidor v-for="[a, n, cambio] in k.atributos" :key="a" :nombre="NOMBRE_ATRIBUTO[a]" :v="n" :cambio="k.cambio ? cambio : undefined" />
       <div v-if="k.niveles.length > 1" class="mu-cols c2i fs-lineas"><Linea :valores="k.niveles" nombre="Nivel" :alto="40" /><Linea :valores="k.famas" nombre="Fama" :alto="40" /></div></Panel>
     </div>
     <div class="mu-pila">

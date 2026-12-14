@@ -117,13 +117,6 @@ html{ scroll-padding-top:env(safe-area-inset-top,0px); }
 .seg{background:transparent; border:1px solid var(--line); color:var(--gray); padding:6px 12px; border-radius:var(--radio-s); font-size:13px; font-weight:600; transition:color var(--rapido), border-color var(--rapido), background-color var(--rapido);}
 .seg:hover{color:var(--white); border-color:var(--line-fuerte);}
 .seg.on{background:var(--white); border-color:var(--white); color:var(--bg);}
-.pair-editor{background:var(--bg-alt); border:1px solid var(--red); border-radius:12px; padding:16px 18px; margin-top:16px;}
-.pair-free{display:flex; flex-wrap:wrap; gap:6px;}
-.pair-chip{display:inline-flex; align-items:center; gap:7px; background:var(--card); border:1px solid var(--line); border-radius:999px; padding:4px 12px 4px 4px; color:var(--white); font-family:var(--font-body); font-size:13.5px; font-weight:700; text-transform:none; letter-spacing:0;}
-.pair-chip small{font-family:var(--font-cond); color:var(--gray); font-weight:600;}
-.pair-chip.sel{border-color:var(--red-bright); background:color-mix(in srgb, var(--red) 18%, transparent); box-shadow:0 0 0 1px var(--red-bright) inset;}
-.pair-chip.blocked{opacity:0.3; text-decoration:line-through;}
-.pair-chip.nofit{border-color:rgba(255,60,60,.85) !important; box-shadow:0 0 0 1px rgba(255,60,60,.55), 0 0 8px rgba(255,40,40,.45);}
 .jprov{color:var(--aviso); font-weight:600; text-transform:none; letter-spacing:0;}
 
 .dev-box{background:var(--card); border:1px dashed var(--aviso-borde); border-radius:10px; padding:10px 12px; margin:10px 0;}

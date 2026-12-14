@@ -14,6 +14,8 @@ const props = defineProps<{ clave: string; j: number; combates: Combate[]; mvp?:
 defineEmits<{ sigue: [] }>()
 
 const MS = 1500
+/** Con más batallas (World Series) cada franja es más baja y el resultado va en una sola línea. */
+const CABEN_HOLGADAS = 6
 
 const { vistas, completo, revelar, todas } = useRevelar(props.combates.length, { entre: 180, tarda: MS + 50 })
 const total = props.combates.reduce((n, { m }) => n + (m.views ?? 0), 0)
@@ -26,9 +28,9 @@ function puntos(m: Batalla): string {
 
 <template>
   <Escenario con-lista>
-    <div class="fm-sum">
-      <div class="fm-lineup-t">Resultados de la jornada {{ j + 1 }}</div>
-      <div v-if="mvp" class="fm-sum-mvp"><Texto t="⭐ MVP:" />{{ ' ' }}<b>{{ fname(mvp.id) }}</b> · {{ fpt(mvp.pts) }} puntos</div>
+    <div :class="['fm-sum', { muchas: combates.length > CABEN_HOLGADAS }]">
+      <header class="fm-sum-cab"><div class="fm-lineup-t">Resultados de la jornada {{ j + 1 }}</div>
+      <div v-if="mvp" class="fm-sum-mvp"><Texto t="⭐ MVP:" />{{ ' ' }}<b>{{ fname(mvp.id) }}</b> · {{ fpt(mvp.pts) }} puntos</div></header>
       <FilaVisitas v-for="({ m }, i) in combates" :key="i" :de="m" :centro="puntos(m)" :nota="votesAB(m)" :vista="vistas.has(i)" :ms="MS" destaca @revelar="revelar(i)" />
       <TotalVisitas :clave="clave" :total="total" :visible="completo" con-dinero />
     </div>

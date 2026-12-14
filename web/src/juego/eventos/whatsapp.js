@@ -9,6 +9,7 @@ import { contractCost } from '../economia/contratos.js'
 import { leagueHasFx } from '../economia/patrocinadores.js'
 import { FIGHT_TX, UQ_PERF, UQ_REFUSE, isBanned, uqBan, uqPush, uqRemove } from './unicos.js'
 import { cur, fby, fname, state } from '../nucleo/estado.js'
+import { mundo } from '../nucleo/ganchos.js'
 import { money } from '../nucleo/fechas.js'
 import { isSandbox } from '../nucleo/partida.js'
 import { pantalla } from '../nucleo/puente.js'
@@ -131,7 +132,7 @@ export function teamRQDay(s){ const days=[...(s.under||[]).filter(e=>e.key!==MFU
   return days.length ? Math.max(1, Math.min(...days)-1) : 1; }
 export function teamRQFixDay(s){ const ev=(s.uq||[]).find(x=>x.type==='teamrq' && !x.done); if(ev) ev.day=Math.min(ev.day, teamRQDay(s)); }
 export function rqUnderInject(ev, def, ids){ const s=cur(); if(!s || !s.teamRQ || !def || def.key===MFU.key) return;
-  s.teamRQ.ids.forEach(id=>{ const f=fby(id); if(!f || ids.includes(id)) return; if(!def.perCountry && !(def.countries||[]).includes(fHome(f))) return; if(Math.random()>=RQ_UNDER_P) return;
+  s.teamRQ.ids.forEach(id=>{ const f=fby(id); if(!f || ids.includes(id) || !mundo.permiso()(id)) return; if(!def.perCountry && !(def.countries||[]).includes(fHome(f))) return; if(Math.random()>=RQ_UNDER_P) return;
     if(def.perCountry && ids.some(x=>isTeamRQ(x) && (fby(x)||{}).country===f.country)) return;   // BDM: uno por país
     let i=def.perCountry ? ids.findIndex(x=>!isTeamRQ(x) && (fby(x)||{}).country===f.country) : -1;
     if(i<0){ const cand=ids.map((x,j)=>[x,j]).filter(([x])=>!isTeamRQ(x)).sort((a,b)=>quality(fby(a[0]))-quality(fby(b[0]))); if(cand.length) i=cand[0][1]; }

@@ -2,7 +2,7 @@ import { entre, lim, prob } from './azar'
 import { valorActual } from './carreras'
 import { mercadoDe } from './datos/ciudades'
 import { IDENTIDADES } from './datos/textos'
-import { activos, edad, hoy, relacion } from './nucleo'
+import { activos, edad, hoy, pesoTier, relacion, YO } from './nucleo'
 import type { Carrera, Competencia, Ctx, Persona } from './tipos'
 
 /** Cómo responde alguien a una invitación, y por qué. */
@@ -16,17 +16,37 @@ export function permitido(k: Competencia, f: Persona): boolean {
   return !k.paises || k.paises.includes(suyo) || k.paises.includes(f.country)
 }
 
+/** Tu gente: quien representas y quien está fichado esta temporada en una de tus ligas. */
+export const esMio = (c: Ctx, id: string): boolean => c.m.cia.contratos.some((x) => x.f === id) || !!c.enMisLigas(id)
+/**
+ * ¿Va por su cuenta a unders, circuitos y competencias pequeñas? Quien está fichado en tus ligas, solo si le das permiso;
+ * quien solo representas sale a foguearse mientras no le pidas que pare.
+ */
+export const conPermiso = (c: Ctx, id: string): boolean => {
+  const { permisos, quietos, contratos } = c.m.cia
+  return c.enMisLigas(id) ? !!permisos?.includes(id) : !(quietos?.includes(id) && contratos.some((x) => x.f === id))
+}
+/** Una competencia grande de otra casa: quiere a tu gente para crecer, así que te la tiene que pedir. A Red Bull se va por clasificación. */
+export const esRival = (k: Competencia): boolean => !k.enlace && k.org !== YO && pesoTier(k.tier) >= 3
+function autorizado(c: Ctx, k: Competencia, id: string): boolean {
+  if (k.enlace?.startsWith('rb_') || k.org === YO || k.ed?.permiso?.includes(id)) return true
+  return esRival(k) ? !esMio(c, id) || (!!c.enMisLigas(id) && conPermiso(c, id)) : conPermiso(c, id)
+}
+
 function impedimento(c: Ctx, k: Competencia, f: Persona, q: Carrera): string | null {
   if (q.retiro) return 'ya no compite'
   if (q.baja && q.baja.hasta > hoy(c) + 12) return `no puede: ${q.baja.que}`
   if (f.exclusivo && f.exclusivo.hasta >= c.anio && f.exclusivo.org !== k.org && relacion(c.m, f.exclusivo.org, k.org) < 25) return 'tiene exclusividad con otra organización'
-  const mio = c.m.cia.contratos.find((x) => x.f === f.id)
-  if (mio?.excl && (c.m.cia.rel[k.org]?.v ?? 0) < -20) return 'tu exclusividad no le deja'
   return null
 }
 export function responder(c: Ctx, k: Competencia, f: Persona, q: Carrera): Respuesta {
-  const no = impedimento(c, k, f, q)
+  const no = impedimento(c, k, f, q) ?? (autorizado(c, k, f.id) ? null : 'no tiene tu permiso')
   if (no) return { p: 0, motivo: no, imposible: true }
+  if (k.ed?.permiso?.includes(f.id)) return { p: 1, motivo: 'le has dado permiso' }
+  return ganas(k, f, q)
+}
+/** Si quiere ir, sin contar impedimentos. */
+function ganas(k: Competencia, f: Persona, q: Carrera): Respuesta {
   const identidad = IDENTIDADES[k.ident].gusta.includes(q.per) ? 9 : q.ident === k.ident ? 11 : -3
   const meta = (q.meta === 'gloria' && k.prest > 70) || (q.meta === 'internacional' && !k.pais) || (q.meta === 'respeto' && k.cred > 76) || (q.meta === 'dinero' && k.bolsa > 15000) ? 8 : 0
   const bolsa = Math.log10(Math.max(1, k.bolsa / 2500)) * 7
@@ -46,6 +66,8 @@ export function interes(k: Competencia, f: Persona, q: Carrera): number {
   return valorActual(f, q) * (1 - fama * 0.6) + f.fama * fama + (f.hype ?? 40) * 0.1 + cantera
 }
 
+/** Hasta dónde de su lista mira una competencia, y cuánta gente te pide como mucho de una vez. */
+const ALCANCE = 1.5, MAX_PEDIDOS = 6
 export interface Convocados { dentro: string[]; no: string[] }
 /** Llena un cartel: primero los clasificados y los elegidos, luego por interés, y cada cual decide si va. */
 export function convocar(c: Ctx, k: Competencia, plazas: number, fijos: readonly string[] = []): Convocados {
@@ -57,7 +79,7 @@ export function convocar(c: Ctx, k: Competencia, plazas: number, fijos: readonly
       const p = mercadoDe(f.country)
       dentro.push(f.id)
       paises.set(p, (paises.get(p) ?? 0) + 1)
-    } else if (f.fama >= 80) no.push(f.id)
+    } else if (f.fama >= 80 && autorizado(c, k, f.id)) no.push(f.id)
   }
   for (const id of fijos) {
     const f = c.persona(id), q = c.m.carreras[id]
@@ -72,6 +94,15 @@ export function convocar(c: Ctx, k: Competencia, plazas: number, fijos: readonly
     if ((paises.get(mercadoDe(f.country)) ?? 0) < tope) preguntar(f, q)
   }
   return { dentro, no }
+}
+
+/** A quién de los tuyos llamaría una competencia grande: gente de su nivel que además quiere ir. */
+export function pretendidos(c: Ctx, k: Competencia): string[] {
+  if (!esRival(k)) return []
+  return activos(c)
+    .filter(({ f, k: q }) => permitido(k, f) && (!k.edadMax || edad(q, c.anio) <= k.edadMax))
+    .sort((a, b) => interes(k, b.f, b.k) - interes(k, a.f, a.k)).slice(0, Math.ceil(k.plazas * ALCANCE))
+    .filter(({ f, k: q }) => !autorizado(c, k, f.id) && !c.m.cia.quietos?.includes(f.id) && !impedimento(c, k, f, q) && ganas(k, f, q).p >= 0.4).slice(0, MAX_PEDIDOS).map(({ f }) => f.id)
 }
 
 /** Países con tres o más dispuestos: sirve para las competencias por equipos. */

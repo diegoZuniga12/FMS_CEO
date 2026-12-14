@@ -7,6 +7,7 @@ import { UQ_REFUSE } from '../eventos/unicos.js'
 import { isTeamRQ, rqUnderInject } from '../eventos/whatsapp.js'
 import { fsFlag } from '../nucleo/base-de-datos.js'
 import { activo, cur, fby, fname, state } from '../nucleo/estado.js'
+import { mundo } from '../nucleo/ganchos.js'
 import { dayToDate, daysInYear, monthOf } from '../nucleo/fechas.js'
 import { isRival } from '../simulacion/batallas-fms.js'
 import { seasonEvents } from '../simulacion/calendario.js'
@@ -60,14 +61,16 @@ export function under2Generate(s, from){ if(!s || s.under2) return; s.under2=tru
   const bdm=s.under.find(e=>e.key==='u_bdm'); if(!bdm || !bdm.played){ let d=pickIn(diy-45, diy-4); if(d==null) d=pickIn(from, diy-2);
     if(d!=null){ if(bdm) bdm.day=d; else s.under.push({key:'u_bdm', day:d, played:false}); } }
   s.under.sort((a,b)=>a.day-b.day); let k=0; s.under.forEach(e=>{ if(e.key===MFU.key) e.n=++k; }); }
+// tu gente no va a competiciones de otros sin tu permiso
+const libres=()=>{ const puede=mundo.permiso(); return state.freestylers.filter(f=>puede(f.id)); };
 export function under2Draw(ev, def){ const s=cur(); const size=def.size||16; let ids;
-  if(def.bdm) ids=underPick(state.freestylers.filter(f=>def.countries.includes(fHome(f)) && underEligible(f,{famaMax:83})), size);
+  if(def.bdm) ids=underPick(libres().filter(f=>def.countries.includes(fHome(f)) && underEligible(f,{famaMax:83})), size);
   else { const top=new Set(); if(ascOf(s).mode==='rank') natKeys(s).forEach(k=>ascRanking(s,k).slice(0,5).forEach(r=>top.add(r.id)));
     const ok=f=>{ if(!def.countries.includes(fHome(f))) return false; if(def.anyFama) return !UQ_REFUSE[f.name]; if(isTeamRQ(f.id)) return true;
       const dn=U2_DOWN[f.name]; if(dn!=null) return Math.random()<dn; if(UQ_REFUSE[f.name]) return false; if(f.fama<U2_FAMA) return true; return top.has(f.id) && Math.random()<0.05; };
-    ids=underPick(state.freestylers.filter(ok), size); }
-  if(ids.length<size){ const rest=state.freestylers.filter(f=>!ids.includes(f.id) && def.countries.includes(fHome(f)) && !UQ_REFUSE[f.name]).sort((a,b)=>a.fama-b.fama); ids.push(...rest.slice(0,size-ids.length).map(f=>f.id)); }
-  if(ids.length<size){ ids.push(...underPick(state.freestylers.filter(f=>!ids.includes(f.id) && f.fama<U2_FAMA && !UQ_REFUSE[f.name]), size-ids.length)); }
+    ids=underPick(libres().filter(ok), size); }
+  if(ids.length<size){ const rest=libres().filter(f=>!ids.includes(f.id) && def.countries.includes(fHome(f)) && !UQ_REFUSE[f.name]).sort((a,b)=>a.fama-b.fama); ids.push(...rest.slice(0,size-ids.length).map(f=>f.id)); }
+  if(ids.length<size){ ids.push(...underPick(libres().filter(f=>!ids.includes(f.id) && f.fama<U2_FAMA && !UQ_REFUSE[f.name]), size-ids.length)); }
   rqUnderInject(ev, def, ids); ev.participants=ids.slice(0,size); return ev.participants; }
 export function isWeekday(y,d){ const w=dayToDate(y,d).getUTCDay(); return w>=1 && w<=5; }
 export function underGenerate(s, from){
@@ -93,10 +96,10 @@ export function underPick(list, n){ const sorted=list.slice().sort((a,b)=>qualit
 export function runUnder(s, ev, d){
   const def=udef(ev.key);
   if(ev.key===MFU.key){
-    const byN=l=>l.map(n=>state.freestylers.find(f=>!f.custom && f.name===n)).filter(Boolean);
-    const pool=state.freestylers.filter(f=>fsFlag(f,'mfu')); const es=pool.filter(f=>fHome(f)==='España'), intl=pool.filter(f=>fHome(f)!=='España');   // al azar entre los marcados como Monster
+    const byN=l=>l.map(n=>libres().find(f=>!f.custom && f.name===n)).filter(Boolean);
+    const pool=libres().filter(f=>fsFlag(f,'mfu')); const es=pool.filter(f=>fHome(f)==='España'), intl=pool.filter(f=>fHome(f)!=='España');   // al azar entre los marcados como Monster
     const ni=rint(0,2); const ids=[...shuffle(es).slice(0,10-ni).map(f=>f.id), ...shuffle(intl).slice(0,ni).map(f=>f.id)];
-    const must=['Zasko','Sweet Pain'].map(n=>state.freestylers.find(f=>f.name===n)).filter(f=>f && fsFlag(f,'mfu'));
+    const must=['Zasko','Sweet Pain'].map(n=>libres().find(f=>f.name===n)).filter(f=>f && fsFlag(f,'mfu'));
     if(must.length && !must.some(f=>ids.includes(f.id))){ const pickM=shuffle(must); const want=Math.random()<0.4 ? pickM : [pickM[0]];
       want.forEach(f=>{ const i=ids.findIndex(id=>!must.some(x=>x.id===id) && fby(id).country==='España'); if(i>=0) ids[i]=f.id; else ids.push(f.id); }); }
     const ord=shuffle(ids); ev.battles=[];
@@ -112,14 +115,14 @@ export function runUnder(s, ev, d){
 export function underDraw(ev){ const def=udef(ev.key); let ids; if(def.u2) return under2Draw(ev, def);
   if(def.perCountry){ const s=cur(); const i=state.seasons.indexOf(s); const pv=i>0 ? state.seasons[i-1] : null;
     // BDM Internacional: el campeón vigente (la primera temporada, Anubis) + los campeones de las BDM nacionales + uno por país hasta 16
-    const pe=pv && (pv.under||[]).find(e=>e.key==='u_bdm' && e.champion); const champ = pe && activo(pe.champion) ? pe.champion : (state.freestylers.find(f=>f.name==='Anubis')||{}).id;
-    const nat=(s.under||[]).filter(e=>e.played && e.champion && (udef(e.key)||{}).bdm).map(e=>e.champion).filter(id=>fby(id));
+    const pe=pv && (pv.under||[]).find(e=>e.key==='u_bdm' && e.champion); const champ = pe && activo(pe.champion) && mundo.permiso()(pe.champion) ? pe.champion : (libres().find(f=>f.name==='Anubis')||{}).id;
+    const nat=(s.under||[]).filter(e=>e.played && e.champion && (udef(e.key)||{}).bdm).map(e=>e.champion).filter(id=>fby(id) && mundo.permiso()(id));
     ids=[]; if(champ) ids.push(champ); nat.forEach(id=>{ if(!ids.includes(id)) ids.push(id); }); ev.qual={champ, nat:nat.slice()};
-    const usedC=new Set(nat.map(id=>fby(id).country)); const by={}; state.freestylers.filter(f=>!ids.includes(f.id) && !usedC.has(f.country) && underEligible(f,def)).forEach(f=>{ (by[f.country]=by[f.country]||[]).push(f); });
+    const usedC=new Set(nat.map(id=>fby(id).country)); const by={}; libres().filter(f=>!ids.includes(f.id) && !usedC.has(f.country) && underEligible(f,def)).forEach(f=>{ (by[f.country]=by[f.country]||[]).push(f); });
     shuffle(Object.keys(by)).forEach(c=>{ if(ids.length<16) ids.push(underPick(by[c],1)[0]); });
-    if(ids.length<16){ const rest=state.freestylers.filter(f=>f.fama<=def.famaMax && !ids.includes(f.id)); ids.push(...underPick(rest,16-ids.length)); } }
-  else ids=underPick(state.freestylers.filter(f=>def.countries.includes(fHome(f)) && underEligible(f,def)), 16);
-  if(ids.length<16){ ids.push(...underPick(state.freestylers.filter(f=>!ids.includes(f.id) && f.fama<=def.famaMax), 16-ids.length)); }
+    if(ids.length<16){ const rest=libres().filter(f=>f.fama<=def.famaMax && !ids.includes(f.id)); ids.push(...underPick(rest,16-ids.length)); } }
+  else ids=underPick(libres().filter(f=>def.countries.includes(fHome(f)) && underEligible(f,def)), 16);
+  if(ids.length<16){ ids.push(...underPick(libres().filter(f=>!ids.includes(f.id) && f.fama<=def.famaMax), 16-ids.length)); }
   if(def.key!=='u_bdm') rqUnderInject(ev, def, ids);   // en la BDM Internacional se respetan los clasificados
   ev.participants=ids; return ids;
 }

@@ -1,7 +1,6 @@
 import { campana, lim, media } from './azar'
 import { ciudad, mercadoDe, type Ciudad } from './datos/ciudades'
 import { P } from './parametros'
-import { duelo } from './nucleo'
 import type { Competencia, Ctx, Mercado, Segmento, Tier } from './tipos'
 
 export const mercado = (c: Ctx, pais: string): Mercado => {
@@ -21,7 +20,8 @@ export interface Cartel {
   lugar?: Ciudad
   mes: number
   parts: readonly string[]
-  cruces?: readonly [string, string][]
+  /** Interés de la jornada, si sus cruces se conocen. */
+  interes?: number
   entrada: number
   /** Dinero puesto en anunciarlo. */
   marketing: number
@@ -29,12 +29,11 @@ export interface Cartel {
 }
 export interface Demanda { personas: number; factores: { txt: string; v: number }[] }
 
-/** Tirón de un cartel, de 0 a 1: mandan los más conocidos, y una rivalidad de verdad suma. */
-export function tironCartel(c: Ctx, parts: readonly string[], cruces: readonly [string, string][] = []): number {
+/** Tirón de un cartel, de 0 a 1: mandan los más conocidos, y unos buenos cruces suman. */
+export function tironCartel(c: Ctx, parts: readonly string[], interes = 0): number {
   const famas = parts.map((id) => { const f = c.persona(id); return f ? f.fama * 0.75 + (f.hype ?? 40) * 0.25 : 30 }).sort((a, b) => b - a)
   const arriba = media(famas.slice(0, Math.max(3, Math.ceil(famas.length / 2))))
-  const picante = Math.max(0, ...cruces.map(([a, b]) => (duelo(c.m, a, b)?.riv ?? 0))) / 100
-  return lim((famas.length ? arriba / 100 : 0.25) + picante * 0.07, 0, 1.05)
+  return lim((famas.length ? arriba / 100 : 0.25) + (Math.max(0, interes - 40) / 60) * 0.1, 0, 1.05)
 }
 export const eficaciaMarketing = (gasto: number, pop: number): number => gasto / (gasto + 3500 + pop * 160)
 export const entradaJusta = (c: Ctx, tier: Tier, pais: string): number => Math.max(3, Math.round(P.publico.entrada[tier] * (0.55 + mercado(c, pais).compra / 130)))
@@ -43,7 +42,7 @@ export const entradaJusta = (c: Ctx, tier: Tier, pais: string): number => Math.m
 export function demanda(c: Ctx, x: Cartel): Demanda {
   const lugar: Ciudad = x.lugar ?? ciudad(x.ciudad)
   const M = mercado(c, lugar.pais)
-  const cartel = tironCartel(c, x.parts, x.cruces)
+  const cartel = tironCartel(c, x.parts, x.interes)
   const mkt = eficaciaMarketing(x.marketing, x.comp.pop)
   const gusto = (Object.keys(M.seg) as Segmento[]).reduce((a, s) => a + M.seg[s].peso * (x.comp.audiencia[s] / 100) * (M.seg[s].eng / 60), 0)
   const partes = [

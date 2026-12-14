@@ -27,8 +27,8 @@ const numeradas = props.rondas.map(({ nombre, batallas }) => ({ nombre, batallas
 <template>
   <h3><img v-if="logo" class="un-logo" :src="logo" alt="">{{ titulo }}</h3>
   <p v-if="nota" class="step-note">{{ nota }}</p>
-  <div class="kov">
-    <template v-for="(r, n) in numeradas" :key="n"><div v-if="r.nombre" class="kov-h">{{ r.nombre }}</div><FilaVisitas v-for="{ m, i } in r.batallas" :key="i" :de="m" centro="vs" :nota="`gana ${fname(m.result!.winner)}`" :vista="vistas.has(i)" :ms="MS" @revelar="revelar(i)" /></template>
+  <div :class="['kov', { partido: rondas.length > 1 }]">
+    <section v-for="(r, n) in numeradas" :key="n"><div v-if="r.nombre" class="kov-h">{{ r.nombre }}</div><FilaVisitas v-for="{ m, i } in r.batallas" :key="i" :de="m" centro="vs" :nota="`gana ${fname(m.result!.winner)}`" :vista="vistas.has(i)" :ms="MS" @revelar="revelar(i)" /></section>
   </div>
   <TotalVisitas :clave="clave" :total="total" :visible="completo" :con-dinero="conDinero" />
   <div class="modal-actions"><button class="btn" @click="todas">Revelar todas</button><button class="btn primary" @click="alSeguir">Seguir</button></div>

@@ -5,7 +5,7 @@
 .slot-card{background:var(--bg-alt); border:1px solid var(--line); border-radius:14px; padding:14px; display:flex; flex-direction:column; gap:4px; min-height:190px;}
 .slot-card.empty{border-style:dashed; background:transparent;}
 .sl-n{font-family:var(--font-cond); font-weight:700; font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:var(--red-bright,var(--red-bright));}
-.sl-name{font-family:var(--font-display); font-size:26px; line-height:1.05; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.sl-name{font-family:var(--font-display); font-size:26px; line-height:1.05; min-width:0; overflow-x:clip; text-overflow:ellipsis; white-space:nowrap;}
 .sl-line{font-size:13.5px; color:rgba(255,255,255,0.8);} .sl-date{font-size:11.5px; color:var(--muted,var(--gray)); margin-top:2px;}
 .sl-empty{flex:1; display:flex; align-items:center; justify-content:center; color:var(--muted,var(--gray)); font-family:var(--font-display); font-size:24px; letter-spacing:0.06em; opacity:0.6;}
 .sl-acts{margin-top:auto; padding-top:10px; display:flex; gap:6px; flex-wrap:wrap;} .sl-acts .btn{flex:1; min-width:0; padding-left:8px; padding-right:8px;} .sl-acts .btn.icon{flex:0 0 auto;}

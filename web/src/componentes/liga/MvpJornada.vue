@@ -4,7 +4,7 @@ import { fpt } from '../../juego/simulacion/batallas-fms.js'
 import { openFMSShow } from '../shows/jornada/jornada'
 import { temporada, useJuego } from '../../vue/juego'
 import { Texto } from '../comunes/Texto'
-import { jornadaVista } from './jornadas'
+import { jornadaVista } from './jornada-vista'
 
 const props = defineProps<{ clave: string }>()
 

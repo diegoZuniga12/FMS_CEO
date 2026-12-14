@@ -2,6 +2,8 @@ import { INTL } from '../juego/datos/constantes.js'
 import { colocarSponsor, fxOn, leagueSponsors, ofertaDeMarca, spFx, sponsorSlotLimit, spPool } from '../juego/economia/patrocinadores.js'
 import { state } from '../juego/nucleo/estado.js'
 import { isPandemic } from '../juego/nucleo/partida.js'
+import { computeStandings, nJ } from '../juego/simulacion/ligas.js'
+import type { Tabla } from './cruces'
 import type { Fms, MarcaFms } from './tipos'
 import type { LigaMotor, TemporadaMotor } from './resultados'
 
@@ -16,6 +18,9 @@ function marcaFms(x: Firma | null, clave: string): MarcaFms | null {
 }
 const suma = (x: Record<string, number> = {}): number => Object.values(x).reduce((a, n) => a + n, 0)
 export const gastoFichajes = (L: LigaMotor): number => suma(L.contracts) + suma(L.spkCosts) + suma(L.jdCosts) + (L.djCost ?? 0) + suma(L.epFees)
+
+/** Cómo va la liga ahora mismo, para saber qué se juega cada cruce. */
+export const tablaDe = (L: Pick<LigaMotor, 'key' | 'played'>): Tabla => ({ orden: (computeStandings(L) as { id: string }[]).map((x) => x.id), avance: (L.played ?? 0) / Math.max(1, nJ(L.key) - 1) })
 
 export function puente(s: TemporadaMotor): Fms {
   return {

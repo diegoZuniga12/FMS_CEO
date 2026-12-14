@@ -3,9 +3,8 @@ import { fname } from '../../juego/nucleo/estado.js'
 import { fpt, ptbOf } from '../../juego/simulacion/batallas-fms.js'
 import type { ExhibicionObligada } from '../../tipos'
 import { temporada, useJuego } from '../../vue/juego'
-import { Texto } from '../comunes/Texto'
-import { jornadaVista } from '../liga/jornadas'
-import DuelistasExhibicion from './DuelistasExhibicion.vue'
+import { jornadaVista } from '../liga/jornada-vista'
+import LineaExhibicion from './LineaExhibicion.vue'
 
 const props = defineProps<{ clave: string }>()
 
@@ -23,9 +22,5 @@ const v = useJuego(() => {
 </script>
 
 <template>
-  <div v-if="v" class="ex-box done">
-    <div class="ex-h"><Texto t="🎤 Exhibición obligada" /></div>
-    <DuelistasExhibicion :a="v.a" :b="v.b" />
-    <div class="step-note">{{ v.texto }}</div>
-  </div>
+  <LineaExhibicion v-if="v" titulo="Exhibición obligada" v-bind="v" />
 </template>

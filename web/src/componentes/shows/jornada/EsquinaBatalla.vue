@@ -23,8 +23,9 @@ const deMedioEnMedio = (n: number): string => fpt(Math.round(n * 2) / 2)
 
 <template>
   <div :class="['fm-side', fin]">
-    <Retrato etiqueta="span" class="fm-face lg" :de="quien" /><div class="fm-name">{{ quien.name }}</div><EtiquetaEstilo :de="quien" /><span v-if="extraplayer" class="tag-mini ep">EXTRAPLAYER</span>
-    <div class="fm-ptbrow"><span v-if="lado === 'A'" id="fmXA" :class="['fm-plus', { show: conSuma }]">{{ suma }}</span><div class="fm-ptb"><Contador :hasta="ptb" :ms="ms" :formato="deMedioEnMedio" /></div><span v-if="lado === 'B'" id="fmXB" :class="['fm-plus', { show: conSuma }]">{{ suma }}</span></div>
-    <div class="fm-ptbl">PTB</div>
+    <Retrato etiqueta="span" class="fm-face lg trama" :de="quien" />
+    <div class="fm-quien"><div class="fm-name">{{ quien.name }}</div><EtiquetaEstilo :de="quien" /><span v-if="extraplayer" class="tag-mini ep">EXTRAPLAYER</span></div>
+    <div class="fm-marca"><div class="fm-ptbrow"><span v-if="lado === 'A'" id="fmXA" :class="['fm-plus', { show: conSuma }]">{{ suma }}</span><div class="fm-ptb"><Contador :hasta="ptb" :ms="ms" :formato="deMedioEnMedio" /></div><span v-if="lado === 'B'" id="fmXB" :class="['fm-plus', { show: conSuma }]">{{ suma }}</span></div>
+    <div class="fm-ptbl">PTB</div></div>
   </div>
 </template>

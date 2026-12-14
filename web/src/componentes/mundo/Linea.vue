@@ -9,7 +9,7 @@ const v = computed(() => {
   const l = props.valores
   if (l.length < 2) return null
   const min = Math.min(...l), max = Math.max(...l), hueco = max - min || 1
-  const x = (i: number): number => 4 + (i / (l.length - 1)) * (ANCHO - 8), y = (n: number): number => 5 + (1 - (n - min) / hueco) * (props.alto - 10)
+  const x = (i: number): number => 4 + (i / (l.length - 1)) * (ANCHO - 8), y = (n: number): number => 5 + (1 - (max === min ? 0.5 : (n - min) / hueco)) * (props.alto - 10)
   return { puntos: l.map((n, i) => `${x(i).toFixed(1)},${y(n).toFixed(1)}`).join(' '), fin: [x(l.length - 1), y(l.at(-1)!)], cero: min < 0 && max > 0 ? y(0) : null, min: props.formato(min), max: props.formato(max), ult: props.formato(l.at(-1)!) }
 })
 </script>

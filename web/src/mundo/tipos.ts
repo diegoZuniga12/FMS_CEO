@@ -70,6 +70,10 @@ export interface Carrera {
   t: { b: number; v: number; ti: number; pr: number; ev: number; racha: number }
   anios: AnioCarrera[]
   hitos: Hito[]
+  /** Nivel y fama con los que empezó. */
+  ini?: [nivel: number, fama: number]
+  /** Atributos al cerrar el año anterior, para ver en qué ha cambiado. */
+  ref?: { a: number; at: Atributos }
   /** Lo que ya había hecho antes de empezar la partida. */
   base: number
   /** Representación con otra organización. */
@@ -119,6 +123,9 @@ export interface Edicion {
   nota: number
   fin: boolean
   convocada: boolean
+  /** Ya te han preguntado por tu gente, y a quién has dejado ir. */
+  pedido?: boolean
+  permiso?: string[]
   plan?: PlanEdicion
   cancelada?: string
   demanda?: number
@@ -320,6 +327,8 @@ export interface Contrato {
   sat: number
   invertido: number
   ganado: number
+  /** Última under a la que fue por su cuenta. */
+  salida?: { abs: number; txt: string }
 }
 
 export type TipoPrograma = 'tecnica' | 'creatividad' | 'flow' | 'psicologia' | 'escena' | 'medios' | 'imagen' | 'musica' | 'marca' | 'comunicacion'
@@ -348,7 +357,7 @@ export interface Campana {
 export type TipoAlianza = 'participacion' | 'conjunto' | 'gira' | 'produccion' | 'exclusiva' | 'promocion' | 'medios' | 'cantera'
 export interface RelacionCia { v: number; conf: number; contacto: boolean; tratos: { tipo: TipoAlianza; hasta: number }[]; hist: { abs: number; txt: string; d: number }[]; ult?: number }
 
-export type TipoPropuesta = 'alianza' | 'invitacion' | 'tanteo' | 'renovacion' | 'aumento' | 'contraoferta'
+export type TipoPropuesta = 'alianza' | 'invitacion' | 'tanteo' | 'renovacion' | 'aumento' | 'contraoferta' | 'permiso'
 export interface Propuesta { id: string; tipo: TipoPropuesta; abs: number; vence: number; titulo: string; txt: string; d: Record<string, unknown> }
 
 export interface Accion { tipo: string; args: unknown[] }
@@ -374,6 +383,10 @@ export interface Compania {
   personal: Empleado[]
   candidatos: Empleado[]
   contratos: Contrato[]
+  /** Gente tuya que puede competir fuera sin preguntarte cada vez. */
+  permisos?: string[]
+  /** Representados a los que has pedido que no compitan fuera de momento. */
+  quietos?: string[]
   programas: Programa[]
   ojeos: Ojeo[]
   informes: Informe[]

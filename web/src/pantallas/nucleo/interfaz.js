@@ -13,6 +13,7 @@ import { Texto } from '../../componentes/comunes/Texto'
 import { tutTick } from '../../componentes/eventos/tutorial-pendiente'
 import { showTutorial } from '../../componentes/eventos/ventanas'
 import { vistaActual } from './vistas.js'
+import { tintaSobre } from '../../componentes/comunes/color-liga'
 
 /* =========================================================================
    RENDER
@@ -21,7 +22,7 @@ export function goto(name, params){ params=params||{}; if(name==='league' && sta
 export function themeEl(el, key){
   const uc = /^fu_/.test(key||'') ? ldef(key.slice(3)).badge : (/^u_/.test(key||'') && typeof udef==='function' && udef(key) ? udef(key).color : null);
   const t = LEAGUE_THEME[key] || (uc ? {red:uc, bright:`color-mix(in srgb, ${uc} 70%, #fff)`, dark:`color-mix(in srgb, ${uc} 60%, #000)`} : (/^rb_/.test(key||'') ? LEAGUE_THEME.redbull : {red:'#e2101f', bright:'#ff2436', dark:'#7a0a13'}));
-  el.style.setProperty('--red',t.red); el.style.setProperty('--red-bright',t.bright); el.style.setProperty('--red-dark',t.dark);
+  el.style.setProperty('--red',t.red); el.style.setProperty('--red-bright',t.bright); el.style.setProperty('--red-dark',t.dark); el.style.setProperty('--sobre-red',tintaSobre(t.red));
 }
 export function applyViewTheme(){
   const el=document.documentElement; let key=null;
@@ -29,8 +30,8 @@ export function applyViewTheme(){
   if(state.view.name==='intl') key=INTL.key;
   if(state.view.name==='redbull') key='redbull';
   const t=key? LEAGUE_THEME[key] : null;
-  if(t){ el.style.setProperty('--red',t.red); el.style.setProperty('--red-bright',t.bright); el.style.setProperty('--red-dark',t.dark); }
-  else { el.style.removeProperty('--red'); el.style.removeProperty('--red-bright'); el.style.removeProperty('--red-dark'); }
+  if(t){ el.style.setProperty('--red',t.red); el.style.setProperty('--red-bright',t.bright); el.style.setProperty('--red-dark',t.dark); el.style.setProperty('--sobre-red',tintaSobre(t.red)); }
+  else { el.style.removeProperty('--red'); el.style.removeProperty('--red-bright'); el.style.removeProperty('--red-dark'); el.style.removeProperty('--sobre-red'); }
 }
 // foco, cursor y desplazamiento de antes de repintar, para dejarlos igual después
 function recordarFoco(){

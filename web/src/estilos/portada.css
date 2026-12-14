@@ -13,7 +13,7 @@ body:has(.portada) .topbar{display:none;}
 .muro figure{position:relative; aspect-ratio:4 / 5; margin:0; overflow:hidden; border-radius:3px; background:var(--card);}
 .muro img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:grayscale(1) contrast(1.1) brightness(.5);}
 .muro .muro-color{filter:none; opacity:0; animation:muro-enciende var(--ciclo) linear infinite; animation-delay:calc(var(--turno) * -1);}
-.muro figcaption{position:absolute; inset:auto 0 0; padding:26px 9px 5px; background:linear-gradient(transparent, rgba(8,9,11,.9)); font-family:var(--font-display); font-size:clamp(17px,1.65vw,28px); line-height:1; letter-spacing:.015em; color:var(--white); white-space:nowrap; overflow:hidden;}
+.muro figcaption{position:absolute; inset:auto 0 0; padding:26px 9px 5px; background:linear-gradient(transparent, rgba(8,9,11,.9)); font-family:var(--font-display); font-size:clamp(17px,1.65vw,28px); line-height:1; letter-spacing:.015em; color:var(--white); white-space:nowrap; overflow-x:clip;}
 /* cada cara está encendida un momento y deja paso a la siguiente */
 @keyframes muro-enciende{0%{opacity:0;} .7%{opacity:1;} 14%{opacity:1;} 16%{opacity:0;} 100%{opacity:0;}}
 .muro-marco::after{content:''; position:absolute; inset:0; pointer-events:none; background:linear-gradient(90deg, var(--bg-hondo) 43%, rgba(8,9,11,.78) 51%, rgba(8,9,11,.08) 68%, transparent);}

@@ -3,8 +3,9 @@ import { cerrarEdicion } from './cierre'
 import { cuentas, planAutomatico } from './cuentas'
 import { ciudad, CIUDADES, mercadoDe } from './datos/ciudades'
 import { cartelera, eliminacion, equipos, jornadaLiga } from './formatos'
-import { convocar, convocarEquipos } from './invitaciones'
+import { conPermiso, convocar, convocarEquipos } from './invitaciones'
 import { conTrato, diaDelMes, esFms, mesDe, nombreDe, noticia, org, pesoTier, YO } from './nucleo'
+import { esperaPermiso, pedirPermisos } from './permisos'
 import { demanda, notarEvento } from './publico'
 import type { Competencia, Ctx, Edicion } from './tipos'
 
@@ -67,7 +68,7 @@ export function abrirConvocatoria(c: Ctx, k: Competencia): void {
   const ed = k.ed!
   ed.convocada = true
   const anterior = k.hist.at(-1)?.camp
-  const fijos = anterior ? [anterior] : []
+  const fijos = [...new Set([...(anterior ? [anterior] : []), ...(ed.permiso ?? [])])]
   const r = k.formato === 'equipos' ? convocarEquipos(c, k, k.plazas / 3) : convocar(c, k, k.plazas, fijos)
   const n = k.formato === 'equipos' ? r.dentro.length : plazasReales(k, r.dentro.length)
   ed.nego = r.no.slice(0, 12)
@@ -108,7 +109,8 @@ export function diaCompetencias(c: Ctx): void {
     if (!ed || ed.fin || ed.a !== c.anio || esFms(k)) continue
     const primero = ed.dias[0]!
     if (!ed.convocada) {
-      if (c.dia < primero - 30) continue
+      if (c.dia >= primero - 60 && !ed.pedido) pedirPermisos(c, k, ed)
+      if (c.dia < primero - 30 || esperaPermiso(c, k)) continue
       if (c.ocupados.has(primero) && k.formato !== 'liga') ed.dias = [buscarDia(c, primero, k)]
       abrirConvocatoria(c, k)
       continue
@@ -153,7 +155,7 @@ function sustituir(c: Ctx, k: Competencia, ed: Edicion): void {
 /** Circuitos de cada país: la base de la pirámide, donde compiten quienes no llegan a los carteles. */
 export function circuitos(c: Ctx): void {
   for (const M of c.m.mercados) {
-    const libres = c.gente.filter((f) => { const q = c.m.carreras[f.id]; return q && !q.retiro && !q.baja && mercadoDe(f.country) === M.pais && q.t.ev < 2 + c.dia / 70 && f.fama < 80 })
+    const libres = c.gente.filter((f) => { const q = c.m.carreras[f.id]; return q && !q.retiro && !q.baja && mercadoDe(f.country) === M.pais && q.t.ev < 2 + c.dia / 70 && f.fama < 80 && conPermiso(c, f.id) })
     if (libres.length < 4) continue
     const n = libres.length >= 16 ? 16 : libres.length >= 8 ? 8 : 4
     const k: Competencia = { ...MOLDE, pop: 10 + M.interes * 0.15, pais: M.pais }

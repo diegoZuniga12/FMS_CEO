@@ -10,8 +10,12 @@ import type { Contrato, Informe } from '../../mundo/tipos'
 import { paginar } from '../../pantallas/pc.js'
 import { filas, hacer, useMundo } from '../../vue/mundo'
 import Paginador from '../comunes/Paginador.vue'
+import Retrato from '../comunes/Retrato.vue'
+import { showFreestyler } from '../freestylers/ficha'
 import Panel from '../mundo/Panel.vue'
 import Persona from '../mundo/Persona.vue'
+import { cambiarPermiso, estadoPermiso } from '../../mundo/permisos'
+import { cambiosDe } from '../../mundo/progreso'
 import { confirmar, negociar, verProgramas } from './ventanas'
 
 const ojeo = reactive<{ pais: string; fuente: Fuente }>({ pais: 'España', fuente: 'plaza' })
@@ -19,14 +23,14 @@ const FUENTES_LISTA = Object.keys(FUENTES) as Fuente[]
 
 const v = useMundo((c) => {
   const { cia } = c.m
-  const mios = paginar('emp_tal', [...cia.contratos].sort((a, b) => (c.persona(b.f)?.nivel ?? 0) - (c.persona(a.f)?.nivel ?? 0)), filas(47, 200), String(cia.contratos.length))
+  const mios = paginar('emp_tal', [...cia.contratos].sort((a, b) => (c.persona(b.f)?.nivel ?? 0) - (c.persona(a.f)?.nivel ?? 0)), filas(106, 150, 3), String(cia.contratos.length))
   const libres = cia.informes.filter((i) => !c.m.carreras[i.f]?.retiro && c.persona(i.f) && !cia.contratos.some((x) => x.f === i.f)).sort((a, b) => b.pot[1] + b.fiab / 8 - a.pot[1] - a.fiab / 8)
   const informes = paginar('emp_inf', libres, filas(52, 285), String(libres.length))
   return {
     mios, informes,
     contratos: (mios.items as Contrato[]).map((x) => {
-      const k = c.m.carreras[x.f], prog = cia.programas.filter((p) => p.f === x.f)
-      return { x, tipo: CONTRATOS[x.tipo].nombre, nivel: c.persona(x.f)?.nivel ?? 0, nombre: c.persona(x.f)?.name ?? '', sube: k ? Math.round(k.t.v) : 0, b: k?.t.b ?? 0, hasta: fechaAbs(x.hasta), saldo: x.ganado - x.invertido, prog: prog.map((p) => PROGRAMAS[p.tipo].nombre).join(' y '), coste: dinero(costoRescindir(c, x)), sat: x.sat < 35 ? 'Quiere irse' : x.sat < 55 ? 'Con dudas' : 'A gusto', mal: x.sat < 35 }
+      const quien = c.persona(x.f), k = c.m.carreras[x.f], cambio = quien && k ? (cambiosDe(quien, k)?.nivel ?? 0) : 0, prog = cia.programas.filter((p) => p.f === x.f)
+      return { x, sale: estadoPermiso(c, x.f).libre, parado: !k?.t.b && !c.enMisLigas(x.f), cambio: cambio > 0 ? `+${cambio}` : cambio < 0 ? `−${-cambio}` : '', salida: x.salida?.txt ?? '', tipo: CONTRATOS[x.tipo].nombre, nivel: c.persona(x.f)?.nivel ?? 0, quien: c.persona(x.f), nombre: c.persona(x.f)?.name ?? '', sube: k ? Math.round(k.t.v) : 0, b: k?.t.b ?? 0, hasta: fechaAbs(x.hasta), saldo: x.ganado - x.invertido, prog: prog.map((p) => PROGRAMAS[p.tipo].nombre).join(' y '), coste: dinero(costoRescindir(c, x)), sat: x.sat < 35 ? 'Quiere irse' : x.sat < 55 ? 'Con dudas' : 'A gusto', mal: x.sat < 35 }
     }),
     lista: (informes.items as Informe[]).map((i) => ({ i, anios: edad(c.m.carreras[i.f]!, c.anio) })),
     ojeos: cia.ojeos.map((o) => `${o.pais}, ${FUENTES[o.fuente as Fuente]}: informes el ${fechaAbs(o.fin)}`),
@@ -39,14 +43,19 @@ const romper = (x: Contrato, nombre: string, coste: string): void => confirmar({
   <div class="mu-cols c2">
     <Panel titulo="Gente que representas" :nota="v.mios.total ? `${v.mios.total} con contrato` : ''">
       <template #lado><Paginador :pag="v.mios" /></template>
-      <table v-if="v.contratos.length" class="mu-tabla">
-        <thead><tr><th>Freestyler</th><th>Nivel</th><th title="Batallas ganadas y disputadas este año">Año</th><th>Al mes</th><th title="Lo que ha generado menos lo que has puesto">Saldo</th><th class="iz">Cómo está</th><th></th></tr></thead>
-        <tbody><tr v-for="f in v.contratos" :key="f.x.id">
-          <td><Persona :id="f.x.f" :dato="`${f.tipo}, hasta ${f.hasta}`" /></td><td class="mu-num">{{ f.nivel }}</td><td>{{ f.sube }}/{{ f.b }}</td><td>{{ dinero(f.x.mensual) }}</td><td :class="f.saldo < 0 ? 'mu-mal' : 'mu-bien'">{{ dinero(f.saldo) }}</td>
-          <td :class="['iz', { 'mu-mal': f.mal }]">{{ f.sat }}</td>
-          <td><button :class="['btn small', { 'mu-activo': f.prog }]" :title="f.prog ? `En marcha: ${f.prog}` : 'Sin programa en marcha'" @click="verProgramas(f.x.f)">Formar</button> <button class="btn small danger" aria-label="Romper contrato" title="Romper contrato" @click="romper(f.x, f.nombre, f.coste)">Romper</button></td>
-        </tr></tbody>
-      </table>
+      <ul v-if="v.contratos.length" class="rep-gente">
+        <li v-for="f in v.contratos" :key="f.x.id">
+          <button type="button" class="rep-quien" @click="showFreestyler(f.x.f)"><Retrato v-if="f.quien" class="rep-foto" :de="f.quien" etiqueta="span" /><span><strong>{{ f.nombre }}</strong><small>{{ f.tipo }}<br>Hasta el {{ f.hasta }}</small></span></button>
+          <dl>
+            <div><dt>Nivel</dt><dd>{{ f.nivel }} <small v-if="f.cambio" :class="f.cambio.startsWith('+') ? 'mu-bien' : 'mu-mal'" title="Desde el último cierre de año">{{ f.cambio }}</small></dd></div>
+            <div title="Batallas ganadas y disputadas este año"><dt>Batallas</dt><dd>{{ f.sube }}/{{ f.b }}</dd></div>
+            <div><dt>Al mes</dt><dd>{{ dinero(f.x.mensual) }}</dd></div>
+            <div title="Lo que ha generado menos lo que has puesto"><dt>Saldo</dt><dd :class="f.saldo < 0 ? 'mu-mal' : 'mu-bien'">{{ dinero(f.saldo) }}</dd></div>
+          </dl>
+          <p :class="{ 'mu-mal': f.mal }"><b>{{ f.sat }}</b><template v-if="f.parado && !f.sale">. Sin batallas: si no compite, se oxida</template><template v-else-if="f.salida">. {{ f.salida }}</template><template v-if="f.prog">. En formación: {{ f.prog }}</template></p>
+          <div class="rep-botones"><button :class="['btn small', { 'mu-activo': f.prog }]" @click="verProgramas(f.x.f)">Formar</button><button :class="['btn small', { 'mu-activo': f.sale }]" :title="f.sale ? 'Va solo a unders y cosas pequeñas. Las competencias grandes te lo piden.' : 'Ahora no compite fuera'" @click="hacer((c) => cambiarPermiso(c, f.x.f))">{{ f.sale ? 'Compite' : 'En pausa' }}</button><button class="btn small danger" title="Romper contrato" @click="romper(f.x, f.nombre, f.coste)">Romper</button></div>
+        </li>
+      </ul>
       <p v-else class="mu-vacio">Todavía no representas a nadie. Negocia con alguien de los informes o desde la ficha de cualquier freestyler.</p>
     </Panel>
 

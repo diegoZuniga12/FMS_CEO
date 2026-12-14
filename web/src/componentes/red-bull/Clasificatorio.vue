@@ -3,13 +3,16 @@ import { RB_PLZ, rbdef, rbEvent } from '../../juego/competiciones/red-bull.js'
 import { fmtDay } from '../../juego/nucleo/fechas.js'
 import type { TorneoRedBull } from '../../tipos'
 import { temporada, useJuego } from '../../vue/juego'
+import Pestanas from '../comunes/Pestanas.vue'
 import CuadroConPodio from '../eliminatorias/CuadroConPodio.vue'
-import TarjetaFreestyler from '../freestylers/TarjetaFreestyler.vue'
+import Panel from '../mundo/Panel.vue'
 import CabeceraRedBull from './CabeceraRedBull.vue'
+import Participante from './Participante.vue'
 
 /** Un torneo nacional o el de Plazas. */
 const props = defineProps<{ clave: string }>()
 
+const PESTANAS = [{ clave: 'cuadro', titulo: 'El cuadro' }, { clave: 'gente', titulo: 'Participantes' }]
 // los mismos países pueden ir a cualquiera de los dos
 const COMPARTEN_PAISES = ['rb_usa', 'rb_cen']
 
@@ -28,19 +31,21 @@ const v = useJuego(() => {
     torneo,
     jugado: !!torneo.played,
     sorteado: !!s.rb.drawn,
-    participantes: torneo.participants.map((id) => ({ id, podio: torneo.seeds.includes(id) })),
-    anioPodio: s.year - 1,
+    participantes: torneo.participants.map((id) => ({ id, motivo: torneo.seeds.includes(id) ? `Podio ${s.year - 1}` : undefined })),
   }
 })
 </script>
 
 <template>
-  <CabeceraRedBull :titulo="v.titulo" volver />
-  <div class="banner">{{ v.aviso }}</div>
-  <CuadroConPodio v-if="v.jugado" :de="v.torneo" />
-  <div class="section-title"><h2>Participantes</h2></div>
-  <div v-if="v.sorteado" class="fl-grid">
-    <TarjetaFreestyler v-for="p in v.participantes" :id="p.id" :key="p.id"><template v-if="p.podio">{{ ' ' }}<span class="tag-mini rb-seed">Podio {{ v.anioPodio }}</span></template></TarjetaFreestyler>
+  <div :class="['rb-pantalla', { 'con-pestanas': v.jugado }]">
+    <CabeceraRedBull :titulo="v.titulo" volver>{{ v.aviso }}</CabeceraRedBull>
+    <Pestanas v-if="v.jugado" id="rb_torneo" :pestanas="PESTANAS">
+      <template #cuadro><CuadroConPodio :de="v.torneo" /></template>
+      <template #gente><div class="plazas"><Participante v-for="p in v.participantes" :id="p.id" :key="p.id" :motivo="p.motivo" /></div></template>
+    </Pestanas>
+    <Panel v-else titulo="Participantes" :nota="v.sorteado ? `${v.participantes.length} plazas` : ''">
+      <div v-if="v.sorteado" class="plazas"><Participante v-for="p in v.participantes" :id="p.id" :key="p.id" :motivo="p.motivo" /></div>
+      <p v-else class="step-note">Se anuncian al empezar la temporada.</p>
+    </Panel>
   </div>
-  <div v-else class="step-note">Se anuncian al empezar la temporada.</div>
 </template>

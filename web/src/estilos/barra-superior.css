@@ -35,7 +35,7 @@
   transition:all .15s; white-space:nowrap;
 }
 .btn:hover{background:var(--card-hover); border-color:var(--line-fuerte);}
-.btn.primary{background:var(--red); border-color:var(--red); color:#fff;}
+.btn.primary{background:var(--red); border-color:var(--red); color:var(--sobre-red);}
 .btn.primary:hover{background:var(--red-bright);}
 .btn.primary:disabled{background:var(--card); border-color:var(--line); color:var(--gray-dim); cursor:not-allowed;}
 .btn.ghost{background:transparent;}

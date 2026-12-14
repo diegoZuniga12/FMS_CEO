@@ -36,7 +36,7 @@
 .mvp-lg{display:inline-flex; gap:6px; align-items:center; flex-wrap:wrap;} .mvp-lg small{font-size:11px; margin-left:1px;}
 .mvp-rank td small{white-space:nowrap;}
 /* jornada FMS en móvil horizontal: la tabla + MVP caben enteros y "Continuar" va abajo a la derecha, sin franja negra encima */
-@media (max-height:600px){
+@media (max-height:600px) and (max-width:899px), (max-height:499px){
   #rbShow .rbs.fms:not(.ko){overflow:hidden;}
   #rbShow .rbs.fms:not(.ko) .fm-stage{overflow-y:auto; overflow-x:hidden; min-height:0; scrollbar-width:none;}
   #rbShow .rbs.fms:not(.ko) .fm-stage::-webkit-scrollbar{display:none;}

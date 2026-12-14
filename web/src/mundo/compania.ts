@@ -10,6 +10,8 @@ import { activos, bien, dinero, esElite, fallo, hito, hoy, nombreOrg, noticia, o
 import { mesObjetivos, revisarObjetivos } from './objetivos'
 import { anioMarcas, mesMarcas } from './patrocinios'
 import { puestoFms } from './fms'
+import { responderPermiso } from './permisos'
+import { semanaSalidas } from './salidas'
 import { mesPersonal, semanaPersonal } from './personal'
 import { moverHype, premiar } from './registro'
 import type { Ctx, Propuesta, Resultado, TipoAlianza } from './tipos'
@@ -32,6 +34,7 @@ export function abrirCompania(c: Ctx): void {
 }
 export function semanaCompania(c: Ctx): void {
   semanaProgramas(c)
+  semanaSalidas(c)
   semanaOjeo(c)
   semanaMarketing(c)
   semanaPersonal(c)
@@ -118,6 +121,7 @@ const RESPUESTAS: Record<string, (c: Ctx, p: Propuesta, si: boolean) => Resultad
     mejorarRelacion(c, String(p.d.o), 4, `Dejas actuar a ${f.name} en su evento`)
     return bien(`${f.name} actúa para ${nombreOrg(c, String(p.d.o))}. Entran ${dinero(monto * Math.max(0.1, x.parte))}.`)
   },
+  permiso: responderPermiso,
   tanteo(c, p, si) {
     if (si) return venderContrato(c, p)
     const x = c.m.cia.contratos.find((y) => y.id === p.d.k), f = x && c.persona(x.f), k = x && c.m.carreras[x.f]

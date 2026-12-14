@@ -23,6 +23,6 @@ function seguir(): void {
   <h3>Resultado de la votación</h3>
   <div class="vote-grid">
     <div v-for="(c, i) in candidatos" :key="i" :class="['vote-card', c.entra ? 'win' : 'out']"><CandidatoComodin :id="c.id" :detalle="c.detalle" :marcado="c.entra" /></div>
+    <div class="vote-fin"><button class="btn" @click="verClasificados">Ver clasificados</button><button class="btn primary" @click="seguir">Seguir</button></div>
   </div>
-  <div class="modal-actions"><button class="btn" @click="verClasificados">Ver clasificados</button><button class="btn primary" @click="seguir">Seguir</button></div>
 </template>
